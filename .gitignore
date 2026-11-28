@@ -221,3 +221,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# CareerLens AI Custom Rules
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local resume uploads
+data/uploads/
+uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Frontend dependencies and build files
+node_modules/
+.next/
+out/
+dist/
+
+# Local development files
+.DS_Store
+Thumbs.db
+.vscode/
