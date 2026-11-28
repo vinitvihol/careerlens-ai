@@ -1,9 +1,9 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Annotated,Any
 
 from pydantic import field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 # Resolve repository root (.env lives at repo root if present)
 ROOT_DIR = Path(__file__).resolve().parents[3]
@@ -16,10 +16,10 @@ class Settings(BaseSettings):
     APP_VERSION: str = "0.1.0"
     ENVIRONMENT: str = "development"
     API_PREFIX: str = "/api"
-    CORS_ORIGINS: list[str] = [
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ]
+    CORS_ORIGINS: Annotated[list[str], NoDecode] = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
 
     model_config = SettingsConfigDict(
         env_file=str(ROOT_DIR / ".env"),
