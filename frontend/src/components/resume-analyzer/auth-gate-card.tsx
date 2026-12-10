@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { AlertCircle, Loader2, Lock, ShieldCheck, UserPlus } from "lucide-react";
 
+import { OpticalAperture } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { ApiClientError } from "@/lib/api-client";
 import { cn } from "cn";
@@ -15,7 +16,7 @@ interface AuthGateCardProps {
 }
 
 const INPUT_CLASS =
-  "h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "h-10 w-full rounded-lg border border-border-strong/80 bg-surface-2 px-3.5 text-sm text-foreground placeholder:text-muted-foreground/65 transition-colors focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20";
 
 export function AuthGateCard({
   sessionMessage,
@@ -82,37 +83,50 @@ export function AuthGateCard({
   };
 
   return (
-    <div className="mx-auto max-w-lg rounded-xl border border-border bg-card p-6 sm:p-8">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-          <Lock className="size-3.5" />
-          Protected Resume Workspace
+    <div className="surface-optical mx-auto max-w-lg rounded-2xl border border-border-strong/75 bg-card p-6 sm:p-8">
+      <div className="flex items-start justify-between gap-4">
+        <div className="space-y-2.5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-primary">
+            <Lock className="size-3" />
+            Protected Resume Workspace
+          </div>
+          <h2 className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {mode === "login"
+              ? "Sign in to analyze resumes"
+              : "Create your CareerLens AI account"}
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Uploaded PDF resumes and structured extractions are persisted privately per user account in PostgreSQL via FastAPI JWT authentication.
+          </p>
         </div>
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          {mode === "login"
-            ? "Sign in to analyze resumes"
-            : "Create your CareerLens AI account"}
-        </h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Uploaded resumes and structured analyses are stored privately per user account in PostgreSQL via FastAPI JWT authentication.
-        </p>
+
+        <OpticalAperture size="sm" variant="ambient" className="hidden sm:block" />
       </div>
 
-      {/* Mode tabs */}
+      {/* Sliding tab switcher */}
       <div
         role="tablist"
         aria-label="Authentication mode"
-        className="mt-6 grid grid-cols-2 gap-1 rounded-lg border border-border bg-muted/40 p-1"
+        className="relative mt-6 grid grid-cols-2 rounded-xl border border-border bg-surface-2 p-1"
       >
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-lg border border-border-strong/70 bg-card transition-transform duration-200 motion-reduce:transition-none",
+            mode === "register" ? "translate-x-full" : "translate-x-0"
+          )}
+          style={{ transitionTimingFunction: "var(--ease-optical)" }}
+        />
+
         <button
           type="button"
           role="tab"
           aria-selected={mode === "login"}
           onClick={() => switchMode("login")}
           className={cn(
-            "rounded-md py-2 text-xs font-medium transition-colors",
+            "relative z-10 rounded-lg py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
             mode === "login"
-              ? "bg-card text-foreground shadow-xs"
+              ? "text-foreground"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
@@ -124,9 +138,9 @@ export function AuthGateCard({
           aria-selected={mode === "register"}
           onClick={() => switchMode("register")}
           className={cn(
-            "rounded-md py-2 text-xs font-medium transition-colors",
+            "relative z-10 rounded-lg py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
             mode === "register"
-              ? "bg-card text-foreground shadow-xs"
+              ? "text-foreground"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
@@ -156,7 +170,7 @@ export function AuthGateCard({
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-4">
         {mode === "register" && (
-          <div className="space-y-1.5">
+          <div className="optical-page-enter space-y-1.5">
             <label
               htmlFor="auth-full-name"
               className="text-xs font-medium text-muted-foreground"
@@ -169,7 +183,7 @@ export function AuthGateCard({
               autoComplete="name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              placeholder="Alex Rivera"
+              placeholder="Your full name"
               className={INPUT_CLASS}
             />
           </div>
@@ -217,7 +231,7 @@ export function AuthGateCard({
           type="submit"
           size="lg"
           disabled={submitting}
-          className="h-10 w-full gap-2"
+          className="h-10 w-full gap-2 font-medium"
         >
           {submitting ? (
             <>
@@ -238,8 +252,11 @@ export function AuthGateCard({
         </Button>
       </form>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-        Development session tokens are stored in browser <code className="text-foreground">sessionStorage</code> and validated against <code className="text-foreground">GET /api/auth/me</code>. HttpOnly cookie storage is planned for production hardening.
+      <p className="mt-4 border-t border-border/70 pt-3.5 text-[11px] leading-relaxed text-muted-foreground">
+        Development session tokens are stored in browser{" "}
+        <code className="font-mono text-foreground">sessionStorage</code> and validated
+        against <code className="font-mono text-foreground">GET /api/auth/me</code>.
+        HttpOnly cookie storage is planned for production hardening.
       </p>
     </div>
   );

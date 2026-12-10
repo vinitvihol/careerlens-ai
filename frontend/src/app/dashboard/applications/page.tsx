@@ -11,7 +11,7 @@ export default function ApplicationsPage() {
         "Link each application to the exact resume version submitted",
         "Track follow-up dates, recruiter notes, and compatibility snapshots",
       ]}
-      previewNotice="Application CRUD endpoints and PostgreSQL models are scheduled after database configuration is approved."
+      previewNotice="The PostgreSQL applications schema and migrations are ready; application CRUD APIs and UI tracking are scheduled for an upcoming milestone."
     />
   );
 }

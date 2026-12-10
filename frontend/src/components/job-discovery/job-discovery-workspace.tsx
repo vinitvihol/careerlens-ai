@@ -5,13 +5,16 @@ import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
-  Compass,
-  Database,
   Loader2,
   RefreshCw,
   ServerCrash,
 } from "lucide-react";
 
+import {
+  AnimatedNumber,
+  OpticalAperture,
+  StaggerItem,
+} from "@/components/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
@@ -108,7 +111,7 @@ export function JobDiscoveryWorkspace() {
     if (filters.location.trim()) count += 1;
     if (filters.experienceLevel.trim()) count += 1;
     if (filters.employmentType.trim()) count += 1;
-    if (filters.skills.length > 0) count += 1;
+    if (filters.skills.length > 0) count += filters.skills.length;
     return count;
   }, [filters]);
 
@@ -175,6 +178,21 @@ export function JobDiscoveryWorkspace() {
     setFilters((prev) => ({ ...prev, ...patch }));
   }, []);
 
+  const handleToggleSkillFilter = useCallback((skill: string) => {
+    setFetchReason("filter");
+    setFilters((prev) => {
+      const exists = prev.skills.some(
+        (s) => s.toLowerCase() === skill.toLowerCase()
+      );
+      return {
+        ...prev,
+        skills: exists
+          ? prev.skills.filter((s) => s.toLowerCase() !== skill.toLowerCase())
+          : [...prev.skills, skill],
+      };
+    });
+  }, []);
+
   const handleResetFilters = useCallback(() => {
     setFetchReason("filter");
     setFilters(INITIAL_FILTERS);
@@ -217,46 +235,60 @@ export function JobDiscoveryWorkspace() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      {/* Header banner */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-border bg-card p-5 sm:p-6">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
+      {/* Editorial Command Header */}
+      <header className="flex flex-col gap-5 border-b border-border/80 pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+              <span className="size-1.5 rounded-full bg-primary" />
+              Opportunity Intelligence
+            </span>
             <Badge
               variant="outline"
-              className="border-primary/35 bg-primary/10 text-primary"
+              className="border-border-strong bg-surface-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
             >
-              <Database className="mr-1 size-3" />
-              Live PostgreSQL Catalog
-            </Badge>
-            <Badge
-              variant="outline"
-              className="border-[var(--brand-cyan)]/35 bg-[var(--brand-cyan)]/10 text-[var(--brand-cyan)]"
-            >
-              GET /api/jobs
+              PostgreSQL · GET /api/jobs
             </Badge>
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+
+          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Job Discovery
-          </h2>
+          </h1>
+
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Search and filter real job listings persisted in PostgreSQL with server-side keyword search, skills matching, sorting, and pagination.
+            Explore indexed roles persisted in PostgreSQL with debounced server-side
+            keyword search, structured skill filters, sorting, and live role dossiers.
           </p>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={handleRetry}
-          disabled={isLoading}
-          className="gap-1.5"
-        >
-          <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
-          Refresh
-        </Button>
-      </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {!isInitialLoading && !error && (
+            <div className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-2 px-3 py-1.5 text-xs text-muted-foreground">
+              <span className="font-mono text-[10px] uppercase tracking-wider">
+                Indexed
+              </span>
+              <span className="font-mono font-semibold text-foreground">
+                <AnimatedNumber value={total} />
+              </span>
+              <span>{total === 1 ? "role" : "roles"}</span>
+            </div>
+          )}
 
-      {/* Filter & search controls */}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleRetry}
+            disabled={isLoading}
+            className="gap-1.5 border-border-strong bg-surface-2 hover:bg-surface-3"
+          >
+            <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
+            Refresh
+          </Button>
+        </div>
+      </header>
+
+      {/* Hero Command Search & Collapsible Filters */}
       <JobFilters
         filters={filters}
         isSearching={isSearching}
@@ -265,82 +297,68 @@ export function JobDiscoveryWorkspace() {
         onReset={handleResetFilters}
       />
 
-      {/* Status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-        <div>
-          {isInitialLoading ? (
-            <span>Loading job catalog from backend API...</span>
-          ) : error ? (
-            <span className="text-destructive">Unable to retrieve job listings</span>
-          ) : (
-            <span>
-              Showing <strong className="text-foreground">{rangeStart}</strong>–
-              <strong className="text-foreground">{rangeEnd}</strong> of{" "}
-              <strong className="text-foreground">{total}</strong>{" "}
-              {total === 1 ? "job" : "jobs"}
-            </span>
-          )}
-        </div>
-
-        {(isSearching || isPaginating) && (
-          <span className="inline-flex items-center gap-1.5 text-primary">
-            <Loader2 className="size-3.5 animate-spin" />
-            {isPaginating ? "Loading page..." : "Searching backend..."}
-          </span>
-        )}
-      </div>
-
-      {/* Main content */}
+      {/* Main Content */}
       {isInitialLoading ? (
         <div
-          className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_440px]"
+          className="grid items-start gap-6 lg:grid-cols-12"
           aria-label="Initial loading state"
+          aria-busy="true"
         >
-          <div className="space-y-3">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <div
-                key={index}
-                className="space-y-3 rounded-xl border border-border bg-card p-5"
-              >
-                <div className="h-5 w-2/3 animate-pulse rounded bg-muted" />
-                <div className="h-4 w-1/3 animate-pulse rounded bg-muted" />
-                <div className="flex gap-2">
-                  <div className="h-5 w-20 animate-pulse rounded-full bg-muted" />
-                  <div className="h-5 w-24 animate-pulse rounded-full bg-muted" />
-                  <div className="h-5 w-16 animate-pulse rounded-full bg-muted" />
+          <div className="surface-optical overflow-hidden rounded-2xl border border-border-strong/75 bg-card lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-border/80 px-5 py-3.5">
+              <span className="font-mono text-xs text-muted-foreground">
+                Querying PostgreSQL catalog...
+              </span>
+              <OpticalAperture size="sm" variant="scanning" />
+            </div>
+            <div className="divide-y divide-border/70">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div key={index} className="space-y-3 p-5">
+                  <div className="optical-shimmer h-5 w-2/3 rounded bg-surface-2" />
+                  <div className="optical-shimmer h-3.5 w-1/3 rounded bg-surface-2" />
+                  <div className="flex gap-2">
+                    <div className="optical-shimmer h-5 w-20 rounded-md bg-surface-2" />
+                    <div className="optical-shimmer h-5 w-24 rounded-md bg-surface-2" />
+                    <div className="optical-shimmer h-5 w-16 rounded-md bg-surface-2" />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-          <div className="hidden rounded-xl border border-border bg-card/50 p-6 xl:block">
-            <div className="h-6 w-1/2 animate-pulse rounded bg-muted" />
-            <div className="mt-4 h-4 w-full animate-pulse rounded bg-muted" />
-            <div className="mt-2 h-4 w-5/6 animate-pulse rounded bg-muted" />
+
+          <div className="surface-optical hidden space-y-4 rounded-2xl border border-border-strong/75 bg-card p-6 lg:col-span-5 lg:block">
+            <div className="optical-shimmer h-6 w-1/2 rounded bg-surface-2" />
+            <div className="optical-shimmer h-4 w-full rounded bg-surface-2" />
+            <div className="optical-shimmer h-4 w-5/6 rounded bg-surface-2" />
           </div>
         </div>
       ) : error ? (
         <div
           role="alert"
-          className="rounded-xl border border-destructive/40 bg-destructive/5 p-6"
+          className="surface-optical rounded-2xl border border-destructive/40 bg-destructive/5 p-6"
         >
-          <div className="flex items-start gap-3">
+          <div className="flex items-start gap-3.5">
             {isApiUnavailable ? (
               <ServerCrash className="mt-0.5 size-5 shrink-0 text-destructive" />
             ) : (
               <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" />
             )}
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-foreground">
+              <h2 className="font-heading text-base font-semibold text-foreground">
                 {isApiUnavailable
                   ? "Backend API unavailable"
                   : `Request failed (HTTP ${error.statusCode})`}
-              </h3>
+              </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {error.message}
               </p>
               {isApiUnavailable && (
                 <p className="text-xs text-muted-foreground">
-                  Configured endpoint: <code className="text-foreground">{getApiBaseUrl()}/api/jobs</code>. Ensure the FastAPI server and PostgreSQL are running.
+                  Configured endpoint:{" "}
+                  <code className="font-mono text-foreground">
+                    {getApiBaseUrl()}/api/jobs
+                  </code>
+                  . Ensure the FastAPI server and PostgreSQL are running.
                 </p>
               )}
               <div className="pt-2">
@@ -349,7 +367,7 @@ export function JobDiscoveryWorkspace() {
                   variant="outline"
                   size="sm"
                   onClick={handleRetry}
-                  className="gap-1.5"
+                  className="gap-1.5 border-border-strong bg-background"
                 >
                   <RefreshCw className="size-3.5" />
                   Retry request
@@ -359,16 +377,16 @@ export function JobDiscoveryWorkspace() {
           </div>
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border bg-card/50 p-10 text-center">
-          <Compass className="mx-auto mb-3 size-9 text-muted-foreground/70" />
-          <h3 className="text-base font-semibold text-foreground">
+        <div className="surface-optical flex flex-col items-center rounded-2xl border border-dashed border-border-strong/80 bg-card/60 p-10 text-center">
+          <OpticalAperture size="md" variant="idle" className="mb-3.5" />
+          <h2 className="font-heading text-base font-semibold text-foreground">
             {activeFilterCount > 0
               ? "No jobs match your current filters"
               : "No jobs ingested in PostgreSQL yet"}
-          </h3>
+          </h2>
           <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-muted-foreground">
             {activeFilterCount > 0
-              ? "Try adjusting or clearing your keyword, location, experience, or skill filters."
+              ? "Adjust or clear your keyword, location, experience, or skill filters to widen the search."
               : "The backend API responded cleanly with 0 listings. Use scripts/ingest_jobs.py to import real job opportunities into PostgreSQL."}
           </p>
           {activeFilterCount > 0 && (
@@ -378,6 +396,7 @@ export function JobDiscoveryWorkspace() {
                 variant="outline"
                 size="sm"
                 onClick={handleResetFilters}
+                className="border-border-strong bg-surface-2 hover:bg-surface-3"
               >
                 Reset all filters
               </Button>
@@ -385,27 +404,67 @@ export function JobDiscoveryWorkspace() {
           )}
         </div>
       ) : (
-        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_440px]">
-          <div className="space-y-4">
+        <div className="grid items-start gap-6 lg:grid-cols-12">
+          {/* Left Column: Opportunity Ledger */}
+          <div className="surface-optical overflow-hidden rounded-2xl border border-border-strong/75 bg-card lg:col-span-7">
+            {/* Ledger Telemetry Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 bg-surface-2/40 px-4 py-3 text-xs text-muted-foreground sm:px-5">
+              <span>
+                Showing{" "}
+                <strong className="font-mono tabular-nums text-foreground">
+                  {rangeStart}–{rangeEnd}
+                </strong>{" "}
+                of{" "}
+                <strong className="font-mono tabular-nums text-foreground">
+                  {total}
+                </strong>{" "}
+                {total === 1 ? "job" : "jobs"}
+              </span>
+
+              {isSearching || isPaginating ? (
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-primary">
+                  <Loader2 className="size-3 animate-spin" />
+                  {isPaginating ? "Loading page..." : "Searching PostgreSQL..."}
+                </span>
+              ) : (
+                <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                  Page {currentPage} of {totalPages}
+                </span>
+              )}
+            </div>
+
+            {/* Subtle indeterminate optical bar when querying */}
+            {(isSearching || isPaginating) && (
+              <div aria-hidden="true" className="optical-shimmer h-[2px] w-full bg-primary/25" />
+            )}
+
+            {/* Ledger Rows */}
             <div
               className={cn(
-                "space-y-3 transition-opacity duration-150",
-                (isSearching || isPaginating) && "opacity-60"
+                "divide-y divide-border/70 transition-opacity duration-150",
+                (isSearching || isPaginating) && "opacity-65"
               )}
             >
-              {items.map((job) => (
-                <JobCard
+              {items.map((job, index) => (
+                <StaggerItem
                   key={job.id}
-                  job={job}
-                  isSelected={selectedJobId === job.id}
-                  onSelect={(id) => setSelectedJobId(id)}
-                />
+                  index={index}
+                  stepMs={30}
+                  maxDelayMs={210}
+                  distance="sm"
+                >
+                  <JobCard
+                    job={job}
+                    isSelected={selectedJobId === job.id}
+                    onSelect={(id) => setSelectedJobId(id)}
+                  />
+                </StaggerItem>
               ))}
             </div>
 
-            {/* Server-side pagination */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
-              <p className="text-xs text-muted-foreground">
+            {/* Integrated Pagination Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 bg-surface-2/35 px-4 py-3 sm:px-5">
+              <p className="font-mono text-xs tabular-nums text-muted-foreground">
                 Page <strong className="text-foreground">{currentPage}</strong> of{" "}
                 <strong className="text-foreground">{totalPages}</strong>
               </p>
@@ -417,7 +476,7 @@ export function JobDiscoveryWorkspace() {
                   size="sm"
                   disabled={effectiveOffset <= 0 || isLoading}
                   onClick={() => handlePageChange(effectiveOffset - pageSize)}
-                  className="gap-1"
+                  className="gap-1 border-border-strong bg-surface-2 hover:bg-surface-3"
                 >
                   <ChevronLeft className="size-3.5" />
                   Previous
@@ -428,7 +487,7 @@ export function JobDiscoveryWorkspace() {
                   size="sm"
                   disabled={effectiveOffset + items.length >= total || isLoading}
                   onClick={() => handlePageChange(effectiveOffset + pageSize)}
-                  className="gap-1"
+                  className="gap-1 border-border-strong bg-surface-2 hover:bg-surface-3"
                 >
                   Next
                   <ChevronRight className="size-3.5" />
@@ -437,10 +496,16 @@ export function JobDiscoveryWorkspace() {
             </div>
           </div>
 
-          <JobDetailPanel
-            jobId={selectedJobId}
-            onClose={() => setSelectedJobId(null)}
-          />
+          {/* Right Column: Sticky Opportunity Dossier (Desktop) / Sheet (Mobile) */}
+          <div className="lg:col-span-5">
+            <JobDetailPanel
+              jobId={selectedJobId}
+              totalCatalogCount={total}
+              activeSkills={filters.skills}
+              onToggleSkillFilter={handleToggleSkillFilter}
+              onClose={() => setSelectedJobId(null)}
+            />
+          </div>
         </div>
       )}
     </div>

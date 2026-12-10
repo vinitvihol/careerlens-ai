@@ -1,42 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-
 import { Menu, X } from "lucide-react";
 
 import { ApiStatusBadge } from "@/components/layout/api-status-badge";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const NAV_LINKS = [
   { href: "#product-demo", label: "Product" },
-  { href: "#intelligence", label: "Intelligence" },
+  { href: "#capabilities", label: "Capabilities" },
   { href: "#workflow", label: "Workflow" },
 ];
 
 export function LandingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [authNotice, setAuthNotice] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      {/* Thin top rule */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#3b82f6]/30 to-transparent" />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground"
+      >
+        Skip to main content
+      </a>
 
-      <div className="border-b border-white/[0.06] bg-[#050811]/80 backdrop-blur-xl">
+      {/* Precision optical top hairline */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-primary/45 to-transparent" />
+
+      <div className="border-b border-border bg-background/85 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
           <BrandLogo />
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+          <nav
+            className="hidden items-center gap-7 md:flex"
+            aria-label="Primary navigation"
+          >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[13px] font-medium text-[#64748b] transition-colors hover:text-[#e2e8f0]"
+                className="rounded px-1.5 py-1 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               >
                 {link.label}
               </a>
@@ -47,16 +66,18 @@ export function LandingNavbar() {
           <div className="hidden items-center gap-2 md:flex">
             <ApiStatusBadge />
             <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setAuthNotice((v) => !v)}
-              className="text-[13px] font-medium text-[#64748b] transition-colors hover:text-[#e2e8f0] px-3 py-1.5"
+            <Link
+              href="/dashboard/resume-analyzer"
+              className="rounded-md px-3 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             >
               Sign in
-            </button>
+            </Link>
             <Link
               href="/dashboard"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#3b82f6] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#2563eb]"
+              className={cn(
+                buttonVariants({ size: "default" }),
+                "optical-interactive h-8 px-4 text-[13px] font-semibold"
+              )}
             >
               Get started
             </Link>
@@ -69,7 +90,8 @@ export function LandingNavbar() {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex size-9 items-center justify-center rounded-md border border-white/[0.1] text-[#94a3b8]"
+              aria-expanded={mobileOpen}
+              className="inline-flex size-9 items-center justify-center rounded-md border border-border-strong bg-surface-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             >
               {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
@@ -77,57 +99,46 @@ export function LandingNavbar() {
         </div>
       </div>
 
-      {/* Auth notice banner */}
-      {authNotice && (
-        <div className="border-b border-white/[0.06] bg-[#0b1120]/95 px-5 py-3 text-xs text-[#64748b]">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-            <span>
-              Authentication is planned for a future milestone. Explore the workspace using sample demonstration data now.
-            </span>
-            <div className="flex items-center gap-4">
-              <Link href="/dashboard" className="font-medium text-[#3b82f6] hover:underline">
-                Open dashboard preview
-              </Link>
-              <button onClick={() => setAuthNotice(false)} className="hover:text-[#e2e8f0]">Dismiss</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Mobile drawer */}
+      {/* Mobile menu drawer */}
       {mobileOpen && (
-        <div className="border-b border-white/[0.06] bg-[#050811]/98 px-5 py-4 md:hidden">
-          <div className="flex flex-col gap-1">
+        <div className="optical-page-enter border-b border-border bg-background/95 px-5 py-4 backdrop-blur-xl md:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm text-[#64748b] hover:bg-white/[0.04] hover:text-[#e2e8f0]"
+                className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
               >
                 {link.label}
               </a>
             ))}
             <div className="mt-3 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => { setAuthNotice(true); setMobileOpen(false); }}
-                className={cn(buttonVariants({ variant: "outline" }), "w-full text-sm")}
+              <Link
+                href="/dashboard/resume-analyzer"
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "h-10 w-full border-border-strong bg-surface-2 text-sm"
+                )}
               >
-                Sign in (Planned)
-              </button>
+                Sign in to Resume Analyzer
+              </Link>
               <Link
                 href="/dashboard"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-10 w-full items-center justify-center rounded-md bg-[#3b82f6] text-sm font-semibold text-white"
+                className={cn(
+                  buttonVariants({ variant: "default" }),
+                  "h-10 w-full text-sm font-semibold"
+                )}
               >
                 Get started
               </Link>
             </div>
-            <div className="mt-3 pt-3 border-t border-white/[0.06]">
+            <div className="mt-3 border-t border-border pt-3">
               <ApiStatusBadge showDetails />
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </header>

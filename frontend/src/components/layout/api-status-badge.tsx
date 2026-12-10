@@ -38,7 +38,7 @@ export function ApiStatusBadge({
   }[status];
 
   return (
-    <div className={cn("inline-flex items-center gap-2", className)}>
+    <div className={cn("inline-flex items-center gap-1.5", className)}>
       <div
         className={cn(
           "inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium",
@@ -50,10 +50,10 @@ export function ApiStatusBadge({
             : error ?? "Checking FastAPI backend health endpoint"
         }
       >
-        <span className={cn("size-2 rounded-full", statusConfig.dotClass)} />
+        <span className={cn("size-1.5 rounded-full", statusConfig.dotClass)} />
         <span>API: {statusConfig.label}</span>
         {showDetails && status === "connected" && data && (
-          <span className="hidden text-[11px] opacity-80 sm:inline">
+          <span className="hidden font-mono text-[11px] opacity-80 sm:inline">
             · v{data.version}
           </span>
         )}
@@ -70,7 +70,7 @@ export function ApiStatusBadge({
         disabled={status === "loading"}
         aria-label="Refresh backend API status"
         title="Re-check FastAPI /api/health"
-        className="inline-flex size-7 items-center justify-center rounded-md border border-border/80 bg-card/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+        className="inline-flex size-7 items-center justify-center rounded-md border border-border-strong bg-surface-2 text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50"
       >
         <RefreshCw
           className={cn("size-3.5", status === "loading" && "animate-spin")}

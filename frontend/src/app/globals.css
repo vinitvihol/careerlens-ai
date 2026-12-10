@@ -9,7 +9,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border-strong: var(--border-strong);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -47,78 +52,95 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* ─── Light theme ─────────────────────────────────────────────── */
+/* ─── Light theme ("Editorial Ivory") ───────────────────────────────────── */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f7f8fa;
+  --foreground: #0b1220;
+  --surface-1: #ffffff;
+  --surface-2: #f1f4f9;
+  --surface-3: #e6ecf5;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0b1220;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #0b1220;
   --primary: #2563eb;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
+  --secondary: #f1f4f9;
+  --secondary-foreground: #0b1220;
+  --muted: #f1f4f9;
   --muted-foreground: #475569;
   --accent: #eff6ff;
   --accent-foreground: #1e40af;
   --destructive: #dc2626;
   --border: #e2e8f0;
+  --border-strong: #cbd5e1;
   --input: #cbd5e1;
-  --ring: #3b82f6;
-  --brand-cyan: #06b6d4;
-  --brand-violet: #6d28d9;
+  --ring: #2563eb;
+  --brand-cyan: #0891b2;
+  --brand-violet: #7c3aed;
   --chart-1: #2563eb;
-  --chart-2: #6d28d9;
-  --chart-3: #0ea5e9;
+  --chart-2: #7c3aed;
+  --chart-3: #0891b2;
   --chart-4: #10b981;
   --chart-5: #f59e0b;
   --radius: 0.5rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
+  --sidebar-foreground: #334155;
   --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
+  --sidebar-accent: #f1f4f9;
+  --sidebar-accent-foreground: #0b1220;
   --sidebar-border: #e2e8f0;
-  --sidebar-ring: #3b82f6;
+  --sidebar-ring: #2563eb;
+  /* ─── Optical Precision 2.0 Motion Tokens ─── */
+  --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-ambient: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-micro: 140ms;
+  --dur-ui: 220ms;
+  --dur-panel: 300ms;
+  --dur-reveal: 500ms;
+  --dur-ambient: 7000ms;
 }
 
-/* ─── Dark theme (editorial midnight system) ───────────────────── */
+/* ─── Dark theme ("Obsidian Precision") ────────────────────────────────── */
 .dark {
-  --background: #050811;
-  --foreground: #f1f5f9;
-  --card: #0b1120;
-  --card-foreground: #f1f5f9;
-  --popover: #0b1120;
-  --popover-foreground: #f1f5f9;
+  --background: #05070d;
+  --foreground: #f4f7fb;
+  --surface-1: #0c111e;
+  --surface-2: #12192b;
+  --surface-3: #19233a;
+  --card: #0c111e;
+  --card-foreground: #f4f7fb;
+  --popover: #0c111e;
+  --popover-foreground: #f4f7fb;
   --primary: #3b82f6;
   --primary-foreground: #ffffff;
-  --secondary: #101726;
+  --secondary: #12192b;
   --secondary-foreground: #e2e8f0;
-  --muted: #101726;
-  --muted-foreground: #64748b;
-  --accent: #0d1d3e;
+  --muted: #12192b;
+  --muted-foreground: #8b9ab2;
+  --accent: #0f1f3d;
   --accent-foreground: #93c5fd;
   --destructive: #ef4444;
-  --border: rgba(148, 163, 184, 0.13);
-  --input: rgba(148, 163, 184, 0.18);
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.26);
+  --input: rgba(148, 163, 184, 0.24);
   --ring: #60a5fa;
   --brand-cyan: #22d3ee;
   --brand-violet: #8b5cf6;
   --chart-1: #3b82f6;
   --chart-2: #8b5cf6;
   --chart-3: #22d3ee;
-  --chart-4: #34d399;
-  --chart-5: #fbbf24;
-  --sidebar: #060a14;
-  --sidebar-foreground: #cbd5e1;
+  --chart-4: #10b981;
+  --chart-5: #f59e0b;
+  --sidebar: #080b14;
+  --sidebar-foreground: #9ba7bc;
   --sidebar-primary: #3b82f6;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #0e1828;
-  --sidebar-accent-foreground: #f1f5f9;
-  --sidebar-border: rgba(148, 163, 184, 0.1);
+  --sidebar-accent: #12192b;
+  --sidebar-accent-foreground: #f4f7fb;
+  --sidebar-border: rgba(148, 163, 184, 0.12);
   --sidebar-ring: #60a5fa;
 }
 
@@ -136,41 +158,60 @@
   }
 }
 
-/* ─── Landing editorial utilities ──────────────────────────────── */
+/* ─── Optical Precision Editorial Utilities ─────────────────────────────── */
 @layer utilities {
   .editorial-grid {
     background-image:
-      linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+      linear-gradient(rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
     background-size: 80px 80px;
   }
 
+  .dark .editorial-grid {
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .optical-dots {
+    background-image: radial-gradient(rgba(37, 99, 235, 0.11) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .dark .optical-dots {
+    background-image: radial-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
   .hairline {
-    border-color: rgba(148, 163, 184, 0.13);
+    border-color: var(--border);
   }
 
   .text-display {
-    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+    font-size: clamp(2.75rem, 5.5vw, 4.75rem);
     font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.04;
+    letter-spacing: -0.035em;
+    line-height: 1.03;
   }
 
   .text-display-sm {
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+    font-size: clamp(1.875rem, 3.6vw, 3rem);
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     line-height: 1.08;
   }
 
   .text-label {
+    font-family: var(--font-geist-mono), monospace;
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
-  /* Prism beam animations */
   @keyframes prism-pulse {
     0%, 100% { opacity: 0.55; }
     50% { opacity: 0.85; }
@@ -178,12 +219,6 @@
   @keyframes float-card {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-6px); }
-  }
-  @keyframes scan-line {
-    0% { transform: translateY(0); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(100%); opacity: 0; }
   }
   @keyframes count-up {
     from { opacity: 0; transform: translateY(4px); }
@@ -201,5 +236,266 @@
   }
   .animate-count-up {
     animation: count-up 0.6s ease-out forwards;
+  }
+
+  /* ─── Optical Precision 2.0 Surface & Motion Utilities ─── */
+  .surface-optical {
+    box-shadow:
+      0 1px 2px rgba(11, 18, 32, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .dark .surface-optical {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .optical-interactive {
+    transition:
+      transform var(--dur-micro) var(--ease-snappy),
+      border-color var(--dur-micro) var(--ease-snappy),
+      background-color var(--dur-micro) var(--ease-snappy);
+  }
+
+  .optical-interactive:active {
+    transform: scale(0.99);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .optical-interactive:hover {
+      transform: translateY(-1px);
+    }
+    .optical-interactive:active {
+      transform: scale(0.99);
+    }
+  }
+
+  @keyframes optical-page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes optical-reveal-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--reveal-y, 10px));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes optical-rail-in {
+    from {
+      opacity: 0;
+      transform: scaleY(0.2);
+    }
+    to {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes optical-backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes optical-drawer-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes optical-shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes optical-scan-sweep {
+    0% {
+      transform: translateY(-10%);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.9;
+    }
+    85% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(110%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes optical-aperture-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes optical-beam-pulse {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+
+  .optical-page-enter {
+    animation: optical-page-enter var(--dur-panel) var(--ease-optical);
+  }
+
+  [data-reveal="enter"] {
+    animation: optical-reveal-enter var(--dur-reveal) var(--ease-optical)
+      var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-reveal="waiting"] {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 12px));
+  }
+
+  [data-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-reveal) var(--ease-optical) var(--reveal-delay, 0ms),
+      transform var(--dur-reveal) var(--ease-optical) var(--reveal-delay, 0ms);
+  }
+
+  .optical-rail-active {
+    transform-origin: center;
+    animation: optical-rail-in var(--dur-ui) var(--ease-optical) both;
+  }
+
+  .optical-drawer-backdrop {
+    animation: optical-backdrop-in 200ms var(--ease-snappy) both;
+  }
+
+  .optical-drawer-panel {
+    animation: optical-drawer-in 280ms var(--ease-optical) both;
+  }
+
+  .optical-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .optical-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(59, 130, 246, 0.08) 50%,
+      transparent 100%
+    );
+    animation: optical-shimmer 1.6s var(--ease-ambient) infinite;
+    pointer-events: none;
+  }
+
+  .optical-scan-line {
+    animation: optical-scan-sweep 2.2s var(--ease-optical) infinite;
+    pointer-events: none;
+  }
+
+  .optical-aperture-orbit {
+    transform-origin: center;
+    animation: optical-aperture-orbit 18s linear infinite;
+  }
+
+  .optical-aperture-beam {
+    animation: optical-beam-pulse 4s var(--ease-ambient) infinite;
+  }
+
+  @keyframes optical-sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .optical-sheet-in {
+    animation: optical-sheet-in 280ms var(--ease-optical) both;
+  }
+
+  @keyframes optical-prism-sweep {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  .optical-prism-sweep {
+    animation: optical-prism-sweep var(--dur-ambient) var(--ease-ambient) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-prism-pulse,
+  .animate-float-card,
+  .animate-float-card-delayed,
+  .animate-count-up,
+  .optical-page-enter,
+  .optical-rail-active,
+  .optical-drawer-backdrop,
+  .optical-drawer-panel,
+  .optical-shimmer::after,
+  .optical-scan-line,
+  .optical-aperture-orbit,
+  .optical-aperture-beam,
+  .optical-sheet-in,
+  .optical-prism-sweep {
+    animation: none !important;
+    transition: none !important;
+  }
+  .optical-interactive,
+  .optical-interactive:hover,
+  .optical-interactive:active {
+    transition: none !important;
+    transform: none !important;
+  }
+  [data-reveal="waiting"],
+  [data-reveal="visible"],
+  [data-reveal="enter"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
   }
 }

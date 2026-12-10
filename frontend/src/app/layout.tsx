@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,9 +21,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CareerLens AI — See your potential. Find your opportunity.",
+  title: "CareerLens AI — Your career. Seen differently.",
   description:
-    "AI-powered career intelligence platform for resume analysis, intelligent job matching, skill gap identification, and job application tracking.",
+    "Optical-precision career intelligence platform for structured resume analysis, PostgreSQL job discovery, skill gap mapping, and application tracking.",
 };
 
 export default function RootLayout({
@@ -28,10 +34,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full`}
+      className={`${plusJakartaSans.variable} ${geistSans.variable} ${geistMono.variable} dark h-full`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

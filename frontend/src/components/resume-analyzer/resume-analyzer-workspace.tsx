@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Database, LogOut, RefreshCw, UserCheck } from "lucide-react";
+import { LogOut, RefreshCw, UserCheck } from "lucide-react";
 
+import { AnimatedNumber, OpticalAperture } from "@/components/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
@@ -134,53 +135,58 @@ export function ResumeAnalyzerWorkspace() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      {/* Header banner */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-border bg-card p-5 sm:p-6">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
+      {/* Editorial Workspace Header */}
+      <header className="flex flex-col gap-5 border-b border-border/80 pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+              <span className="size-1.5 rounded-full bg-primary" />
+              Document Intelligence
+            </span>
             <Badge
               variant="outline"
-              className="border-primary/35 bg-primary/10 text-primary"
+              className="border-border-strong bg-surface-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
             >
-              <Database className="mr-1 size-3" />
-              Live PostgreSQL &amp; PyMuPDF Pipeline
-            </Badge>
-            <Badge
-              variant="outline"
-              className="border-[var(--brand-cyan)]/35 bg-[var(--brand-cyan)]/10 text-[var(--brand-cyan)]"
-            >
-              /api/resumes/*
+              PyMuPDF · /api/resumes/*
             </Badge>
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+
+          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Resume Analyzer
-          </h2>
+          </h1>
+
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Upload PDF resumes to extract multi-page text with PyMuPDF, identify candidate profile details and categorized skills, and persist structured analysis per user account.
+            Upload PDF resumes for multi-page PyMuPDF extraction, inspect candidate
+            contact and skill coverage, and manage private resume history per account.
           </p>
         </div>
 
         {authStatus === "authenticated" && user && (
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-2 px-3 py-1.5 text-xs text-muted-foreground">
               <UserCheck className="size-3.5 text-[var(--brand-cyan)]" />
-              <span className="max-w-[200px] truncate font-medium text-foreground">
+              <span className="max-w-[180px] truncate font-medium text-foreground">
                 {user.full_name || user.email}
               </span>
+              <span className="border-l border-border pl-2 font-mono text-[11px] text-muted-foreground">
+                <AnimatedNumber value={historyTotal} /> saved
+              </span>
             </div>
+
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => setRefreshNonce((n) => n + 1)}
               disabled={historyLoading}
-              className="gap-1.5"
+              className="gap-1.5 border-border-strong bg-surface-2 hover:bg-surface-3"
             >
               <RefreshCw
                 className={cn("size-3.5", historyLoading && "animate-spin")}
               />
               Refresh
             </Button>
+
             <Button
               type="button"
               variant="ghost"
@@ -193,14 +199,22 @@ export function ResumeAnalyzerWorkspace() {
             </Button>
           </div>
         )}
-      </div>
+      </header>
 
-      {/* Auth Gate or Authenticated Workspace */}
+      {/* Auth Checking / Auth Gate / Authenticated Workspace */}
       {authStatus === "checking" ? (
-        <div className="mx-auto max-w-lg space-y-3 rounded-xl border border-border bg-card p-6">
-          <div className="h-5 w-1/2 animate-pulse rounded bg-muted" />
-          <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
-          <div className="h-10 w-full animate-pulse rounded bg-muted" />
+        <div
+          className="surface-optical mx-auto max-w-lg space-y-4 rounded-2xl border border-border-strong/75 bg-card p-6 sm:p-8"
+          aria-busy="true"
+        >
+          <div className="flex items-center gap-3">
+            <OpticalAperture size="sm" variant="scanning" />
+            <div className="flex-1 space-y-2">
+              <div className="optical-shimmer h-5 w-1/2 rounded bg-surface-2" />
+              <div className="optical-shimmer h-3.5 w-3/4 rounded bg-surface-2" />
+            </div>
+          </div>
+          <div className="optical-shimmer h-10 w-full rounded-lg bg-surface-2" />
         </div>
       ) : authStatus === "unauthenticated" || !token ? (
         <AuthGateCard

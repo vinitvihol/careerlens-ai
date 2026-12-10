@@ -1,88 +1,95 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { HeroTelemetryCards } from "@/components/landing/hero-telemetry";
-import { PrismArtwork } from "@/components/landing/prism-artwork";
+import { HeroOpticalStage } from "@/components/landing/hero-optical-stage";
+import { Reveal } from "@/components/motion";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#050811] pt-14">
-      {/* Editorial dot-grid background */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: `radial-gradient(rgba(59,130,246,0.09) 1px, transparent 1px)`,
-          backgroundSize: "40px 40px",
-        }}
-      />
-      {/* Atmospheric bloom */}
-      <div className="pointer-events-none absolute left-1/4 top-1/3 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1e3a5f]/12 blur-[120px]" />
-      <div className="pointer-events-none absolute right-1/4 top-1/4 h-[300px] w-[300px] rounded-full bg-[#1e1b4b]/10 blur-[80px]" />
+    <section className="relative overflow-hidden bg-background pt-14">
+      {/* Optical dot-grid background (adapts cleanly to both dark & light themes) */}
+      <div className="optical-dots pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto grid min-h-[calc(100vh-56px)] max-w-6xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-6 lg:grid-cols-2 lg:py-0">
+      {/* Restrained directional optical luminescence */}
+      <div className="pointer-events-none absolute left-1/4 top-1/3 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[120px]" />
 
-        {/* ── Left column: Editorial copy ── */}
+      <div className="relative mx-auto grid min-h-[calc(100vh-56px)] max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
+        {/* Left column: Editorial copy */}
         <div className="order-2 max-w-[540px] lg:order-1">
-          {/* Overline label */}
-          <p className="text-label mb-8 text-xs text-[#3b82f6]">Career Intelligence Platform</p>
+          <Reveal immediate distance="sm" delayMs={0}>
+            <p className="text-label mb-6 text-primary">
+              Career Intelligence Platform
+            </p>
+          </Reveal>
 
-          {/* Display headline */}
-          <h1 className="text-display text-[#f1f5f9]">
-            Your career.{" "}
-            <span className="block text-[#3b82f6]">Seen</span>
-            <span className="block">differently.</span>
-          </h1>
+          <Reveal immediate distance="md" delayMs={60}>
+            <h1 className="text-display text-foreground">
+              Your career.{" "}
+              <span className="block text-primary">Seen</span>
+              <span className="block">differently.</span>
+            </h1>
+          </Reveal>
 
-          {/* Editorial subtext */}
-          <p className="mt-7 max-w-sm text-[1.0625rem] leading-relaxed text-[#64748b]">
-            CareerLens AI extracts signal from your resume, finds the roles that
-            fit, and shows exactly where your profile needs strengthening.
-          </p>
+          <Reveal immediate distance="sm" delayMs={120}>
+            <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-muted-foreground">
+              CareerLens AI extracts structured career evidence from PDF resumes via
+              PyMuPDF and indexes real opportunities inside PostgreSQL — built for clarity,
+              never fabricated metrics.
+            </p>
+          </Reveal>
 
-          {/* CTAs */}
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              href="/dashboard"
-              className="inline-flex h-11 items-center gap-2.5 rounded-md bg-[#3b82f6] px-6 text-[0.9375rem] font-semibold text-white transition-all hover:bg-[#2563eb] hover:gap-3"
-            >
-              Get started
-              <ArrowRight className="size-4" />
-            </Link>
-            <a
-              href="#product-demo"
-              className="inline-flex h-11 items-center gap-2 rounded-md border border-white/[0.1] px-6 text-[0.9375rem] font-medium text-[#94a3b8] transition-colors hover:border-white/[0.2] hover:text-[#e2e8f0]"
-            >
-              Explore product
-            </a>
-          </div>
+          <Reveal immediate distance="sm" delayMs={170}>
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="/dashboard"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "optical-interactive h-11 gap-2.5 px-6 text-[0.9375rem] font-semibold"
+                )}
+              >
+                Get Started
+                <ArrowRight className="size-4" />
+              </Link>
+              <a
+                href="#product-demo"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "optical-interactive h-11 border-border-strong bg-surface-2 px-6 text-[0.9375rem] font-medium text-foreground hover:bg-surface-3"
+                )}
+              >
+                Explore Product
+              </a>
+            </div>
+          </Reveal>
 
-          {/* Editorial fact strip */}
-          <div className="mt-14 flex items-start gap-8 border-t border-white/[0.06] pt-7">
-            {[
-              { value: "4", label: "AI/ML modules" },
-              { value: "11", label: "Platform modules" },
-              { value: "100%", label: "Open source" },
-            ].map((item) => (
-              <div key={item.label}>
-                <p className="font-mono text-xl font-semibold tracking-tight text-[#e2e8f0]">{item.value}</p>
-                <p className="mt-0.5 text-[11px] text-[#475569]">{item.label}</p>
-              </div>
-            ))}
-          </div>
+          {/* Editorial architecture fact strip */}
+          <Reveal immediate distance="sm" delayMs={220}>
+            <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-7">
+              {[
+                { value: "PyMuPDF", label: "PDF text extraction" },
+                { value: "PG 18", label: "Job & resume storage" },
+                { value: "JWT", label: "User-scoped privacy" },
+              ].map((item) => (
+                <div key={item.label}>
+                  <p className="font-mono text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                    {item.value}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{item.label}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
-        {/* ── Right column: Prism artwork + telemetry overlay ── */}
-        <div className="order-1 relative lg:order-2">
-          {/* Telemetry cards floating over the prism */}
-          <div className="relative mx-auto max-w-[520px]">
-            <HeroTelemetryCards />
-            <PrismArtwork className="w-full" />
-          </div>
+        {/* Right column: Theme-adaptive Optical Aperture Stage + Prism */}
+        <div className="order-1 lg:order-2">
+          <Reveal immediate distance="md" delayMs={90}>
+            <HeroOpticalStage />
+          </Reveal>
         </div>
       </div>
-
-      {/* Bottom fade to next section */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050811] to-transparent" />
     </section>
   );
 }
