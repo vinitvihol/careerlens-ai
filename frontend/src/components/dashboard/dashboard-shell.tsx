@@ -36,13 +36,13 @@ const NAV_ITEMS: DashboardNavItem[] = [
     href: "/dashboard/resume-analyzer",
     label: "Resume Analyzer",
     icon: FileSearch,
-    badge: "Planned",
+    badge: "Live",
   },
   {
     href: "/dashboard/job-discovery",
     label: "Job Discovery",
     icon: Compass,
-    badge: "Planned",
+    badge: "Live",
   },
   {
     href: "/dashboard/job-matching",
@@ -105,7 +105,14 @@ function SidebarNav({
               <span className="truncate">{item.label}</span>
             </span>
             {item.badge && (
-              <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+              <span
+                className={cn(
+                  "rounded px-1.5 py-0.5 text-[10px] font-medium",
+                  item.badge === "Live"
+                    ? "bg-primary/15 text-primary"
+                    : "bg-muted text-muted-foreground"
+                )}
+              >
                 {item.badge}
               </span>
             )}
@@ -199,12 +206,22 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
                 {currentTitle}
               </h1>
-              <Badge
-                variant="outline"
-                className="hidden border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 sm:inline-flex"
-              >
-                Demo Preview Data
-              </Badge>
+              {pathname === "/dashboard/job-discovery" ||
+              pathname === "/dashboard/resume-analyzer" ? (
+                <Badge
+                  variant="outline"
+                  className="hidden border-primary/35 bg-primary/10 text-primary sm:inline-flex"
+                >
+                  Live PostgreSQL API
+                </Badge>
+              ) : (
+                <Badge
+                  variant="outline"
+                  className="hidden border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 sm:inline-flex"
+                >
+                  Demo Preview Data
+                </Badge>
+              )}
             </div>
           </div>
 

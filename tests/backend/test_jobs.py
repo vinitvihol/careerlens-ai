@@ -58,21 +58,21 @@ class JobDiscoveryApiTests(unittest.TestCase):
         records = [
             {
                 "title": "Senior Backend Engineer",
-                "company": "Northstar Labs",
+                "company": "Northstar TestCo",
                 "location": "Remote - US",
-                "description": "Build scalable FastAPI and PostgreSQL microservices.",
-                "required_skills": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+                "description": "Build scalable FastAPI and PostgreSQL careerlens_microservices.",
+                "required_skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "SkillAlpha"],
                 "source_url": "https://example.com/jobs/101",
                 "source_name": "partner_feed",
                 "external_id": "ext-101",
                 "employment_type": "full_time",
                 "experience_level": "senior",
-                "posted_at": datetime(2026, 12, 5, 12, 0, tzinfo=timezone.utc).isoformat(),
+                "posted_at": datetime(2099, 12, 5, 12, 0, tzinfo=timezone.utc).isoformat(),
                 "job_metadata": {"remote": True},
             },
             {
                 "title": "Machine Learning Engineer",
-                "company": "Aether AI",
+                "company": "Aether TestCo",
                 "location": "London, UK",
                 "description": "Train NLP models using PyTorch and Scikit-learn.",
                 "required_skills": ["Python", "PyTorch", "Scikit-learn"],
@@ -81,11 +81,11 @@ class JobDiscoveryApiTests(unittest.TestCase):
                 "external_id": "ext-102",
                 "employment_type": "full_time",
                 "experience_level": "mid",
-                "posted_at": datetime(2026, 12, 8, 9, 0, tzinfo=timezone.utc).isoformat(),
+                "posted_at": datetime(2099, 12, 8, 9, 0, tzinfo=timezone.utc).isoformat(),
             },
             {
                 "title": "Frontend TypeScript Engineer",
-                "company": "Meridian Systems",
+                "company": "Meridian TestCo",
                 "location": "Remote - Europe",
                 "description": "Build Next.js and React interfaces with JavaScript/TypeScript.",
                 "required_skills": ["TypeScript", "JavaScript", "React", "Next.js"],
@@ -94,7 +94,7 @@ class JobDiscoveryApiTests(unittest.TestCase):
                 "external_id": "ext-103",
                 "employment_type": "contract",
                 "experience_level": "mid",
-                "posted_at": datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc).isoformat(),
+                "posted_at": datetime(2099, 12, 1, 8, 0, tzinfo=timezone.utc).isoformat(),
             },
         ]
         result = ingest_job_records(self.db, records)
@@ -118,7 +118,7 @@ class JobDiscoveryApiTests(unittest.TestCase):
             },
             {
                 "title": "  senior backend engineer ",
-                "company": "northstar labs",
+                "company": "northstar testco",
                 "location": "remote - us",
                 "description": "Duplicate by normalized dedup_key",
                 "source_url": "https://example.com/jobs/101",
@@ -165,13 +165,14 @@ class JobDiscoveryApiTests(unittest.TestCase):
             self.assertEqual(file_res.inserted, 1)
 
     def test_list_get_and_privacy_of_public_endpoints(self) -> None:
+        baseline = self.client.get("/api/jobs", params={"limit": 1}).json()["total"]
         self._seed_sample_jobs()
 
-        list_resp = self.client.get("/api/jobs")
+        list_resp = self.client.get("/api/jobs", params={"limit": 50})
         self.assertEqual(list_resp.status_code, 200)
         body = list_resp.json()
-        self.assertEqual(body["total"], 3)
-        self.assertEqual(len(body["items"]), 3)
+        self.assertEqual(body["total"], baseline + 3)
+        self.assertGreaterEqual(len(body["items"]), 3)
 
         first_job = body["items"][0]
         self.assertNotIn("dedup_key", first_job)
@@ -188,44 +189,59 @@ class JobDiscoveryApiTests(unittest.TestCase):
         self._seed_sample_jobs()
 
         # Keyword search
-        kw = self.client.get("/api/jobs/search", params={"q": "microservices"})
+        kw = self.client.get("/api/jobs/search", params={"q": "careerlens_microservices"})
         self.assertEqual(kw.status_code, 200)
         self.assertEqual(kw.json()["total"], 1)
-        self.assertEqual(kw.json()["items"][0]["company"], "Northstar Labs")
+        self.assertEqual(kw.json()["items"][0]["company"], "Northstar TestCo")
 
         # Title, company, location, experience filters
-        by_company = self.client.get("/api/jobs/search", params={"company": "aether"})
+        by_company = self.client.get("/api/jobs/search", params={"company": "aether testco"})
         self.assertEqual(by_company.json()["total"], 1)
 
-        by_location = self.client.get("/api/jobs/search", params={"location": "remote"})
+        by_location = self.client.get(
+            "/api/jobs/search",
+            params={"company": "TestCo", "location": "remote"},
+        )
         self.assertEqual(by_location.json()["total"], 2)
 
-        by_exp = self.client.get("/api/jobs/search", params={"experience_level": "mid"})
+        by_exp = self.client.get(
+            "/api/jobs/search",
+            params={"company": "TestCo", "experience_level": "mid"},
+        )
         self.assertEqual(by_exp.json()["total"], 2)
 
         # Exact skill filter: "Java" must NOT match "JavaScript"
-        java_res = self.client.get("/api/jobs/search", params={"skills": "Java"})
+        java_res = self.client.get(
+            "/api/jobs/search",
+            params={"company": "TestCo", "skills": "Java"},
+        )
         self.assertEqual(java_res.json()["total"], 0)
 
-        py_pg_res = self.client.get("/api/jobs/search", params={"skills": "Python,PostgreSQL"})
+        py_pg_res = self.client.get(
+            "/api/jobs/search",
+            params={"company": "TestCo", "skills": "Python,PostgreSQL"},
+        )
         self.assertEqual(py_pg_res.json()["total"], 1)
         self.assertEqual(py_pg_res.json()["items"][0]["title"], "Senior Backend Engineer")
 
     def test_pagination_sorting_and_empty_results(self) -> None:
         self._seed_sample_jobs()
 
-        # Sort by posted_at desc (default): Aether AI (Dec 8) first
-        desc_resp = self.client.get("/api/jobs", params={"sort_by": "posted_at", "sort_order": "desc"})
-        self.assertEqual(desc_resp.json()["items"][0]["company"], "Aether AI")
+        # Sort by posted_at desc (default): Aether TestCo (Dec 8 2099) first
+        desc_resp = self.client.get(
+            "/api/jobs",
+            params={"company": "TestCo", "sort_by": "posted_at", "sort_order": "desc"},
+        )
+        self.assertEqual(desc_resp.json()["items"][0]["company"], "Aether TestCo")
 
         # Sort by title asc with pagination
         page1 = self.client.get(
             "/api/jobs",
-            params={"sort_by": "title", "sort_order": "asc", "limit": 2, "offset": 0},
+            params={"company": "TestCo", "sort_by": "title", "sort_order": "asc", "limit": 2, "offset": 0},
         )
         page2 = self.client.get(
             "/api/jobs",
-            params={"sort_by": "title", "sort_order": "asc", "limit": 2, "offset": 2},
+            params={"company": "TestCo", "sort_by": "title", "sort_order": "asc", "limit": 2, "offset": 2},
         )
         self.assertEqual(page1.json()["total"], 3)
         self.assertEqual(len(page1.json()["items"]), 2)
