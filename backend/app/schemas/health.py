@@ -14,7 +14,7 @@ class HealthResponse(BaseModel):
     timestamp: datetime = Field(description="Current UTC timestamp of the health response.")
     database: str = Field(
         default="not_configured",
-        description="Database status; PostgreSQL setup is deferred to a later milestone.",
+        description="Database connection status (connected, disconnected, or not_configured).",
     )
 
 

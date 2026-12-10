@@ -1,11 +1,15 @@
 import logging
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.routes.auth import router as auth_router
 from app.api.routes.health import router as health_router
+from app.api.routes.jobs import router as jobs_router
+from app.api.routes.resumes import router as resumes_router
 from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -48,13 +52,22 @@ async def http_exception_handler(_request: Request, exc: HTTPException) -> JSONR
 async def validation_exception_handler(
     _request: Request, exc: RequestValidationError
 ) -> JSONResponse:
-    """Return clear validation feedback for malformed requests."""
+    """Return clear validation feedback without echoing sensitive inputs."""
+    sensitive_fields = {"password", "secret", "token"}
+    sanitized_errors = []
+    for err in exc.errors():
+        cleaned = dict(err)
+        loc_parts = {str(part).lower() for part in cleaned.get("loc", ())}
+        if loc_parts & sensitive_fields:
+            cleaned.pop("input", None)
+        sanitized_errors.append(cleaned)
+
     return JSONResponse(
         status_code=422,
         content={
             "detail": "Request validation failed.",
             "error_code": "VALIDATION_ERROR",
-            "errors": exc.errors(),
+            "errors": jsonable_encoder(sanitized_errors),
         },
     )
 
@@ -84,3 +97,6 @@ def read_root() -> dict[str, str]:
 
 
 app.include_router(health_router, prefix=settings.API_PREFIX)
+app.include_router(auth_router, prefix=settings.API_PREFIX)
+app.include_router(resumes_router, prefix=settings.API_PREFIX)
+app.include_router(jobs_router, prefix=settings.API_PREFIX)

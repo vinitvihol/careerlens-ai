@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated,Any
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 # Resolve repository root (.env lives at repo root if present)
@@ -20,6 +20,12 @@ class Settings(BaseSettings):
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
+    DATABASE_URL: str | None = None
+    JWT_SECRET_KEY: SecretStr | None = None
+    JWT_ALGORITHM: str = "HS256"
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    RESUME_UPLOAD_DIR: str = str(ROOT_DIR / "data" / "uploads")
+    MAX_RESUME_FILE_SIZE_BYTES: int = 5 * 1024 * 1024
 
     model_config = SettingsConfigDict(
         env_file=str(ROOT_DIR / ".env"),
@@ -36,6 +42,30 @@ class Settings(BaseSettings):
         if isinstance(value, list):
             return value
         raise ValueError("CORS_ORIGINS must be a list or comma-separated string.")
+
+    @field_validator("JWT_ALGORITHM")
+    @classmethod
+    def validate_jwt_algorithm(cls, value: str) -> str:
+        """Restrict JWT signing to HS256."""
+        if value != "HS256":
+            raise ValueError("JWT_ALGORITHM must be HS256.")
+        return value
+
+    @field_validator("JWT_ACCESS_TOKEN_EXPIRE_MINUTES")
+    @classmethod
+    def validate_jwt_expiry(cls, value: int) -> int:
+        """Ensure token expiration minutes is positive."""
+        if value <= 0:
+            raise ValueError("JWT_ACCESS_TOKEN_EXPIRE_MINUTES must be positive.")
+        return value
+
+    @field_validator("MAX_RESUME_FILE_SIZE_BYTES")
+    @classmethod
+    def validate_max_resume_size(cls, value: int) -> int:
+        """Ensure max upload file size limit is positive."""
+        if value <= 0:
+            raise ValueError("MAX_RESUME_FILE_SIZE_BYTES must be positive.")
+        return value
 
 
 @lru_cache
