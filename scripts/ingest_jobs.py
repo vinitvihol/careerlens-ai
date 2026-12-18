@@ -1,10 +1,11 @@
-"""Manual CLI entrypoint for ingesting real jobs into CareerLens AI."""
+"""Manual and scheduled CLI entrypoint for ingesting real jobs into CareerLens AI."""
 
 import argparse
 import json
 from pathlib import Path
 import sys
 import time
+from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BACKEND_DIR = REPO_ROOT / "backend"
@@ -20,43 +21,86 @@ from app.services.job_ingestion_service import (  # noqa: E402
     fetch_remotive_jobs_with_stats,
     ingest_from_json_file,
     ingest_job_records,
+    prune_expired_and_stale_jobs,
     reconcile_ingestion_batches,
     rollback_ingested_version,
 )
 
 
-def _run_jm3_stage1(db) -> dict:
-    """Acquire verified real tech jobs from Jobicy, Himalayas, and Remotive."""
-    summary: dict = {"batches": []}
+def _run_jm3_stage1(
+    db,
+    *,
+    prune_expired: bool = False,
+    max_age_days: int | None = None,
+) -> tuple[dict[str, Any], int]:
+    """
+    Acquire verified real tech jobs from Jobicy, Himalayas, and Remotive.
+
+    Isolates each provider/category so one transient failure does not abort the rest.
+    Returns `(summary, exit_code)` where exit_code is 0 if at least one source
+    succeeded, or 1 if every source failed.
+    """
+    summary: dict[str, Any] = {"batches": [], "errors": []}
+    succeeded_batches = 0
+
+    def _run_batch(source: str, fn, *, category: str | None = None) -> None:
+        nonlocal succeeded_batches
+        try:
+            records, fetch_stats = fn()
+            ingest_res = ingest_job_records(db, records, default_source_name=source)
+            summary["batches"].append(
+                {"fetch_stats": fetch_stats, "ingest": ingest_res.model_dump()}
+            )
+            succeeded_batches += 1
+        except Exception as exc:
+            db.rollback()
+            err_entry = {
+                "source": source,
+                "category": category,
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+            }
+            summary["errors"].append(err_entry)
+            print(
+                f"[ingest_jobs] Warning: {source}"
+                f"{f' ({category})' if category else ''} failed: {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
 
     # 1. Jobicy (India + dev + data-science + engineering)
-    jic_records, jic_stats = fetch_jobicy_jobs(tech_only=True)
-    jic_ingest = ingest_job_records(db, jic_records, default_source_name="jobicy")
-    summary["batches"].append({"fetch_stats": jic_stats, "ingest": jic_ingest.model_dump()})
+    _run_batch("jobicy", lambda: fetch_jobicy_jobs(tech_only=True))
 
     # 2. Himalayas (India-eligible + global tech)
-    him_records, him_stats = fetch_himalayas_jobs(target_count=260, tech_only=True)
-    him_ingest = ingest_job_records(db, him_records, default_source_name="himalayas")
-    summary["batches"].append({"fetch_stats": him_stats, "ingest": him_ingest.model_dump()})
+    _run_batch("himalayas", lambda: fetch_himalayas_jobs(target_count=260, tech_only=True))
 
     # 3. Remotive (tech categories spaced >32s apart to respect <=2 req/min limit)
     for idx, cat in enumerate(("software-dev", "data", "devops")):
         if idx > 0:
             time.sleep(32)
-        rem_records, rem_stats = fetch_remotive_jobs_with_stats(
-            limit=50, category=cat, tech_only=True
-        )
-        rem_ingest = ingest_job_records(db, rem_records, default_source_name="remotive")
-        summary["batches"].append(
-            {
-                "fetch_stats": rem_stats,
-                "ingest": rem_ingest.model_dump(),
-            }
+        _run_batch(
+            "remotive",
+            lambda c=cat: fetch_remotive_jobs_with_stats(limit=50, category=c, tech_only=True),
+            category=cat,
         )
 
-    summary["reconciliation"] = reconcile_ingestion_batches(summary["batches"])
+    if prune_expired or max_age_days is not None:
+        if succeeded_batches >= 1:
+            summary["prune"] = prune_expired_and_stale_jobs(
+                db,
+                prune_expired=prune_expired,
+                max_age_days=max_age_days,
+            )
+        else:
+            summary["prune"] = {
+                "skipped": True,
+                "reason": "Pruning skipped because zero ingestion sources succeeded.",
+            }
+
+    if summary["batches"]:
+        summary["reconciliation"] = reconcile_ingestion_batches(summary["batches"])
     summary["catalog_report"] = compute_catalog_quality_report(db)
-    return summary
+    exit_code = 0 if succeeded_batches >= 1 else 1
+    return summary, exit_code
 
 
 def main() -> int:
@@ -89,6 +133,17 @@ def main() -> int:
         help="Run polite multi-source JM-3 Stage 1 ingestion (Jobicy, Himalayas, Remotive).",
     )
     parser.add_argument(
+        "--prune-expired",
+        action="store_true",
+        help="After successful ingestion, delete jobs whose metadata expiry_date has passed (excluding jobs referenced by applications).",
+    )
+    parser.add_argument(
+        "--max-age-days",
+        type=int,
+        default=None,
+        help="After successful ingestion, delete stale jobs older than N days (excluding jobs referenced by applications).",
+    )
+    parser.add_argument(
         "--report",
         action="store_true",
         help="Print current PostgreSQL job catalog quality & provenance report.",
@@ -100,6 +155,9 @@ def main() -> int:
     )
     parser.add_argument("--limit", type=int, default=25, help="Max jobs/records target.")
     args = parser.parse_args()
+
+    if args.max_age_days is not None and args.max_age_days <= 0:
+        parser.error("--max-age-days must be a positive integer.")
 
     if SessionLocal is None:
         print("Error: DATABASE_URL is not configured.", file=sys.stderr)
@@ -117,8 +175,13 @@ def main() -> int:
             print(json.dumps(compute_catalog_quality_report(db), indent=2))
             return 0
         if args.jm3_stage1:
-            print(json.dumps(_run_jm3_stage1(db), indent=2))
-            return 0
+            summary, exit_code = _run_jm3_stage1(
+                db,
+                prune_expired=args.prune_expired,
+                max_age_days=args.max_age_days,
+            )
+            print(json.dumps(summary, indent=2))
+            return exit_code
         if args.file:
             result = ingest_from_json_file(db, args.file)
             print(result.model_dump_json(indent=2))
@@ -126,17 +189,38 @@ def main() -> int:
         if args.jobicy:
             records, stats = fetch_jobicy_jobs(tech_only=True)
             result = ingest_job_records(db, records, default_source_name="jobicy")
-            print(json.dumps({"fetch_stats": stats, "ingest": result.model_dump()}, indent=2))
+            payload: dict[str, Any] = {"fetch_stats": stats, "ingest": result.model_dump()}
+            if args.prune_expired or args.max_age_days is not None:
+                payload["prune"] = prune_expired_and_stale_jobs(
+                    db,
+                    prune_expired=args.prune_expired,
+                    max_age_days=args.max_age_days,
+                )
+            print(json.dumps(payload, indent=2))
             return 0
         if args.himalayas:
             records, stats = fetch_himalayas_jobs(target_count=args.limit, tech_only=True)
             result = ingest_job_records(db, records, default_source_name="himalayas")
-            print(json.dumps({"fetch_stats": stats, "ingest": result.model_dump()}, indent=2))
+            payload = {"fetch_stats": stats, "ingest": result.model_dump()}
+            if args.prune_expired or args.max_age_days is not None:
+                payload["prune"] = prune_expired_and_stale_jobs(
+                    db,
+                    prune_expired=args.prune_expired,
+                    max_age_days=args.max_age_days,
+                )
+            print(json.dumps(payload, indent=2))
             return 0
 
         records = fetch_remotive_jobs(limit=args.limit, category=args.remotive_category)
         result = ingest_job_records(db, records, default_source_name="remotive")
-        print(result.model_dump_json(indent=2))
+        payload = {"ingest": result.model_dump()}
+        if args.prune_expired or args.max_age_days is not None:
+            payload["prune"] = prune_expired_and_stale_jobs(
+                db,
+                prune_expired=args.prune_expired,
+                max_age_days=args.max_age_days,
+            )
+        print(json.dumps(payload, indent=2))
     return 0
 
 

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 from html import unescape
 import json
@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import time
 from typing import Any
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -113,36 +114,123 @@ _EUROPE_MARKERS = (
 )
 
 
+_RETRYABLE_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})
+
+
+def _retry_delay_seconds(
+    attempt: int,
+    backoff_seconds: float,
+    retry_after_header: str | None = None,
+) -> float:
+    if retry_after_header:
+        try:
+            parsed = float(retry_after_header.strip())
+            if parsed > 0:
+                return min(parsed, 10.0)
+        except ValueError:
+            pass
+    return max(0.0, backoff_seconds * (2**attempt))
+
+
 def _fetch_json_url(
     url: str,
     params: dict[str, Any] | None = None,
     timeout_seconds: float = 15.0,
+    *,
+    max_retries: int = 3,
+    backoff_seconds: float = 1.0,
 ) -> dict[str, Any]:
-    """Fetch JSON over HTTPS using httpx2 with stdlib urllib fallback for Windows DNS resilience."""
+    """Fetch JSON over HTTPS with short retry/backoff on 429/5xx/timeouts and urllib ConnectError fallback."""
     full_url = url
     if params:
         clean_params = {k: v for k, v in params.items() if v is not None}
         if clean_params:
             full_url = f"{url}?{urllib.parse.urlencode(clean_params)}"
 
-    try:
-        response = httpx2.get(
-            full_url,
-            headers={"User-Agent": _USER_AGENT, "Accept": "application/json"},
-            timeout=timeout_seconds,
-            follow_redirects=True,
-        )
-        response.raise_for_status()
-        data = response.json()
-        return data if isinstance(data, dict) else {}
-    except httpx2.ConnectError:
-        req = urllib.request.Request(
-            full_url,
-            headers={"User-Agent": _USER_AGENT, "Accept": "application/json"},
-        )
-        with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        return data if isinstance(data, dict) else {}
+    attempts = max(1, max_retries)
+    for attempt in range(attempts):
+        try:
+            response = httpx2.get(
+                full_url,
+                headers={"User-Agent": _USER_AGENT, "Accept": "application/json"},
+                timeout=timeout_seconds,
+                follow_redirects=True,
+            )
+            if response.status_code in _RETRYABLE_HTTP_STATUSES:
+                if attempt < attempts - 1:
+                    delay = _retry_delay_seconds(
+                        attempt,
+                        backoff_seconds,
+                        response.headers.get("Retry-After") if response.headers else None,
+                    )
+                    logger.warning(
+                        "Retryable HTTP %s from %s (attempt %d/%d); sleeping %.2fs",
+                        response.status_code,
+                        url,
+                        attempt + 1,
+                        attempts,
+                        delay,
+                    )
+                    time.sleep(delay)
+                    continue
+                response.raise_for_status()
+            response.raise_for_status()
+            data = response.json()
+            return data if isinstance(data, dict) else {}
+        except (httpx2.TimeoutException, TimeoutError) as exc:
+            if attempt < attempts - 1:
+                delay = _retry_delay_seconds(attempt, backoff_seconds)
+                logger.warning(
+                    "Timeout fetching %s (%s, attempt %d/%d); sleeping %.2fs",
+                    url,
+                    type(exc).__name__,
+                    attempt + 1,
+                    attempts,
+                    delay,
+                )
+                time.sleep(delay)
+                continue
+            raise
+        except httpx2.ConnectError:
+            try:
+                req = urllib.request.Request(
+                    full_url,
+                    headers={"User-Agent": _USER_AGENT, "Accept": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                return data if isinstance(data, dict) else {}
+            except urllib.error.HTTPError as err:
+                if err.code in _RETRYABLE_HTTP_STATUSES and attempt < attempts - 1:
+                    retry_after = err.headers.get("Retry-After") if err.headers else None
+                    delay = _retry_delay_seconds(attempt, backoff_seconds, retry_after)
+                    logger.warning(
+                        "Retryable urllib HTTP %s from %s (attempt %d/%d); sleeping %.2fs",
+                        err.code,
+                        url,
+                        attempt + 1,
+                        attempts,
+                        delay,
+                    )
+                    time.sleep(delay)
+                    continue
+                raise
+            except (urllib.error.URLError, TimeoutError) as err:
+                if attempt < attempts - 1:
+                    delay = _retry_delay_seconds(attempt, backoff_seconds)
+                    logger.warning(
+                        "Network fallback error fetching %s (%s, attempt %d/%d); sleeping %.2fs",
+                        url,
+                        type(err).__name__,
+                        attempt + 1,
+                        attempts,
+                        delay,
+                    )
+                    time.sleep(delay)
+                    continue
+                raise
+
+    return {}
 
 
 def classify_country_region(
@@ -1316,4 +1404,109 @@ def audit_and_prune_nontech_stage_jobs(
         "referenced_applications": referenced_applications,
         "deleted_count": deleted_count,
         "candidates": candidates,
+    }
+
+
+def _parse_utc_datetime(raw_val: Any) -> datetime | None:
+    if isinstance(raw_val, datetime):
+        return (
+            raw_val.replace(tzinfo=timezone.utc)
+            if raw_val.tzinfo is None
+            else raw_val.astimezone(timezone.utc)
+        )
+    if isinstance(raw_val, (int, float)) and raw_val > 0:
+        return datetime.fromtimestamp(float(raw_val), tz=timezone.utc)
+    if isinstance(raw_val, str) and raw_val.strip():
+        text = raw_val.strip()
+        if text.endswith("Z"):
+            text = text[:-1] + "+00:00"
+        try:
+            parsed = datetime.fromisoformat(text)
+            return (
+                parsed.replace(tzinfo=timezone.utc)
+                if parsed.tzinfo is None
+                else parsed.astimezone(timezone.utc)
+            )
+        except ValueError:
+            return None
+    return None
+
+
+def prune_expired_and_stale_jobs(
+    db: Session,
+    *,
+    prune_expired: bool = False,
+    max_age_days: int | None = None,
+    now: datetime | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """
+    Safely delete expired jobs (metadata expiry_date < now) and/or stale jobs older
+    than `max_age_days`, strictly skipping any job referenced by user applications.
+    """
+    if max_age_days is not None and max_age_days <= 0:
+        raise ValueError("max_age_days must be positive.")
+
+    if not prune_expired and max_age_days is None:
+        return {
+            "dry_run": dry_run,
+            "prune_expired": False,
+            "max_age_days": None,
+            "expired_matched": 0,
+            "stale_matched": 0,
+            "skipped_referenced_by_applications": 0,
+            "deleted_count": 0,
+        }
+
+    ref_now = _parse_utc_datetime(now) if now is not None else datetime.now(timezone.utc)
+    assert ref_now is not None
+    stale_cutoff = ref_now - timedelta(days=max_age_days) if max_age_days is not None else None
+
+    referenced_job_ids = set(db.scalars(select(Application.job_id).distinct()))
+    all_jobs = list(db.scalars(select(Job)))
+
+    expired_matched = 0
+    stale_matched = 0
+    skipped_referenced = 0
+    delete_ids = []
+
+    for job in all_jobs:
+        meta = job.job_metadata if isinstance(job.job_metadata, dict) else {}
+        is_expired = False
+        if prune_expired:
+            exp_dt = _parse_utc_datetime(meta.get("expiry_date"))
+            if exp_dt is not None and exp_dt < ref_now:
+                is_expired = True
+                expired_matched += 1
+
+        is_stale = False
+        if stale_cutoff is not None:
+            ref_dt = _parse_utc_datetime(job.posted_at) or _parse_utc_datetime(job.created_at)
+            if ref_dt is not None and ref_dt < stale_cutoff:
+                is_stale = True
+                stale_matched += 1
+
+        if not is_expired and not is_stale:
+            continue
+
+        if job.id in referenced_job_ids:
+            skipped_referenced += 1
+            continue
+
+        delete_ids.append(job.id)
+
+    deleted_count = 0
+    if not dry_run and delete_ids:
+        res = db.execute(delete(Job).where(Job.id.in_(delete_ids)))
+        deleted_count = int(res.rowcount or 0)
+        db.commit()
+
+    return {
+        "dry_run": dry_run,
+        "prune_expired": prune_expired,
+        "max_age_days": max_age_days,
+        "expired_matched": expired_matched,
+        "stale_matched": stale_matched,
+        "skipped_referenced_by_applications": skipped_referenced,
+        "deleted_count": deleted_count,
     }

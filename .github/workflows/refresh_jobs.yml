@@ -1,0 +1,47 @@
+name: Daily Job Catalog Refresh
+
+on:
+  schedule:
+    # Run daily at 03:17 UTC (polite cadence within Remotive & Jobicy API limits)
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-jobs-catalog
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: scripts/requirements-ingest.txt
+
+      - name: Install minimal ingestion dependencies
+        run: python -m pip install --upgrade pip && pip install -r scripts/requirements-ingest.txt
+
+      - name: Verify DATABASE_URL secret is configured
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "DATABASE_URL secret is missing or empty." >&2
+            exit 1
+          fi
+
+      - name: Refresh tech jobs and prune expired/stale listings
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python scripts/ingest_jobs.py --jm3-stage1 --prune-expired --max-age-days 60

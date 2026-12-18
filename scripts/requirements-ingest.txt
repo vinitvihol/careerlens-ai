@@ -1,0 +1,7 @@
+# Minimal runtime dependencies for scheduled job ingestion (scripts/ingest_jobs.py).
+# Intentionally excludes ML/PDF/auth-hashing packages (torch, sentence-transformers, bm25s, PyMuPDF).
+fastapi>=0.115.0,<1.0.0
+pydantic-settings>=2.6.0,<3.0.0
+sqlalchemy>=2.0.0,<3.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+httpx2>=2.0.0,<3.0.0
