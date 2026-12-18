@@ -26,8 +26,13 @@ export function LandingNavbar() {
         setMobileOpen(false);
       }
     };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [mobileOpen]);
 
   return (
@@ -101,14 +106,19 @@ export function LandingNavbar() {
 
       {/* Mobile menu drawer */}
       {mobileOpen && (
-        <div className="optical-page-enter border-b border-border bg-background/95 px-5 py-4 backdrop-blur-xl md:hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+          className="optical-page-enter border-b border-border bg-background/95 px-5 py-4 backdrop-blur-xl md:hidden"
+        >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+                className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               >
                 {link.label}
               </a>

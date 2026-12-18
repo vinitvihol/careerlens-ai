@@ -1,0 +1,1245 @@
+{
+  "metadata": {
+    "version": "jm3-stage2-eval-v1",
+    "ground_truth_provenance": {
+      "job_skill_and_occupation_labels": "engineer_audited_reference",
+      "candidate_profiles": "synthetic_candidate_profile",
+      "limitation_notice": "Job skill and occupation labels were audited by a single engineer directly from stored job text, not multi-annotator recruiter ground truth. Candidate resumes in matching splits are explicitly synthetic profiles (zero fabricated job postings; all evaluated jobs are real Stage 1 PostgreSQL records)."
+    }
+  },
+  "reference_jobs": [
+    {
+      "job_id": "153a7d01-9bb8-40a0-9b44-78eee0e629e6",
+      "split": "dev",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "5c311490-d4f2-4a7f-948f-e177e1a30cf9",
+      "split": "dev",
+      "gold_role_family": "Cloud Computing",
+      "gold_required_skills": [
+        "AWS",
+        "Serverless",
+        "DynamoDB"
+      ],
+      "gold_preferred_skills": [
+        "Node.js",
+        "JavaScript"
+      ]
+    },
+    {
+      "job_id": "004119e0-49f8-4442-87db-243521df1d06",
+      "split": "dev",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": [
+        "Data Analysis",
+        "Machine Learning",
+        "Python",
+        "R",
+        "Statistical Modeling"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "24c96085-047b-4b8f-8606-f4afcd2eb1ee",
+      "split": "dev",
+      "gold_role_family": "DevOps",
+      "gold_required_skills": [
+        "DevOps",
+        "AWS",
+        "Azure",
+        "Linux",
+        "Terraform",
+        "Ansible",
+        "Helm",
+        "Kubernetes",
+        "Redis",
+        "Elasticsearch",
+        "Python",
+        "Bash",
+        "CI/CD",
+        "GitHub Actions",
+        "GitLab"
+      ],
+      "gold_preferred_skills": [
+        "GCP"
+      ]
+    },
+    {
+      "job_id": "057a84d6-e0c1-4cbf-b5db-d87c96801ce4",
+      "split": "dev",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "SQL",
+        "Oracle Database",
+        "C#",
+        "Agile"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "2122e76f-7548-4162-a62d-3be37732d6aa",
+      "split": "dev",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning",
+        "Scikit-learn",
+        "PyTorch",
+        "TensorFlow",
+        "Hugging Face",
+        "Sentence Transformers",
+        "SQL",
+        "Python",
+        "Large Language Models",
+        "Retrieval-Augmented Generation"
+      ],
+      "gold_preferred_skills": [
+        "Natural Language Processing",
+        "MLOps"
+      ]
+    },
+    {
+      "job_id": "baa0c7a8-7410-4d5b-ad0c-92ce94d87b06",
+      "split": "dev",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "GCP",
+        "BigQuery",
+        "Machine Learning",
+        "Python",
+        "R",
+        "ETL"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "03252244-c715-464d-bfd3-f2437af73f22",
+      "split": "dev",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": [
+        "Machine Learning",
+        "Statistical Modeling",
+        "AWS",
+        "Python",
+        "Apache Spark",
+        "SQL"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "4a9481dc-1ebf-48fe-b1de-46ea49965b85",
+      "split": "dev",
+      "gold_role_family": "DevOps",
+      "gold_required_skills": [
+        "DevOps",
+        "Git",
+        "GitHub",
+        "GitLab",
+        "CI/CD",
+        "Jenkins",
+        "GitHub Actions",
+        "Azure",
+        "Agile"
+      ],
+      "gold_preferred_skills": [
+        "QA Testing"
+      ]
+    },
+    {
+      "job_id": "0bdcefbe-04f6-4db9-8a30-9f3ccb5f4651",
+      "split": "dev",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "2d807c85-8f56-4a1a-8c57-dd557981f98b",
+      "split": "dev",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "GCP",
+        "BigQuery",
+        "Apache Airflow",
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-learn",
+        "Machine Learning",
+        "ETL"
+      ],
+      "gold_preferred_skills": [
+        "LangChain"
+      ]
+    },
+    {
+      "job_id": "04329535-a6bb-4afd-9018-30bab65a0bac",
+      "split": "dev",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": [],
+      "gold_preferred_skills": [
+        "Python"
+      ]
+    },
+    {
+      "job_id": "78f47fc0-3a78-4b76-98e8-784a25afbf9c",
+      "split": "dev",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "Java",
+        "SQL"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "13365475-6993-4596-a5f4-d244292b4612",
+      "split": "dev",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "45a38c43-3716-4374-99f5-a8bfd1d18acd",
+      "split": "dev",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning",
+        "Computer Vision",
+        "Python",
+        "PyTorch",
+        "Apache Airflow",
+        "AWS"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "0dfedf77-e73d-4faa-b351-39910295e001",
+      "split": "val",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Large Language Models",
+        "Retrieval-Augmented Generation",
+        "AWS"
+      ],
+      "gold_preferred_skills": [
+        "Kubernetes",
+        "TypeScript"
+      ]
+    },
+    {
+      "job_id": "279ca4d9-587e-431a-a033-df41eac37fb1",
+      "split": "val",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": [
+        "Data Analysis"
+      ],
+      "gold_preferred_skills": [
+        "Snowflake",
+        "Databricks",
+        "Azure",
+        "AWS",
+        "GCP",
+        "Kubernetes"
+      ]
+    },
+    {
+      "job_id": "1351d717-28cd-47a2-9f00-3a50bc9a138f",
+      "split": "val",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "017c511c-adc6-4dd3-b9a8-7d4cbfd0884c",
+      "split": "val",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "React",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "302c091d-07dd-46b0-ba44-2baaced661f4",
+      "split": "val",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning",
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "2845cdc0-c02c-4085-8911-7bf450aed654",
+      "split": "val",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": [
+        "Excel",
+        "Power BI",
+        "SQL",
+        "Python",
+        "Data Analysis",
+        "Business Intelligence"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "02f832d6-b73d-4fb2-af88-2b76c6fc8053",
+      "split": "val",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "C",
+        "C++",
+        "Linux"
+      ],
+      "gold_preferred_skills": [
+        "REST API",
+        "JavaScript",
+        "React"
+      ]
+    },
+    {
+      "job_id": "4c20bcb3-4044-4371-8bb8-0c0fde7c2450",
+      "split": "val",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning",
+        "Generative AI",
+        "Large Language Models",
+        "Retrieval-Augmented Generation",
+        "A/B Testing",
+        "Python",
+        "Hugging Face",
+        "Sentence Transformers",
+        "Scikit-learn",
+        "SQL",
+        "Apache Spark",
+        "Git",
+        "AWS"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "4506cc32-fd5e-4677-aa8e-cbbebfd0d499",
+      "split": "val",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Tableau",
+        "Statistical Modeling",
+        "Machine Learning",
+        "Azure"
+      ],
+      "gold_preferred_skills": [
+        "Java"
+      ]
+    },
+    {
+      "job_id": "02f8c859-14b1-4422-8774-0232c736b0af",
+      "split": "val",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "SQL",
+        "Data Modeling",
+        "Agile",
+        "QA Testing"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "623d2686-0197-44a9-ab92-1ef5feca7343",
+      "split": "val",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning",
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "PyTorch",
+        "TensorFlow",
+        "Feature Engineering",
+        "Statistical Modeling",
+        "ETL",
+        "Apache Airflow",
+        "Apache Spark",
+        "SQL",
+        "REST API",
+        "gRPC",
+        "Microservices"
+      ],
+      "gold_preferred_skills": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Docker",
+        "MLOps",
+        "CI/CD"
+      ]
+    },
+    {
+      "job_id": "4ddd013a-212f-40fb-a054-a2ad7106d56c",
+      "split": "val",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": [
+        "Data Analysis",
+        "Machine Learning",
+        "Python",
+        "R"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "0c4e13f9-8e32-4402-b120-52b5f84b7343",
+      "split": "test",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Python",
+        "TensorFlow",
+        "Machine Learning"
+      ],
+      "gold_preferred_skills": [
+        "Natural Language Processing",
+        "Computer Vision"
+      ]
+    },
+    {
+      "job_id": "1411d2f8-d417-4322-a431-cb6820e729b3",
+      "split": "test",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": [
+        "Python",
+        "Pandas",
+        "AWS",
+        "ETL",
+        "NoSQL",
+        "DynamoDB",
+        "Agile",
+        "Azure",
+        "CI/CD",
+        "QA Testing"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "0c14c93e-150f-4e07-a453-828cb46a43ee",
+      "split": "test",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": [
+        "Machine Learning",
+        "Statistical Modeling",
+        "dbt",
+        "Python",
+        "SQL",
+        "Feature Engineering",
+        "Snowflake"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "1334073b-aab1-457e-9b1a-bcb8eac123a0",
+      "split": "test",
+      "gold_role_family": "DevOps",
+      "gold_required_skills": [
+        "DevOps",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Helm",
+        "CI/CD",
+        "GitHub Actions",
+        "Jenkins",
+        "GitLab",
+        "Terraform",
+        "Prometheus",
+        "Grafana",
+        "Elasticsearch",
+        "Datadog",
+        "AWS",
+        "Linux"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "0320d406-4503-46f6-9a78-f414fa26290b",
+      "split": "test",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "JavaScript",
+        "System Design"
+      ],
+      "gold_preferred_skills": [
+        "HTML",
+        "CSS",
+        "React"
+      ]
+    },
+    {
+      "job_id": "2c1ae734-08f2-4b26-9f5b-dbd4c1307230",
+      "split": "test",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning",
+        "MLOps",
+        "Python",
+        "Generative AI"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "113b29f7-0d6f-43f4-876e-869b91469a30",
+      "split": "test",
+      "gold_role_family": "Unknown / Uncertain",
+      "gold_required_skills": [],
+      "gold_preferred_skills": [
+        "Python",
+        "SQL",
+        "REST API"
+      ]
+    },
+    {
+      "job_id": "1533516a-9bbf-4bc1-9626-f69403a8a27d",
+      "split": "test",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Large Language Models",
+        "CI/CD",
+        "Python",
+        "GCP"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "0f519ae0-cd50-4319-a62d-b871026e94e5",
+      "split": "test",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "Python",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Docker"
+      ],
+      "gold_preferred_skills": [
+        "Django"
+      ]
+    },
+    {
+      "job_id": "5ef2fc70-e818-45c8-a658-c2e6e3708a1c",
+      "split": "test",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning",
+        "Python",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Large Language Models"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "2e53ccfd-9670-4b85-abfa-eae846458a7b",
+      "split": "test",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": [
+        "Data Analysis",
+        "Business Intelligence",
+        "A/B Testing",
+        "Statistical Modeling",
+        "SQL"
+      ],
+      "gold_preferred_skills": [
+        "Snowflake",
+        "Tableau",
+        "Python",
+        "dbt"
+      ]
+    },
+    {
+      "job_id": "30fd521b-f8e7-44c6-aee0-4a29a17e2fb9",
+      "split": "test",
+      "gold_role_family": "DevOps",
+      "gold_required_skills": [
+        "DevOps",
+        "Kubernetes",
+        "CI/CD",
+        "GitHub Actions",
+        "PostgreSQL",
+        "Docker",
+        "Linux",
+        "Python",
+        "Node.js",
+        "GCP",
+        "AWS",
+        "Azure",
+        "Prometheus",
+        "Grafana"
+      ],
+      "gold_preferred_skills": [
+        "ArgoCD"
+      ]
+    },
+    {
+      "job_id": "188b016d-f924-4839-90f0-3a8ed3e10e6e",
+      "split": "test",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "Node.js",
+        "JavaScript",
+        "TypeScript",
+        "REST API",
+        "SQL",
+        "Data Modeling",
+        "QA Testing",
+        "Jest",
+        "Agile"
+      ],
+      "gold_preferred_skills": [
+        "SQL Server",
+        "Azure",
+        "CI/CD",
+        "Microservices",
+        "System Design",
+        "Docker"
+      ]
+    },
+    {
+      "job_id": "85cb66df-c002-4f4b-b5f3-c85c513a6ed6",
+      "split": "test",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": [
+        "Data Analysis",
+        "Large Language Models",
+        "Machine Learning",
+        "Python",
+        "SQL",
+        "Statistical Modeling",
+        "MLOps",
+        "Feature Engineering",
+        "Retrieval-Augmented Generation"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "34b65808-76f7-48c3-8201-028cf4d257f4",
+      "split": "test",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": [
+        "SQL",
+        "Data Analysis",
+        "Statistical Modeling",
+        "Tableau",
+        "Python"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "52d87b42-90c2-498f-947f-6a03c0f4d7b4",
+      "split": "test",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": [
+        "SQL",
+        "dbt"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "1e941241-ba9f-469f-9be7-38cd10e87120",
+      "split": "test",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "SQL",
+        "Data Modeling",
+        "Agile",
+        "Large Language Models"
+      ],
+      "gold_preferred_skills": []
+    },
+    {
+      "job_id": "9644ab09-3cb3-4cdc-aee8-c773a76985db",
+      "split": "test",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": [
+        "Machine Learning",
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "Scikit-learn",
+        "Git"
+      ],
+      "gold_preferred_skills": [
+        "Large Language Models",
+        "AWS",
+        "GCP",
+        "Azure",
+        "SQL"
+      ]
+    }
+  ],
+  "matching_queries": [
+    {
+      "id": "dev_ml_llm_india",
+      "split": "dev",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "target_experience": "Entry / Mid",
+      "resume_text": "Synthetic ML Systems Engineer (Bengaluru, India)\nTechnical Skills: Python, PyTorch, TensorFlow, Scikit-learn, Hugging Face, Sentence Transformers, Large Language Models, RAG, SQL, Machine Learning\nSummary: Built semantic similarity retrieval, LLM evaluation pipelines, and classification models in Python and PyTorch.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "PyTorch",
+          "TensorFlow",
+          "Scikit-learn",
+          "Hugging Face",
+          "Sentence Transformers",
+          "LLMs",
+          "RAG",
+          "SQL",
+          "Machine Learning"
+        ]
+      },
+      "relevance": {
+        "2122e76f-7548-4162-a62d-3be37732d6aa": 3,
+        "2d807c85-8f56-4a1a-8c57-dd557981f98b": 2,
+        "45a38c43-3716-4374-99f5-a8bfd1d18acd": 2,
+        "153a7d01-9bb8-40a0-9b44-78eee0e629e6": 2,
+        "03252244-c715-464d-bfd3-f2437af73f22": 1
+      }
+    },
+    {
+      "id": "dev_devops_cloud_india",
+      "split": "dev",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "DevOps",
+      "target_experience": "Mid / Senior",
+      "resume_text": "Synthetic DevOps & Cloud Platform Engineer (India)\nTechnical Skills: AWS, Azure, Kubernetes, Docker, Terraform, Ansible, Helm, Linux, CI/CD, GitHub Actions, GitLab, Redis, Elasticsearch, Python, Bash\nSummary: Managed Kubernetes EKS/AKS clusters, Terraform infrastructure as code, Linux hardening, and GitHub Actions CI/CD pipelines.",
+      "structured_analysis": {
+        "technical_skills": [
+          "AWS",
+          "Azure",
+          "Kubernetes",
+          "Terraform",
+          "Ansible",
+          "Helm",
+          "Linux",
+          "CI/CD",
+          "GitHub Actions",
+          "GitLab",
+          "Redis",
+          "Elasticsearch",
+          "Python",
+          "Bash"
+        ]
+      },
+      "relevance": {
+        "24c96085-047b-4b8f-8606-f4afcd2eb1ee": 3,
+        "4a9481dc-1ebf-48fe-b1de-46ea49965b85": 2,
+        "5c311490-d4f2-4a7f-948f-e177e1a30cf9": 1
+      }
+    },
+    {
+      "id": "dev_ds_clinical_spark",
+      "split": "dev",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Data Science",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic Data Scientist (Bengaluru, India)\nTechnical Skills: Python, R, SQL, Apache Spark, AWS, Machine Learning, Statistical Modeling, Data Analysis\nSummary: Statistical modeling, supervised/unsupervised ML pipelines in Python, R, PySpark, and SQL on AWS.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "R",
+          "SQL",
+          "PySpark",
+          "AWS",
+          "Machine Learning",
+          "Statistics",
+          "Data Analysis"
+        ]
+      },
+      "relevance": {
+        "03252244-c715-464d-bfd3-f2437af73f22": 3,
+        "004119e0-49f8-4442-87db-243521df1d06": 3,
+        "baa0c7a8-7410-4d5b-ad0c-92ce94d87b06": 2,
+        "04329535-a6bb-4afd-9018-30bab65a0bac": 1
+      }
+    },
+    {
+      "id": "dev_swe_java_sql",
+      "split": "dev",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic Backend Java & SQL Engineer\nTechnical Skills: Java, SQL, PostgreSQL, C#, Oracle Database, Microservices, Agile\nSummary: Commercial backend engineer implementing Java services, relational SQL/Oracle schemas, and distributed data systems.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Java",
+          "SQL",
+          "PostgreSQL",
+          "Oracle Database",
+          "C#",
+          "Agile"
+        ]
+      },
+      "relevance": {
+        "78f47fc0-3a78-4b76-98e8-784a25afbf9c": 3,
+        "057a84d6-e0c1-4cbf-b5db-d87c96801ce4": 3,
+        "13365475-6993-4596-a5f4-d244292b4612": 1
+      }
+    },
+    {
+      "id": "dev_aws_serverless_nodejs",
+      "split": "dev",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Cloud Computing",
+      "target_experience": "Senior",
+      "resume_text": "Synthetic Cloud Solutions Architect\nTechnical Skills: AWS, Serverless, DynamoDB, Node.js, JavaScript, Microservices, CI/CD\nSummary: Architected AWS serverless event-driven systems with Lambda, DynamoDB, SQS, EventBridge, and Node.js.",
+      "structured_analysis": {
+        "technical_skills": [
+          "AWS",
+          "Serverless",
+          "DynamoDB",
+          "Node.js",
+          "JavaScript",
+          "CI/CD"
+        ]
+      },
+      "relevance": {
+        "5c311490-d4f2-4a7f-948f-e177e1a30cf9": 3,
+        "24c96085-047b-4b8f-8606-f4afcd2eb1ee": 2
+      }
+    },
+    {
+      "id": "dev_cv_airflow_aws",
+      "split": "dev",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic Computer Vision & ML Pipeline Engineer (India)\nTechnical Skills: Python, PyTorch, TensorFlow, Computer Vision, Machine Learning, Apache Airflow, AWS, GCP, BigQuery, Docker, Kubernetes\nSummary: Built end-to-end computer vision pipelines, Airflow orchestration, and GPU model deployment on AWS and GCP.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "PyTorch",
+          "TensorFlow",
+          "Computer Vision",
+          "Machine Learning",
+          "Airflow",
+          "AWS",
+          "GCP",
+          "BigQuery",
+          "Docker",
+          "Kubernetes"
+        ]
+      },
+      "relevance": {
+        "45a38c43-3716-4374-99f5-a8bfd1d18acd": 3,
+        "2d807c85-8f56-4a1a-8c57-dd557981f98b": 3,
+        "baa0c7a8-7410-4d5b-ad0c-92ce94d87b06": 2,
+        "2122e76f-7548-4162-a62d-3be37732d6aa": 2
+      }
+    },
+    {
+      "id": "val_analytics_bi_india",
+      "split": "val",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Data Analytics",
+      "target_experience": "Entry / Mid",
+      "resume_text": "Synthetic Data & Business Intelligence Analyst (India)\nTechnical Skills: SQL, Power BI, Microsoft Excel, Python, Data Analysis, Business Intelligence\nSummary: Built executive Power BI dashboards, automated Excel reporting workflows, and cleaned datasets using SQL and Python.",
+      "structured_analysis": {
+        "technical_skills": [
+          "SQL",
+          "Power BI",
+          "Excel",
+          "Python",
+          "Data Analysis",
+          "Business Intelligence"
+        ]
+      },
+      "relevance": {
+        "2845cdc0-c02c-4085-8911-7bf450aed654": 3,
+        "4506cc32-fd5e-4677-aa8e-cbbebfd0d499": 2,
+        "4ddd013a-212f-40fb-a054-a2ad7106d56c": 1
+      }
+    },
+    {
+      "id": "val_frontend_react_ts",
+      "split": "val",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic Frontend TypeScript Engineer\nTechnical Skills: React, TypeScript, JavaScript, Next.js, Tailwind CSS, HTML, CSS\nSummary: Built modern frontend web applications with React, TypeScript, JavaScript, UI performance tuning, and automated code review.",
+      "structured_analysis": {
+        "technical_skills": [
+          "React",
+          "TypeScript",
+          "JavaScript",
+          "Next.js",
+          "HTML",
+          "CSS"
+        ]
+      },
+      "relevance": {
+        "017c511c-adc6-4dd3-b9a8-7d4cbfd0884c": 3,
+        "02f832d6-b73d-4fb2-af88-2b76c6fc8053": 1
+      }
+    },
+    {
+      "id": "val_genai_llm_aws",
+      "split": "val",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "target_experience": "Senior",
+      "resume_text": "Synthetic LLM & RAG Engineer (India)\nTechnical Skills: Python, Large Language Models, Retrieval-Augmented Generation, Generative AI, Hugging Face, Sentence Transformers, AWS, Git, SQL, Machine Learning\nSummary: Production LLM agents, RAG retrieval, cross-encoder rerankers, Hugging Face fine-tuning, and AWS Bedrock orchestration.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "LLMs",
+          "RAG",
+          "Generative AI",
+          "Hugging Face",
+          "Sentence Transformers",
+          "AWS",
+          "Git",
+          "SQL",
+          "Machine Learning"
+        ]
+      },
+      "relevance": {
+        "0dfedf77-e73d-4faa-b351-39910295e001": 3,
+        "4c20bcb3-4044-4371-8bb8-0c0fde7c2450": 3,
+        "623d2686-0197-44a9-ab92-1ef5feca7343": 2
+      }
+    },
+    {
+      "id": "val_python_k8s_linux",
+      "split": "val",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic Python & Kubernetes Systems Developer\nTechnical Skills: Python, Kubernetes, Docker, Linux, CI/CD, Git\nSummary: Developed Python operators and automated Linux infrastructure workloads running on Docker and Kubernetes.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "Kubernetes",
+          "Docker",
+          "Linux",
+          "Git"
+        ]
+      },
+      "relevance": {
+        "1351d717-28cd-47a2-9f00-3a50bc9a138f": 3,
+        "02f832d6-b73d-4fb2-af88-2b76c6fc8053": 1
+      }
+    },
+    {
+      "id": "val_applied_ml_production",
+      "split": "val",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic Applied Machine Learning Engineer (India)\nTechnical Skills: Python, Pandas, NumPy, Scikit-learn, PyTorch, TensorFlow, Machine Learning, Statistical Modeling, Feature Engineering, SQL, ETL, Apache Airflow, Apache Spark, REST API, gRPC, Microservices\nSummary: Deployed real-time pricing and risk ML models into microservices with Airflow/Spark ETL and A/B testing.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "Scikit-learn",
+          "PyTorch",
+          "TensorFlow",
+          "Machine Learning",
+          "Statistics",
+          "Feature Engineering",
+          "SQL",
+          "ETL",
+          "Airflow",
+          "Spark",
+          "REST API",
+          "gRPC",
+          "Microservices"
+        ]
+      },
+      "relevance": {
+        "623d2686-0197-44a9-ab92-1ef5feca7343": 3,
+        "302c091d-07dd-46b0-ba44-2baaced661f4": 2,
+        "4c20bcb3-4044-4371-8bb8-0c0fde7c2450": 2,
+        "4506cc32-fd5e-4677-aa8e-cbbebfd0d499": 2
+      }
+    },
+    {
+      "id": "val_cpp_linux_sys",
+      "split": "val",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic C/C++ Systems Software Engineer\nTechnical Skills: C, C++, Linux, REST API, JavaScript\nSummary: Built backend healthcare information systems in C and C++ on Linux with REST APIs.",
+      "structured_analysis": {
+        "technical_skills": [
+          "C",
+          "C++",
+          "Linux",
+          "REST API",
+          "JavaScript"
+        ]
+      },
+      "relevance": {
+        "02f832d6-b73d-4fb2-af88-2b76c6fc8053": 3,
+        "1351d717-28cd-47a2-9f00-3a50bc9a138f": 1
+      }
+    },
+    {
+      "id": "test_ml_fresher_india",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "target_experience": "Entry / Mid",
+      "resume_text": "Synthetic Entry/Mid Machine Learning Engineer (Bengaluru, India)\nTechnical Skills: Python, PyTorch, TensorFlow, Scikit-learn, Git, Machine Learning, SQL\nSummary: Built deep learning models in TensorFlow and PyTorch with Python evaluation pipelines and Git version control.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "PyTorch",
+          "TensorFlow",
+          "Scikit-learn",
+          "Git",
+          "Machine Learning",
+          "SQL"
+        ]
+      },
+      "relevance": {
+        "0c4e13f9-8e32-4402-b120-52b5f84b7343": 3,
+        "9644ab09-3cb3-4cdc-aee8-c773a76985db": 3,
+        "5ef2fc70-e818-45c8-a658-c2e6e3708a1c": 2,
+        "2c1ae734-08f2-4b26-9f5b-dbd4c1307230": 2
+      }
+    },
+    {
+      "id": "test_llm_agent_sys",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "target_experience": "Senior / Lead",
+      "resume_text": "Synthetic LLM Platform & AI Systems Engineer\nTechnical Skills: Python, Large Language Models, Retrieval-Augmented Generation, Generative AI, MLOps, GCP, AWS, CI/CD\nSummary: Designed production LLM agent platforms, CI evaluation gates, and cloud orchestration on GCP and AWS.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "LLMs",
+          "RAG",
+          "Generative AI",
+          "MLOps",
+          "GCP",
+          "AWS",
+          "CI/CD"
+        ]
+      },
+      "relevance": {
+        "1533516a-9bbf-4bc1-9626-f69403a8a27d": 3,
+        "5ef2fc70-e818-45c8-a658-c2e6e3708a1c": 3,
+        "2c1ae734-08f2-4b26-9f5b-dbd4c1307230": 3,
+        "85cb66df-c002-4f4b-b5f3-c85c513a6ed6": 2
+      }
+    },
+    {
+      "id": "test_devops_azure_india",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "DevOps",
+      "target_experience": "Mid / Senior",
+      "resume_text": "Synthetic Cloud & DevOps Engineer (India)\nTechnical Skills: DevOps, Azure, Kubernetes, Docker, Terraform, Helm, CI/CD, GitHub Actions, Jenkins, GitLab, Prometheus, Grafana, Linux, PostgreSQL, GCP, AWS\nSummary: Operated production AKS/Kubernetes clusters, Terraform IaC, GitHub Actions CI/CD, and Prometheus/Grafana observability.",
+      "structured_analysis": {
+        "technical_skills": [
+          "DevOps",
+          "Azure",
+          "Kubernetes",
+          "Docker",
+          "Terraform",
+          "Helm",
+          "CI/CD",
+          "GitHub Actions",
+          "Jenkins",
+          "GitLab",
+          "Prometheus",
+          "Grafana",
+          "Linux",
+          "PostgreSQL",
+          "GCP",
+          "AWS"
+        ]
+      },
+      "relevance": {
+        "1334073b-aab1-457e-9b1a-bcb8eac123a0": 3,
+        "30fd521b-f8e7-44c6-aee0-4a29a17e2fb9": 3,
+        "0f519ae0-cd50-4319-a62d-b871026e94e5": 1
+      }
+    },
+    {
+      "id": "test_backend_node_ts_india",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "target_experience": "Mid / Senior",
+      "resume_text": "Synthetic Backend Node.js & TypeScript Engineer (Bengaluru, India)\nTechnical Skills: Node.js, TypeScript, JavaScript, REST API, SQL, Data Modeling, Jest, QA Testing, Agile, Docker\nSummary: Built scalable RESTful APIs and microservices in Node.js, TypeScript, SQL, and Jest automated test suites.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Node.js",
+          "TypeScript",
+          "JavaScript",
+          "REST API",
+          "SQL",
+          "Data Modeling",
+          "Jest",
+          "QA Testing",
+          "Agile",
+          "Docker"
+        ]
+      },
+      "relevance": {
+        "188b016d-f924-4839-90f0-3a8ed3e10e6e": 3,
+        "0320d406-4503-46f6-9a78-f414fa26290b": 2,
+        "1e941241-ba9f-469f-9be7-38cd10e87120": 1
+      }
+    },
+    {
+      "id": "test_backend_python_django_india",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic Backend Python & Cloud Engineer (India)\nTechnical Skills: Python, Django, AWS, GCP, Kubernetes, Docker, PostgreSQL, REST API\nSummary: Built high-throughput Python/Django backend services containerized with Docker/Kubernetes on AWS and GCP.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "Django",
+          "AWS",
+          "GCP",
+          "Kubernetes",
+          "Docker",
+          "PostgreSQL",
+          "REST API"
+        ]
+      },
+      "relevance": {
+        "0f519ae0-cd50-4319-a62d-b871026e94e5": 3,
+        "30fd521b-f8e7-44c6-aee0-4a29a17e2fb9": 2,
+        "1533516a-9bbf-4bc1-9626-f69403a8a27d": 1
+      }
+    },
+    {
+      "id": "test_data_engineer_aws_dbt",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Data Analytics",
+      "target_experience": "Mid / Senior",
+      "resume_text": "Synthetic Data Engineer (India / Global)\nTechnical Skills: SQL, Python, Pandas, AWS, dbt, ETL, DynamoDB, NoSQL, CI/CD, Agile\nSummary: Designed cloud data warehouses and ETL/dbt pipelines on AWS Glue, Athena, and DynamoDB.",
+      "structured_analysis": {
+        "technical_skills": [
+          "SQL",
+          "Python",
+          "Pandas",
+          "AWS",
+          "dbt",
+          "ETL",
+          "DynamoDB",
+          "NoSQL",
+          "CI/CD",
+          "Agile"
+        ]
+      },
+      "relevance": {
+        "1411d2f8-d417-4322-a431-cb6820e729b3": 3,
+        "52d87b42-90c2-498f-947f-6a03c0f4d7b4": 3,
+        "34b65808-76f7-48c3-8201-028cf4d257f4": 2
+      }
+    },
+    {
+      "id": "test_product_analytics_sql",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Data Analytics",
+      "target_experience": "Mid",
+      "resume_text": "Synthetic Product & Business Analytics Specialist\nTechnical Skills: SQL, Data Analysis, Business Intelligence, A/B Testing, Statistical Modeling, Tableau, Snowflake, dbt, Python\nSummary: Owned growth funnel analytics, A/B experimentation, Snowflake/dbt models, and Tableau dashboards.",
+      "structured_analysis": {
+        "technical_skills": [
+          "SQL",
+          "Data Analysis",
+          "Business Intelligence",
+          "A/B Testing",
+          "Statistics",
+          "Tableau",
+          "Snowflake",
+          "dbt",
+          "Python"
+        ]
+      },
+      "relevance": {
+        "2e53ccfd-9670-4b85-abfa-eae846458a7b": 3,
+        "34b65808-76f7-48c3-8201-028cf4d257f4": 3,
+        "52d87b42-90c2-498f-947f-6a03c0f4d7b4": 2
+      }
+    },
+    {
+      "id": "test_nonequiv_react_native_distractor",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "target_experience": "Entry",
+      "resume_text": "Synthetic Mobile App Developer (React Native & Java)\nTechnical Skills: React Native, Java, Kotlin, Android\nSummary: Developed Android applications in Kotlin and Java alongside cross-platform mobile UIs in React Native.",
+      "structured_analysis": {
+        "technical_skills": [
+          "React Native",
+          "Java",
+          "Kotlin"
+        ]
+      },
+      "relevance": {
+        "0320d406-4503-46f6-9a78-f414fa26290b": 0,
+        "188b016d-f924-4839-90f0-3a8ed3e10e6e": 0,
+        "1e941241-ba9f-469f-9be7-38cd10e87120": 0
+      }
+    },
+    {
+      "id": "test_ds_mlops_india",
+      "split": "test",
+      "profile_origin": "synthetic_candidate_profile",
+      "target_role_family": "Data Science",
+      "target_experience": "Senior",
+      "resume_text": "Synthetic Data Scientist & ML Modeling Lead (India)\nTechnical Skills: Python, SQL, Machine Learning, Statistical Modeling, Feature Engineering, dbt, Snowflake, MLOps, Large Language Models, Retrieval-Augmented Generation, Data Analysis\nSummary: Led predictive modeling, forecasting, feature engineering, Snowflake/dbt pipelines, and LLM evaluation.",
+      "structured_analysis": {
+        "technical_skills": [
+          "Python",
+          "SQL",
+          "Machine Learning",
+          "Statistics",
+          "Feature Engineering",
+          "dbt",
+          "Snowflake",
+          "MLOps",
+          "LLMs",
+          "RAG",
+          "Data Analysis"
+        ]
+      },
+      "relevance": {
+        "85cb66df-c002-4f4b-b5f3-c85c513a6ed6": 3,
+        "0c14c93e-150f-4e07-a453-828cb46a43ee": 3,
+        "2c1ae734-08f2-4b26-9f5b-dbd4c1307230": 2,
+        "5ef2fc70-e818-45c8-a658-c2e6e3708a1c": 2
+      }
+    }
+  ]
+}

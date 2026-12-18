@@ -92,7 +92,7 @@ def authenticate_user(
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Inactive user account.",
+            detail="Invalid email or password.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 

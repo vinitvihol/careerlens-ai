@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
 from app.core.config import Settings, get_settings
+from app.core.rate_limit import rate_limit
 from app.db.session import get_db
 from app.models.user import User
 from app.schemas.resume import (
@@ -28,6 +29,7 @@ router = APIRouter(prefix="/resumes", tags=["Resumes"])
     response_model=ResumeDetailResponse,
     status_code=status.HTTP_201_CREATED,
     summary="Upload and analyze a PDF resume",
+    dependencies=[Depends(rate_limit("resume_upload", "RATE_LIMIT_UPLOAD_PER_MINUTE"))],
 )
 async def upload_resume(
     file: UploadFile = File(...),

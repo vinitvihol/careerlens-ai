@@ -1,0 +1,516 @@
+{
+  "benchmark_version": "jm3-stage2-audit-v2",
+  "provenance": {
+    "job_pool_source": "external_holdout_arbeitnow_v2 (tests/backend/jm3_stage2_external_holdout.json)",
+    "job_skill_and_occupation_labels": "single_engineer_audited_reference",
+    "candidate_profiles": "synthetic_candidate_profile",
+    "labeling_protocol": "All 24 real Arbeitnow job descriptions were read directly prior to running frozen JM-3 v2.1-esco-onet evaluation. Every label reflects strictly stated requirements/preferences in the job text, limited to canonical ESCO/O*NET v2.1 skill names.",
+    "consumed_test_policy": "tests/backend/jm3_stage2_splits.json['splits']['test'] is permanently marked consumed_test_v1 and excluded from any post-v2.0 tuning."
+  },
+  "jobs": [
+    {
+      "id": "ae429f94-e90c-59d4-b3a4-8366639560a5",
+      "company": "Taktile",
+      "title": "Senior Full-Stack Engineer - Build & Optimize",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": ["Python", "React", "TypeScript", "System Design", "REST API"],
+      "gold_preferred_skills": ["AWS", "Serverless", "DynamoDB", "Large Language Models"]
+    },
+    {
+      "id": "9bbeb59c-ffa2-5576-9766-26532ad84942",
+      "company": "B-works",
+      "title": "Freelance Senior Drupal Back-end Lead (m/f/d), remote",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": ["Drupal"],
+      "gold_preferred_skills": []
+    },
+    {
+      "id": "4e72af22-d211-5ea0-ae08-7fb3d0775514",
+      "company": "zscaler",
+      "title": "Staff Backend Developer - Threat Intelligence",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": ["Python", "PostgreSQL", "Redis", "REST API", "SQL"],
+      "gold_preferred_skills": ["Large Language Models", "Django", "Kubernetes", "Elasticsearch"]
+    },
+    {
+      "id": "07b66971-f5ec-5fa1-b77b-0d26e82d6197",
+      "company": "Imc",
+      "title": "Java Software Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": ["Java", "Docker", "Kubernetes", "Linux"],
+      "gold_preferred_skills": []
+    },
+    {
+      "id": "ab7825f0-5487-5c7a-9e70-3b1bfee8bed9",
+      "company": "Alma",
+      "title": "Senior Mobile Engineer - React Native (Paris or Remote France)",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": ["React Native", "TypeScript"],
+      "gold_preferred_skills": []
+    },
+    {
+      "id": "202faac6-e5d7-5251-91d4-80274606fe38",
+      "company": "CCS Connects",
+      "title": "Software Engineer (.NET)",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Software Engineering",
+      "gold_required_skills": [".NET", "Docker", "GitHub", "SQL", "NoSQL", "CI/CD"],
+      "gold_preferred_skills": ["Azure"]
+    },
+    {
+      "id": "8992630c-bf8d-5290-b27d-6b187619e520",
+      "company": "Recare Deutschland GmbH",
+      "title": "Senior AI/ML Engineer (m/w/d)",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": ["Machine Learning", "Large Language Models", "Retrieval-Augmented Generation", "Deep Learning", "Python", "Go", "GitHub Actions", "AWS", "FastAPI", "Django", "Flask"],
+      "gold_preferred_skills": []
+    },
+    {
+      "id": "9868ad17-23b2-51b5-96aa-5a734223cab6",
+      "company": "Schubergphilis",
+      "title": "AI Platform Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": ["Kubernetes", "Terraform", "ArgoCD", "GitHub Actions"],
+      "gold_preferred_skills": []
+    },
+    {
+      "id": "6a99043c-ec02-53dd-af76-1b91e0f3557f",
+      "company": "Pigment",
+      "title": "Senior GenAI Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": ["Python", "C#", "Java", "Node.js", "Large Language Models", "Generative AI"],
+      "gold_preferred_skills": ["Kubernetes"]
+    },
+    {
+      "id": "985e3fa8-fac0-5d57-84aa-d47a9378f050",
+      "company": "Harmattan Ai",
+      "title": "Machine Learning Engineer Intern - Computer Vision",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "AI & Machine Learning",
+      "gold_required_skills": ["Machine Learning"],
+      "gold_preferred_skills": ["Computer Vision"]
+    },
+    {
+      "id": "2c3b8b36-0205-58c7-8e3b-3cd1c0a266b0",
+      "company": "Uncovr",
+      "title": "Data Scientist",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": ["Python", "SQL", "Machine Learning"],
+      "gold_preferred_skills": ["Computer Vision"]
+    },
+    {
+      "id": "528aac17-93c7-52ce-8517-2413b93320b2",
+      "company": "Deliveroo",
+      "title": "Senior Data Scientist - Business Operations",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": ["Data Analysis", "Python", "SQL", "R", "Looker", "Tableau"],
+      "gold_preferred_skills": ["A/B Testing"]
+    },
+    {
+      "id": "dbe61f81-cca9-51c1-bfb8-0457910ec33f",
+      "company": "Quantumdiamonds",
+      "title": "Data Science Intern (f/m/d)",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Data Science",
+      "gold_required_skills": ["Python"],
+      "gold_preferred_skills": ["Machine Learning"]
+    },
+    {
+      "id": "32345aa6-246f-5eeb-aa2b-040a113604e4",
+      "company": "Equativ",
+      "title": "Data Analyst Intern (6 months - Internship only)",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": ["SQL", "Python"],
+      "gold_preferred_skills": ["Tableau", "Power BI"]
+    },
+    {
+      "id": "4203f6af-cb9b-5efa-8ab4-7227ff8ebf41",
+      "company": "Mollie",
+      "title": "Analytics Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": ["SQL", "Data Modeling", "dbt"],
+      "gold_preferred_skills": ["BigQuery", "GCP", "Apache Airflow"]
+    },
+    {
+      "id": "b77d757e-ef2e-5992-9421-82c0386868a0",
+      "company": "SHIFTBASE B.V.",
+      "title": "Senior Data Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": ["SQL", "BigQuery", "GCP", "dbt", "ETL", "Python", "Git"],
+      "gold_preferred_skills": ["Snowflake", "Redshift", "Machine Learning", "Large Language Models"]
+    },
+    {
+      "id": "ec2c5987-ab89-5513-8875-36ecd2d2c300",
+      "company": "Kyp",
+      "title": "Data Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Data Analytics",
+      "gold_required_skills": ["SQL", "Python", "dbt", "PostgreSQL", "Databricks", "Data Modeling", "REST API"],
+      "gold_preferred_skills": []
+    },
+    {
+      "id": "36d829fe-ea85-5148-a091-009a1ea888b2",
+      "company": "Careerstrengo",
+      "title": "Senior Cloud Engineer (Kubernetes)",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Cloud Computing",
+      "gold_required_skills": ["Kubernetes", "Docker", "CI/CD", "GitHub Actions", "DevOps", "AWS", "Terraform", "Linux"],
+      "gold_preferred_skills": ["MySQL", "PostgreSQL", "MongoDB", "Elasticsearch", "Kafka", "Large Language Models"]
+    },
+    {
+      "id": "8b90c699-bdaf-5273-b386-36b3eb7d16a5",
+      "company": "databricks",
+      "title": "Sr. Specialist Solutions Architect - Platform Security and Cloud Infrastructure",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Cloud Computing",
+      "gold_required_skills": ["Apache Spark", "AWS", "Azure", "Terraform", "CI/CD", "Python", "Scala", "SQL", "R"],
+      "gold_preferred_skills": ["Databricks"]
+    },
+    {
+      "id": "05ec3a9b-df0f-56ca-a470-6352e0dec4cd",
+      "company": "SwissPeak Partners GmbH",
+      "title": "Cloud and Platform Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Cloud Computing",
+      "gold_required_skills": ["Azure", "Kubernetes", "Terraform", "Git", "GitLab", "Docker", "CI/CD"],
+      "gold_preferred_skills": ["Go", "Python", "Bash", "OAuth"]
+    },
+    {
+      "id": "8a1f214a-6500-5b4b-bb7c-4db4694069a1",
+      "company": "Alphapet Ventures GmbH",
+      "title": "DevOps Engineer (m/f/d)",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "DevOps",
+      "gold_required_skills": ["DevOps", "SRE", "Linux", "Docker", "Ansible", "Terraform", "AWS", "Bash", "Python"],
+      "gold_preferred_skills": []
+    },
+    {
+      "id": "c33855d0-4fb9-5898-8007-cf27be74b871",
+      "company": "Parloa",
+      "title": "Principal Platform Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "DevOps",
+      "gold_required_skills": [],
+      "gold_preferred_skills": ["Kubernetes", "Azure", "Datadog"]
+    },
+    {
+      "id": "25fe8af9-15c0-53d0-9553-008e0bed68d2",
+      "company": "Quantexa",
+      "title": "DevOps Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "DevOps",
+      "gold_required_skills": ["Kubernetes"],
+      "gold_preferred_skills": []
+    },
+    {
+      "id": "5e602852-3185-5416-871c-df560f46f122",
+      "company": "Optics11",
+      "title": "Hardware Test Engineer",
+      "label_provenance": "single_engineer_audited_reference",
+      "gold_role_family": "Unknown / Uncertain",
+      "gold_required_skills": ["Python"],
+      "gold_preferred_skills": ["Linux"]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "aud_swe_entry_java",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "seniority": "Entry",
+      "summary": "Entry-level Java Backend Software Engineer with Spring Boot, SQL, Docker, and Linux.",
+      "skills": ["Java", "Spring Boot", "SQL", "Docker", "Git", "Linux", "REST API"],
+      "extracted_text": "Junior Java Software Engineer building backend microservices in Java 17 and Spring Boot with SQL databases, Docker containers, Linux deployments, and REST APIs.",
+      "relevances": {
+        "07b66971-f5ec-5fa1-b77b-0d26e82d6197": 3,
+        "202faac6-e5d7-5251-91d4-80274606fe38": 1,
+        "ae429f94-e90c-59d4-b3a4-8366639560a5": 1
+      },
+      "difficult_negatives": ["ab7825f0-5487-5c7a-9e70-3b1bfee8bed9", "9bbeb59c-ffa2-5576-9766-26532ad84942", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_swe_mid_python_backend",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "seniority": "Mid",
+      "summary": "Mid-level Python Backend Engineer specializing in PostgreSQL, Redis, Django, and REST APIs.",
+      "skills": ["Python", "PostgreSQL", "Redis", "REST API", "SQL", "Django", "Docker", "Elasticsearch", "Kubernetes"],
+      "extracted_text": "Backend Engineer (4 years) designing high-throughput Python and Django services backed by PostgreSQL, Redis task queues, Elasticsearch search, and Kubernetes.",
+      "relevances": {
+        "4e72af22-d211-5ea0-ae08-7fb3d0775514": 3,
+        "ae429f94-e90c-59d4-b3a4-8366639560a5": 2,
+        "202faac6-e5d7-5251-91d4-80274606fe38": 1
+      },
+      "difficult_negatives": ["07b66971-f5ec-5fa1-b77b-0d26e82d6197", "9bbeb59c-ffa2-5576-9766-26532ad84942", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_swe_senior_fullstack_react",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Software Engineering",
+      "seniority": "Senior",
+      "summary": "Senior Full-Stack Software Engineer building Python APIs and React/TypeScript web apps on AWS.",
+      "skills": ["Python", "React", "TypeScript", "System Design", "REST API", "AWS", "Serverless", "DynamoDB", "PostgreSQL"],
+      "extracted_text": "Senior Full-Stack Software Engineer (8 years) architecting end-to-end web applications in React, TypeScript, and Python REST APIs with AWS Lambda serverless, DynamoDB, and strong system design.",
+      "relevances": {
+        "ae429f94-e90c-59d4-b3a4-8366639560a5": 3,
+        "4e72af22-d211-5ea0-ae08-7fb3d0775514": 2,
+        "ab7825f0-5487-5c7a-9e70-3b1bfee8bed9": 1
+      },
+      "difficult_negatives": ["07b66971-f5ec-5fa1-b77b-0d26e82d6197", "9bbeb59c-ffa2-5576-9766-26532ad84942", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_aiml_entry_cv",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "seniority": "Entry",
+      "summary": "MSc Machine Learning graduate specializing in Computer Vision, Transformers, and PyTorch.",
+      "skills": ["Python", "PyTorch", "Machine Learning", "Artificial Intelligence", "Computer Vision", "Deep Learning"],
+      "extracted_text": "MSc Machine Learning Researcher experienced in training neural networks, CNNs, and vision transformers with PyTorch for image segmentation and object detection benchmarks.",
+      "relevances": {
+        "985e3fa8-fac0-5d57-84aa-d47a9378f050": 3,
+        "8992630c-bf8d-5290-b27d-6b187619e520": 2,
+        "2c3b8b36-0205-58c7-8e3b-3cd1c0a266b0": 2
+      },
+      "difficult_negatives": ["32345aa6-246f-5eeb-aa2b-040a113604e4", "8a1f214a-6500-5b4b-bb7c-4db4694069a1", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_aiml_mid_genai",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "seniority": "Mid",
+      "summary": "Mid-level AI/ML Engineer building production LLM, RAG, and agentic systems in Python and Go.",
+      "skills": ["Python", "Large Language Models", "Generative AI", "Retrieval-Augmented Generation", "Machine Learning", "Deep Learning", "FastAPI", "Go", "AWS", "GitHub Actions", "Node.js", "C#"],
+      "extracted_text": "AI/ML Engineer (5 years) shipping LLM-powered RAG agents, evaluation pipelines, FastAPI inference services, and Go/AWS/GitHub Actions backends into production.",
+      "relevances": {
+        "8992630c-bf8d-5290-b27d-6b187619e520": 3,
+        "6a99043c-ec02-53dd-af76-1b91e0f3557f": 3,
+        "9868ad17-23b2-51b5-96aa-5a734223cab6": 1
+      },
+      "difficult_negatives": ["4203f6af-cb9b-5efa-8ab4-7227ff8ebf41", "07b66971-f5ec-5fa1-b77b-0d26e82d6197", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_aiml_senior_platform",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "AI & Machine Learning",
+      "seniority": "Senior",
+      "summary": "Senior AI Platform Engineer operationalizing LLM and GraphRAG workloads on Kubernetes.",
+      "skills": ["Kubernetes", "Terraform", "ArgoCD", "GitHub Actions", "Large Language Models", "Retrieval-Augmented Generation", "MLOps", "Python", "Docker"],
+      "extracted_text": "Senior AI Platform Engineer (8 years) operationalizing LLM serving, LangGraph agents, vector databases, and GitOps deployment pipelines on Kubernetes with Terraform, ArgoCD, and GitHub Actions.",
+      "relevances": {
+        "9868ad17-23b2-51b5-96aa-5a734223cab6": 3,
+        "8992630c-bf8d-5290-b27d-6b187619e520": 2,
+        "25fe8af9-15c0-53d0-9553-008e0bed68d2": 1
+      },
+      "difficult_negatives": ["32345aa6-246f-5eeb-aa2b-040a113604e4", "ab7825f0-5487-5c7a-9e70-3b1bfee8bed9", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_ds_entry_stat",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Data Science",
+      "seniority": "Entry",
+      "summary": "Entry-level Data Scientist with Python, SQL, statistical signal analysis, and ML foundations.",
+      "skills": ["Python", "SQL", "Data Analysis", "Machine Learning", "Pandas", "Scikit-learn", "SciPy"],
+      "extracted_text": "Data Science graduate fluent in Python, SQL, statistical analysis, anomaly detection, signal/image evaluation pipelines, and scikit-learn modeling.",
+      "relevances": {
+        "dbe61f81-cca9-51c1-bfb8-0457910ec33f": 3,
+        "2c3b8b36-0205-58c7-8e3b-3cd1c0a266b0": 3,
+        "528aac17-93c7-52ce-8517-2413b93320b2": 2
+      },
+      "difficult_negatives": ["9bbeb59c-ffa2-5576-9766-26532ad84942", "8a1f214a-6500-5b4b-bb7c-4db4694069a1", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_ds_mid_clinical_ml",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Data Science",
+      "seniority": "Mid",
+      "summary": "Mid-level Data Scientist focused on ML evaluation benchmarks, statistical analysis, and dataset curation.",
+      "skills": ["Python", "SQL", "Machine Learning", "Statistical Modeling", "Data Analysis", "Computer Vision", "Pandas"],
+      "extracted_text": "Data Scientist (4 years) designing statistically rigorous ML evaluation frameworks, monitoring ground-truth annotation quality, curating multimodal/vision datasets, and analyzing failure modes in Python and SQL.",
+      "relevances": {
+        "2c3b8b36-0205-58c7-8e3b-3cd1c0a266b0": 3,
+        "dbe61f81-cca9-51c1-bfb8-0457910ec33f": 2,
+        "528aac17-93c7-52ce-8517-2413b93320b2": 2
+      },
+      "difficult_negatives": ["202faac6-e5d7-5251-91d4-80274606fe38", "05ec3a9b-df0f-56ca-a470-6352e0dec4cd", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_ds_senior_bizops",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Data Science",
+      "seniority": "Senior",
+      "summary": "Senior Data Scientist in experimentation, causal inference, SQL/Python/R, Looker, and Tableau.",
+      "skills": ["Data Analysis", "Python", "SQL", "R", "Looker", "Tableau", "A/B Testing", "Statistical Modeling"],
+      "extracted_text": "Senior Data Scientist (7 years) leading A/B testing, synthetic control causal inference, forecasting, and Looker/Tableau decision intelligence with SQL, Python, and R.",
+      "relevances": {
+        "528aac17-93c7-52ce-8517-2413b93320b2": 3,
+        "2c3b8b36-0205-58c7-8e3b-3cd1c0a266b0": 2,
+        "4203f6af-cb9b-5efa-8ab4-7227ff8ebf41": 1
+      },
+      "difficult_negatives": ["07b66971-f5ec-5fa1-b77b-0d26e82d6197", "9868ad17-23b2-51b5-96aa-5a734223cab6", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_da_entry_bi",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Data Analytics",
+      "seniority": "Entry",
+      "summary": "Entry-level Data Analyst with SQL, Python, Tableau, Power BI, and dashboard reporting.",
+      "skills": ["SQL", "Python", "Tableau", "Power BI", "Data Analysis", "Business Intelligence"],
+      "extracted_text": "Data Analyst experienced in SQL querying, Python reporting scripts, Tableau and Power BI self-service dashboards, and KPI analysis.",
+      "relevances": {
+        "32345aa6-246f-5eeb-aa2b-040a113604e4": 3,
+        "4203f6af-cb9b-5efa-8ab4-7227ff8ebf41": 2,
+        "528aac17-93c7-52ce-8517-2413b93320b2": 1
+      },
+      "difficult_negatives": ["985e3fa8-fac0-5d57-84aa-d47a9378f050", "8a1f214a-6500-5b4b-bb7c-4db4694069a1", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_da_mid_analytics_eng",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Data Analytics",
+      "seniority": "Mid",
+      "summary": "Mid-level Analytics Engineer building dbt models on BigQuery, GCP, and Apache Airflow.",
+      "skills": ["SQL", "Data Modeling", "dbt", "BigQuery", "GCP", "Apache Airflow", "Python"],
+      "extracted_text": "Analytics Engineer (5 years) building dimensional dbt models from raw tables to financial marts on BigQuery and GCP with Apache Airflow orchestration and automated data quality tests.",
+      "relevances": {
+        "4203f6af-cb9b-5efa-8ab4-7227ff8ebf41": 3,
+        "b77d757e-ef2e-5992-9421-82c0386868a0": 3,
+        "ec2c5987-ab89-5513-8875-36ecd2d2c300": 2
+      },
+      "difficult_negatives": ["07b66971-f5ec-5fa1-b77b-0d26e82d6197", "c33855d0-4fb9-5898-8007-cf27be74b871", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_da_senior_data_eng",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Data Analytics",
+      "seniority": "Senior",
+      "summary": "Senior Data Engineer architecting BigQuery, Databricks, dbt, and ETL warehouse foundations.",
+      "skills": ["SQL", "BigQuery", "GCP", "dbt", "ETL", "Python", "Git", "PostgreSQL", "Databricks", "Data Modeling", "REST API", "Snowflake", "Redshift"],
+      "extracted_text": "Senior Data Engineer (7 years) architecting medallion data warehouses on BigQuery, GCP, PostgreSQL, Databricks, Snowflake, and Redshift with dbt, idempotent ETL pipelines, Python APIs, and Git.",
+      "relevances": {
+        "b77d757e-ef2e-5992-9421-82c0386868a0": 3,
+        "ec2c5987-ab89-5513-8875-36ecd2d2c300": 3,
+        "4203f6af-cb9b-5efa-8ab4-7227ff8ebf41": 2
+      },
+      "difficult_negatives": ["9bbeb59c-ffa2-5576-9766-26532ad84942", "985e3fa8-fac0-5d57-84aa-d47a9378f050", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_cloud_entry_azure",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Cloud Computing",
+      "seniority": "Entry",
+      "summary": "Junior Cloud Engineer working with Microsoft Azure, Docker, Git, CI/CD, and Python.",
+      "skills": ["Azure", "Docker", "Git", "CI/CD", "Python", "Bash", "OAuth"],
+      "extracted_text": "Junior Cloud Infrastructure Engineer managing Microsoft Azure cloud storage, Docker containers, GitLab CI/CD workflows, OAuth access policies, and Python/Bash automation.",
+      "relevances": {
+        "05ec3a9b-df0f-56ca-a470-6352e0dec4cd": 2,
+        "202faac6-e5d7-5251-91d4-80274606fe38": 1,
+        "8a1f214a-6500-5b4b-bb7c-4db4694069a1": 1
+      },
+      "difficult_negatives": ["36d829fe-ea85-5148-a091-009a1ea888b2", "2c3b8b36-0205-58c7-8e3b-3cd1c0a266b0", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_cloud_mid_multi",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Cloud Computing",
+      "seniority": "Mid",
+      "summary": "Mid-level Cloud Engineer experienced across Azure, AWS, Kubernetes, Terraform, Docker, and CI/CD.",
+      "skills": ["Azure", "AWS", "Kubernetes", "Terraform", "Docker", "CI/CD", "Git", "GitLab", "GitHub Actions", "Linux", "Python", "Bash", "Go", "OAuth"],
+      "extracted_text": "Cloud Engineer (5 years) provisioning multi-cloud AWS and Azure infrastructure with Terraform IaC, Kubernetes clusters, Docker, GitLab/GitHub Actions CI/CD, Linux, and Go/Python automation.",
+      "relevances": {
+        "05ec3a9b-df0f-56ca-a470-6352e0dec4cd": 3,
+        "36d829fe-ea85-5148-a091-009a1ea888b2": 3,
+        "8a1f214a-6500-5b4b-bb7c-4db4694069a1": 2
+      },
+      "difficult_negatives": ["4203f6af-cb9b-5efa-8ab4-7227ff8ebf41", "ab7825f0-5487-5c7a-9e70-3b1bfee8bed9", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_cloud_senior_arch",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "Cloud Computing",
+      "seniority": "Senior",
+      "summary": "Senior Cloud Solutions Architect designing AWS & Azure cloud security, Terraform, and Spark/Databricks platforms.",
+      "skills": ["AWS", "Azure", "Terraform", "CI/CD", "Apache Spark", "Databricks", "Python", "Scala", "SQL", "R", "Kubernetes", "Docker", "GitHub Actions", "Linux"],
+      "extracted_text": "Senior Cloud Solutions Architect (8 years) designing AWS and Azure VPC/VNet security architectures, Terraform automation, CI/CD, Kubernetes clusters, and Databricks Spark lakehouse workloads in Python, Scala, and SQL.",
+      "relevances": {
+        "8b90c699-bdaf-5273-b386-36b3eb7d16a5": 3,
+        "36d829fe-ea85-5148-a091-009a1ea888b2": 3,
+        "8a1f214a-6500-5b4b-bb7c-4db4694069a1": 2
+      },
+      "difficult_negatives": ["9bbeb59c-ffa2-5576-9766-26532ad84942", "985e3fa8-fac0-5d57-84aa-d47a9378f050", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_devops_entry_linux",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "DevOps",
+      "seniority": "Entry",
+      "summary": "Junior DevOps Engineer with Linux administration, Docker, Bash, Python, and AWS CI/CD.",
+      "skills": ["DevOps", "Linux", "Docker", "Bash", "Python", "AWS", "CI/CD", "Git"],
+      "extracted_text": "Junior DevOps Engineer managing Linux production servers, Docker containers, Bash/Python automation scripts, GitLab/GitHub CI/CD pipelines, and AWS monitoring.",
+      "relevances": {
+        "8a1f214a-6500-5b4b-bb7c-4db4694069a1": 2,
+        "25fe8af9-15c0-53d0-9553-008e0bed68d2": 1,
+        "36d829fe-ea85-5148-a091-009a1ea888b2": 1
+      },
+      "difficult_negatives": ["2c3b8b36-0205-58c7-8e3b-3cd1c0a266b0", "07b66971-f5ec-5fa1-b77b-0d26e82d6197", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_devops_mid_k8s",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "DevOps",
+      "seniority": "Mid",
+      "summary": "Mid-level DevOps / SRE Engineer automating Kubernetes, Terraform, Ansible, AWS, and GitOps.",
+      "skills": ["DevOps", "SRE", "Kubernetes", "Docker", "Terraform", "Ansible", "AWS", "Linux", "Bash", "Python", "GitHub Actions", "ArgoCD"],
+      "extracted_text": "DevOps & SRE Engineer (4 years) operating Kubernetes clusters, Terraform and Ansible infrastructure as code, Docker, Linux, AWS, GitHub Actions CI/CD, and ArgoCD.",
+      "relevances": {
+        "8a1f214a-6500-5b4b-bb7c-4db4694069a1": 3,
+        "25fe8af9-15c0-53d0-9553-008e0bed68d2": 3,
+        "9868ad17-23b2-51b5-96aa-5a734223cab6": 1
+      },
+      "difficult_negatives": ["4203f6af-cb9b-5efa-8ab4-7227ff8ebf41", "6a99043c-ec02-53dd-af76-1b91e0f3557f", "5e602852-3185-5416-871c-df560f46f122"]
+    },
+    {
+      "query_id": "aud_devops_senior_platform",
+      "profile_provenance": "synthetic_candidate_profile",
+      "target_role_family": "DevOps",
+      "seniority": "Senior",
+      "summary": "Principal Platform & Site Reliability Engineer owning SLOs, CI/CD golden paths, Kubernetes, Azure, and Datadog.",
+      "skills": ["DevOps", "SRE", "Kubernetes", "Azure", "Datadog", "Terraform", "CI/CD", "Docker", "Linux", "Python"],
+      "extracted_text": "Principal Platform Engineer & SRE (9 years) defining multi-tenant SaaS SLOs, incident response, internal developer platforms, CI/CD golden paths, Kubernetes, Azure, and Datadog observability.",
+      "relevances": {
+        "c33855d0-4fb9-5898-8007-cf27be74b871": 3,
+        "25fe8af9-15c0-53d0-9553-008e0bed68d2": 3,
+        "05ec3a9b-df0f-56ca-a470-6352e0dec4cd": 2
+      },
+      "difficult_negatives": ["32345aa6-246f-5eeb-aa2b-040a113604e4", "2c3b8b36-0205-58c7-8e3b-3cd1c0a266b0", "5e602852-3185-5416-871c-df560f46f122"]
+    }
+  ],
+  "non_equivalence_traps": [
+    {"resume_skill": "Java", "job_required": "JavaScript", "must_not_match": true},
+    {"resume_skill": "JavaScript", "job_required": "Java", "must_not_match": true},
+    {"resume_skill": "React", "job_required": "React Native", "must_not_match": true},
+    {"resume_skill": "React Native", "job_required": "React", "must_not_match": true},
+    {"resume_skill": "C", "job_required": "C++", "must_not_match": true},
+    {"resume_skill": "C++", "job_required": "C#", "must_not_match": true},
+    {"resume_skill": "AWS", "job_required": "Azure", "must_not_match": true},
+    {"resume_skill": "AWS", "job_required": "GCP", "must_not_match": true},
+    {"resume_skill": "Azure", "job_required": "GCP", "must_not_match": true},
+    {"resume_skill": "SQL", "job_required": "PostgreSQL", "must_not_match": true},
+    {"resume_skill": "SQL", "job_required": "NoSQL", "must_not_match": true},
+    {"resume_skill": "Docker", "job_required": "Kubernetes", "must_not_match": true},
+    {"resume_skill": "Python", "job_required": "R", "must_not_match": true},
+    {"resume_skill": "Git", "job_required": "GitHub", "must_not_match": true}
+  ]
+}

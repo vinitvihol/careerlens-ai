@@ -1,0 +1,17 @@
+from app.services.matching.config import (
+    DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_SCORING_WEIGHTS,
+    METHODOLOGY_DESCRIPTION,
+    SCORING_VERSION,
+    SKILL_TAXONOMY_VERSION,
+    ScoringWeights,
+)
+
+__all__ = [
+    "DEFAULT_EMBEDDING_MODEL",
+    "DEFAULT_SCORING_WEIGHTS",
+    "METHODOLOGY_DESCRIPTION",
+    "SCORING_VERSION",
+    "SKILL_TAXONOMY_VERSION",
+    "ScoringWeights",
+]

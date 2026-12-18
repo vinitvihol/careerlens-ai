@@ -1,0 +1,417 @@
+{
+  "metadata": {
+    "name": "careerlens_jm1_matching_benchmark",
+    "version": "1.0",
+    "description": "Manually labelled realistic resume-to-job benchmark covering exact skill match, aliases, semantic similarity, partial overlap, missing critical skills, keyword stuffing, unrelated domains, seniority mismatch, sparse resumes, incomplete job descriptions, and degraded mode.",
+    "relevance_scale": {
+      "0": "Irrelevant / incompatible domain or missing core fundamentals",
+      "1": "Weak / partial overlap or seniority mismatch",
+      "2": "Good partial-to-solid match with minor gaps",
+      "3": "Strong match across core requirements and domain"
+    }
+  },
+  "jobs": [
+    {
+      "id": "job_backend_py_pg",
+      "title": "Senior Backend Python Engineer",
+      "company": "Northstar Systems",
+      "location": "Remote",
+      "employment_type": "full_time",
+      "experience_level": "Senior",
+      "required_skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "REST API"],
+      "description": "<h3>Requirements</h3><ul><li>5+ years building production APIs with Python and FastAPI.</li><li>Strong PostgreSQL schema optimization, SQLAlchemy, and REST API design.</li><li>Experience containerizing services with Docker and CI/CD pipelines.</li></ul><h3>Preferred</h3><ul><li>Redis caching, Kubernetes orchestration, and Pytest automation.</li></ul>"
+    },
+    {
+      "id": "job_fullstack_js_node",
+      "title": "Full-Stack Web Developer (React & Node)",
+      "company": "Harborline Labs",
+      "location": "Remote - US",
+      "employment_type": "full_time",
+      "experience_level": "Mid",
+      "required_skills": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "PostgreSQL"],
+      "description": "<p>Build customer-facing SaaS applications end to end.</p><h4>Requirements</h4><ul><li>Production experience with JavaScript, TypeScript, React, and Next.js.</li><li>Backend REST services in Node.js backed by PostgreSQL.</li></ul><h4>Nice to Have</h4><ul><li>Tailwind CSS and Docker.</li></ul>"
+    },
+    {
+      "id": "job_ml_nlp_eng",
+      "title": "Applied NLP & Machine Learning Engineer",
+      "company": "Veridian Intelligence",
+      "location": "Hybrid - New York",
+      "employment_type": "full_time",
+      "experience_level": "Mid",
+      "required_skills": ["Python", "Machine Learning", "Natural Language Processing", "PyTorch", "Scikit-learn"],
+      "description": "<h4>Requirements</h4><ul><li>Applied experience building information retrieval, semantic embeddings, and text classification systems.</li><li>Hands-on Python, PyTorch, Scikit-learn, and Natural Language Processing workflows.</li></ul><h4>Bonus</h4><ul><li>Sentence Transformers, FastAPI model serving, and PostgreSQL.</li></ul>"
+    },
+    {
+      "id": "job_jr_frontend_react",
+      "title": "Junior Frontend Engineer",
+      "company": "Brightleaf Studio",
+      "location": "Remote",
+      "employment_type": "full_time",
+      "experience_level": "Junior",
+      "required_skills": ["HTML", "CSS", "JavaScript", "React"],
+      "description": "<h4>Qualifications</h4><ul><li>1+ year building responsive user interfaces with HTML, CSS, JavaScript, and React.</li><li>Interest in accessibility and component testing.</li></ul><h4>Preferred</h4><ul><li>TypeScript and Tailwind CSS.</li></ul>"
+    },
+    {
+      "id": "job_staff_platform_k8s",
+      "title": "Staff Platform & Infrastructure Engineer",
+      "company": "CoreGrid Cloud",
+      "location": "Remote",
+      "employment_type": "full_time",
+      "experience_level": "Senior",
+      "required_skills": ["Kubernetes", "Terraform", "AWS", "Linux", "Go", "Docker"],
+      "description": "<h4>Requirements</h4><ul><li>7+ years operating multi-region cloud infrastructure on AWS using Terraform, Kubernetes, and Linux.</li><li>Automation tooling written in Go and Docker container runtimes.</li></ul><h4>Preferred</h4><ul><li>Prometheus, Grafana, and GitHub Actions.</li></ul>"
+    },
+    {
+      "id": "job_data_analyst_bi",
+      "title": "Product Data Analyst",
+      "company": "MetricFlow",
+      "location": "Remote",
+      "employment_type": "full_time",
+      "experience_level": "Mid",
+      "required_skills": ["SQL", "Python", "Pandas", "Data Analysis", "Tableau"],
+      "description": "<h4>Requirements</h4><ul><li>Analyze SaaS funnel metrics using SQL, Python, Pandas, and Tableau.</li></ul><h4>Nice to Have</h4><ul><li>dbt and Snowflake.</li></ul>"
+    },
+    {
+      "id": "job_incomplete_skills_ml",
+      "title": "Search Relevance & Retrieval Specialist",
+      "company": "LexiSearch",
+      "location": "Remote",
+      "employment_type": "full_time",
+      "experience_level": null,
+      "required_skills": [],
+      "description": "<p>Join our core search team improving document ranking, lexical retrieval, and neural sentence embeddings for enterprise search.</p><p>We value strong Python engineering, Scikit-learn experimentation, and clear evaluation methodology.</p>"
+    },
+    {
+      "id": "job_senior_java_spring",
+      "title": "Senior Java Enterprise Architect",
+      "company": "FinVault Bank",
+      "location": "Chicago",
+      "employment_type": "full_time",
+      "experience_level": "Senior",
+      "required_skills": ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Kubernetes"],
+      "description": "<h4>Requirements</h4><ul><li>8+ years building high-throughput JVM microservices with Java, Spring Boot, and Apache Kafka.</li><li>Relational data modeling with PostgreSQL and Kubernetes deployments.</li></ul>"
+    },
+    {
+      "id": "job_devops_azure_cisco",
+      "title": "Tier III Network & Cloud Support Engineer",
+      "company": "NetBridge Telecom",
+      "location": "Remote",
+      "employment_type": "full_time",
+      "experience_level": "Mid",
+      "required_skills": ["Azure", "Cisco", "Security", "Linux", "Documentation"],
+      "description": "<h4>Requirements</h4><ul><li>Enterprise routing and switching with Cisco gear, Azure networking, security hardening, and Linux troubleshooting.</li></ul>"
+    },
+    {
+      "id": "job_healthcare_advocate",
+      "title": "Remote Patient Care Advocate",
+      "company": "CareFirst Health",
+      "location": "Remote - US",
+      "employment_type": "full_time",
+      "experience_level": "Entry",
+      "required_skills": ["Healthcare", "Insurance", "Customer Support", "Communication"],
+      "description": "<p>Guide patients through insurance benefits, claims inquiries, and care scheduling with empathy and accuracy.</p>"
+    },
+    {
+      "id": "job_senior_accountant",
+      "title": "Senior Staff Accountant",
+      "company": "LedgerPrime",
+      "location": "Austin",
+      "employment_type": "full_time",
+      "experience_level": "Senior",
+      "required_skills": ["Accounting", "Bookkeeping", "Excel", "Data Analysis"],
+      "description": "<p>Manage monthly close, general ledger reconciliations, GAAP reporting, and Excel financial modeling.</p>"
+    },
+    {
+      "id": "job_minimal_incomplete",
+      "title": "General Operations Coordinator",
+      "company": "Stealth Co",
+      "location": "Remote",
+      "employment_type": "contract",
+      "experience_level": null,
+      "required_skills": [],
+      "description": "<p>Flexible operations role supporting internal projects.</p>"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1_exact_backend_python",
+      "scenario": "1_strong_exact_match",
+      "description": "Senior backend engineer whose skills and experience match Python/FastAPI/PostgreSQL/Docker/REST API directly.",
+      "resume_text": "Priya Nair\nSenior Backend Software Engineer\nSummary: 6 years designing REST API services in Python with FastAPI, SQLAlchemy, PostgreSQL, Docker, and Redis.\nExperience:\n- Lead Backend Engineer at CloudAxis: Architected high-throughput FastAPI microservices backed by PostgreSQL and Redis; containerized deployments with Docker and CI/CD pipelines; wrote Pytest suites.\n- Software Engineer at DataPulse: Built REST API endpoints and Alembic database migrations.\nTechnical Skills: Python, FastAPI, PostgreSQL, Docker, REST API, SQLAlchemy, Redis, Pytest, Git, CI/CD",
+      "structured_analysis": {
+        "professional_summary": "6 years designing REST API services in Python with FastAPI, SQLAlchemy, PostgreSQL, Docker, and Redis.",
+        "technical_skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "REST API", "SQLAlchemy", "Redis", "Pytest", "Git", "CI/CD"],
+        "work_experience": [
+          "Lead Backend Engineer at CloudAxis: Architected high-throughput FastAPI microservices backed by PostgreSQL and Redis.",
+          "Software Engineer at DataPulse: Built REST API endpoints and Alembic database migrations."
+        ]
+      },
+      "relevance": {
+        "job_backend_py_pg": 3,
+        "job_ml_nlp_eng": 1,
+        "job_data_analyst_bi": 1,
+        "job_fullstack_js_node": 1,
+        "job_incomplete_skills_ml": 1,
+        "job_senior_java_spring": 1,
+        "job_jr_frontend_react": 0,
+        "job_staff_platform_k8s": 1,
+        "job_devops_azure_cisco": 0,
+        "job_healthcare_advocate": 0,
+        "job_senior_accountant": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top1": "job_backend_py_pg"
+    },
+    {
+      "id": "q2_semantic_alias_nlp_ml",
+      "scenario": "2_strong_semantic_and_alias_match",
+      "description": "Candidate uses ML/NLP/Postgres/K8s/sklearn abbreviations and semantic descriptions of neural embeddings & retrieval.",
+      "resume_text": "Arjun Mehta\nMachine Learning & Search Scientist\nSummary: Built document ranking engines, semantic text similarity models, and vector search microservices.\nExperience:\n- Applied Scientist: Trained transformer text encoders and classification pipelines in Python using PyTorch, sklearn, and NLP toolkits; served inference via Fast API and Postgres.\n- ML Intern: Experimented with neural retrieval and Hugging Face sentence embeddings.\nSkills: Python, ML, NLP, PyTorch, sklearn, Postgres, Fast API, Sentence Transformers",
+      "structured_analysis": {
+        "professional_summary": "Built document ranking engines, semantic text similarity models, and vector search microservices.",
+        "technical_skills": ["Python", "ML", "NLP", "PyTorch", "sklearn", "Postgres", "Fast API", "Sentence Transformers"],
+        "work_experience": [
+          "Applied Scientist: Trained transformer text encoders and classification pipelines in Python using PyTorch, sklearn, and NLP toolkits."
+        ]
+      },
+      "relevance": {
+        "job_ml_nlp_eng": 3,
+        "job_incomplete_skills_ml": 3,
+        "job_backend_py_pg": 1,
+        "job_data_analyst_bi": 1,
+        "job_fullstack_js_node": 0,
+        "job_jr_frontend_react": 0,
+        "job_staff_platform_k8s": 0,
+        "job_senior_java_spring": 0,
+        "job_devops_azure_cisco": 0,
+        "job_healthcare_advocate": 0,
+        "job_senior_accountant": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top2_contains": ["job_ml_nlp_eng", "job_incomplete_skills_ml"]
+    },
+    {
+      "id": "q3_alias_fullstack_js",
+      "scenario": "2b_alias_fullstack_js_postgres",
+      "description": "Full-stack candidate listing JS, TS, ReactJS, NextJS, NodeJS, Postgres, Tailwind.",
+      "resume_text": "Elena Rostova\nFull-Stack Product Engineer\nSummary: 4 years shipping SaaS web interfaces and APIs.\nExperience:\n- Product Developer at WebCraft: Built interactive dashboards in ReactJS and NextJS with TS and Tailwind, plus NodeJS REST endpoints connected to Postgres.\nSkills: JS, TS, ReactJS, NextJS, NodeJS, Postgres, Tailwind, Docker",
+      "structured_analysis": {
+        "professional_summary": "4 years shipping SaaS web interfaces and APIs.",
+        "technical_skills": ["JS", "TS", "ReactJS", "NextJS", "NodeJS", "Postgres", "Tailwind", "Docker"],
+        "work_experience": [
+          "Product Developer at WebCraft: Built interactive dashboards in ReactJS and NextJS with TS and NodeJS."
+        ]
+      },
+      "relevance": {
+        "job_fullstack_js_node": 3,
+        "job_jr_frontend_react": 2,
+        "job_backend_py_pg": 1,
+        "job_senior_java_spring": 0,
+        "job_ml_nlp_eng": 0,
+        "job_staff_platform_k8s": 0,
+        "job_data_analyst_bi": 0,
+        "job_incomplete_skills_ml": 0,
+        "job_devops_azure_cisco": 0,
+        "job_healthcare_advocate": 0,
+        "job_senior_accountant": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top1": "job_fullstack_js_node"
+    },
+    {
+      "id": "q4_partial_overlap_analyst_to_backend",
+      "scenario": "3_partial_overlap",
+      "description": "Data Analyst strong in SQL, Python, Pandas, Data Analysis, Tableau; only partial overlap with Backend Python.",
+      "resume_text": "Marcus Vance\nAnalytics & BI Specialist\nSummary: Turn product telemetry into executive dashboards and funnel cohorts.\nExperience:\n- Data Analyst: Wrote complex SQL queries, Python Pandas notebooks, and Tableau KPI workbooks.\nSkills: SQL, Python, Pandas, Data Analysis, Tableau, dbt, Snowflake",
+      "structured_analysis": {
+        "professional_summary": "Turn product telemetry into executive dashboards and funnel cohorts.",
+        "technical_skills": ["SQL", "Python", "Pandas", "Data Analysis", "Tableau", "dbt", "Snowflake"],
+        "work_experience": [
+          "Data Analyst: Wrote complex SQL queries, Python Pandas notebooks, and Tableau KPI workbooks."
+        ]
+      },
+      "relevance": {
+        "job_data_analyst_bi": 3,
+        "job_backend_py_pg": 1,
+        "job_ml_nlp_eng": 1,
+        "job_senior_accountant": 1,
+        "job_incomplete_skills_ml": 1,
+        "job_fullstack_js_node": 0,
+        "job_jr_frontend_react": 0,
+        "job_staff_platform_k8s": 0,
+        "job_senior_java_spring": 0,
+        "job_devops_azure_cisco": 0,
+        "job_healthcare_advocate": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top1": "job_data_analyst_bi"
+    },
+    {
+      "id": "q5_missing_critical_skills_java_vs_js",
+      "scenario": "4_missing_critical_required_skills",
+      "description": "Frontend JS developer evaluated against Senior Java Enterprise Architect (must NOT conflate JS with Java).",
+      "resume_text": "Liam O'Connor\nFrontend UI Developer\nSummary: Build accessible web portals in JavaScript, TypeScript, HTML, CSS, and React.\nExperience:\n- UI Engineer: Implemented responsive React components and design systems.\nSkills: JavaScript, TypeScript, HTML, CSS, React, Tailwind CSS",
+      "structured_analysis": {
+        "professional_summary": "Build accessible web portals in JavaScript, TypeScript, HTML, CSS, and React.",
+        "technical_skills": ["JavaScript", "TypeScript", "HTML", "CSS", "React", "Tailwind CSS"],
+        "work_experience": [
+          "UI Engineer: Implemented responsive React components and design systems."
+        ]
+      },
+      "relevance": {
+        "job_jr_frontend_react": 3,
+        "job_fullstack_js_node": 2,
+        "job_senior_java_spring": 0,
+        "job_backend_py_pg": 0,
+        "job_ml_nlp_eng": 0,
+        "job_staff_platform_k8s": 0,
+        "job_data_analyst_bi": 0,
+        "job_incomplete_skills_ml": 0,
+        "job_devops_azure_cisco": 0,
+        "job_healthcare_advocate": 0,
+        "job_senior_accountant": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top1": "job_jr_frontend_react",
+      "assert_java_not_matched_with_js": true
+    },
+    {
+      "id": "q6_keyword_stuffing_adversarial",
+      "scenario": "5_keyword_stuffing_test",
+      "description": "Resumes with repeated keywords in prose ('Docker Kubernetes AWS Linux') but primarily Accounting background — tests BM25 saturation vs explicit skills & semantic coherence.",
+      "resume_text": "Jordan Blake\nStaff Accountant\nSummary: CPA-track accountant managing general ledger, Excel reconciliations, and bookkeeping.\nExperience:\n- Accountant: Prepared monthly GAAP statements and Excel models. Note: interested in cloud buzzwords AWS AWS AWS AWS AWS AWS Docker Docker Kubernetes Kubernetes Terraform Terraform Go Go Linux Linux.\nSkills: Accounting, Bookkeeping, Excel, Data Analysis",
+      "structured_analysis": {
+        "professional_summary": "CPA-track accountant managing general ledger, Excel reconciliations, and bookkeeping.",
+        "technical_skills": ["Accounting", "Bookkeeping", "Excel", "Data Analysis"],
+        "work_experience": [
+          "Accountant: Prepared monthly GAAP statements and Excel models."
+        ]
+      },
+      "relevance": {
+        "job_senior_accountant": 3,
+        "job_data_analyst_bi": 1,
+        "job_staff_platform_k8s": 0,
+        "job_backend_py_pg": 0,
+        "job_fullstack_js_node": 0,
+        "job_ml_nlp_eng": 0,
+        "job_jr_frontend_react": 0,
+        "job_incomplete_skills_ml": 0,
+        "job_senior_java_spring": 0,
+        "job_devops_azure_cisco": 0,
+        "job_healthcare_advocate": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top1": "job_senior_accountant"
+    },
+    {
+      "id": "q7_unrelated_domain_healthcare",
+      "scenario": "6_unrelated_domain",
+      "description": "Healthcare patient advocate vs software engineering catalog; should rank healthcare first and tech jobs near bottom.",
+      "resume_text": "Sofia Alvarez\nPatient Care Coordinator\nSummary: 5 years assisting patients with insurance verification, claims, and medical scheduling.\nExperience:\n- Patient Support Specialist: Resolved healthcare coverage questions with high CSAT.\nSkills: Healthcare, Insurance, Customer Support, Communication",
+      "structured_analysis": {
+        "professional_summary": "5 years assisting patients with insurance verification, claims, and medical scheduling.",
+        "technical_skills": ["Healthcare", "Insurance", "Customer Support", "Communication"],
+        "work_experience": [
+          "Patient Support Specialist: Resolved healthcare coverage questions with high CSAT."
+        ]
+      },
+      "relevance": {
+        "job_healthcare_advocate": 3,
+        "job_minimal_incomplete": 0,
+        "job_senior_accountant": 0,
+        "job_devops_azure_cisco": 0,
+        "job_backend_py_pg": 0,
+        "job_fullstack_js_node": 0,
+        "job_ml_nlp_eng": 0,
+        "job_jr_frontend_react": 0,
+        "job_staff_platform_k8s": 0,
+        "job_data_analyst_bi": 0,
+        "job_incomplete_skills_ml": 0,
+        "job_senior_java_spring": 0
+      },
+      "expected_top1": "job_healthcare_advocate"
+    },
+    {
+      "id": "q8_junior_vs_senior_mismatch",
+      "scenario": "7_junior_vs_senior_role_mismatch",
+      "description": "Entry-level bootcamp graduate knowing HTML/CSS/JS/React (matches Junior Frontend strongly, lacks Senior Java / Staff Platform experience).",
+      "resume_text": "Noah Kim\nJunior Web Developer\nSummary: Recent computer science graduate seeking entry-level frontend engineering role.\nExperience:\n- Frontend Intern (3 months): Built landing pages with HTML, CSS, JavaScript, and React.\nSkills: HTML, CSS, JavaScript, React, Git",
+      "structured_analysis": {
+        "professional_summary": "Recent computer science graduate seeking entry-level frontend engineering role.",
+        "technical_skills": ["HTML", "CSS", "JavaScript", "React", "Git"],
+        "work_experience": [
+          "Frontend Intern (3 months): Built landing pages with HTML, CSS, JavaScript, and React."
+        ]
+      },
+      "relevance": {
+        "job_jr_frontend_react": 3,
+        "job_fullstack_js_node": 1,
+        "job_staff_platform_k8s": 0,
+        "job_senior_java_spring": 0,
+        "job_backend_py_pg": 0,
+        "job_ml_nlp_eng": 0,
+        "job_data_analyst_bi": 0,
+        "job_incomplete_skills_ml": 0,
+        "job_devops_azure_cisco": 0,
+        "job_healthcare_advocate": 0,
+        "job_senior_accountant": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top1": "job_jr_frontend_react"
+    },
+    {
+      "id": "q9_sparse_resume",
+      "scenario": "8_sparse_resume",
+      "description": "Very sparse resume mentioning only Linux and Azure with minimal work history.",
+      "resume_text": "Alex Chen\nSkills: Linux, Azure",
+      "structured_analysis": {
+        "professional_summary": null,
+        "technical_skills": ["Linux", "Azure"],
+        "work_experience": []
+      },
+      "relevance": {
+        "job_devops_azure_cisco": 2,
+        "job_staff_platform_k8s": 1,
+        "job_backend_py_pg": 0,
+        "job_fullstack_js_node": 0,
+        "job_ml_nlp_eng": 0,
+        "job_jr_frontend_react": 0,
+        "job_data_analyst_bi": 0,
+        "job_incomplete_skills_ml": 0,
+        "job_senior_java_spring": 0,
+        "job_healthcare_advocate": 0,
+        "job_senior_accountant": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top1": "job_devops_azure_cisco"
+    },
+    {
+      "id": "q10_incomplete_job_and_degraded",
+      "scenario": "9_incomplete_job_and_10_degraded_mode",
+      "description": "Platform engineer tested across full and degraded (no semantic model) modes; verifies stability and honest handling of job_minimal_incomplete.",
+      "resume_text": "Devon Patel\nCloud Platform Engineer\nSummary: 8 years automating AWS cloud environments with Terraform, Kubernetes (K8s), Docker, Golang, and Linux.\nExperience:\n- Principal SRE: Managed EKS Kubernetes clusters on AWS via Terraform and Go operators.\nSkills: Kubernetes, Terraform, AWS, Linux, Golang, Docker, Prometheus, Grafana",
+      "structured_analysis": {
+        "professional_summary": "8 years automating AWS cloud environments with Terraform, Kubernetes (K8s), Docker, Golang, and Linux.",
+        "technical_skills": ["Kubernetes", "Terraform", "AWS", "Linux", "Golang", "Docker", "Prometheus", "Grafana"],
+        "work_experience": [
+          "Principal SRE: Managed EKS Kubernetes clusters on AWS via Terraform and Go operators."
+        ]
+      },
+      "relevance": {
+        "job_staff_platform_k8s": 3,
+        "job_devops_azure_cisco": 1,
+        "job_backend_py_pg": 1,
+        "job_senior_java_spring": 1,
+        "job_fullstack_js_node": 0,
+        "job_ml_nlp_eng": 0,
+        "job_jr_frontend_react": 0,
+        "job_data_analyst_bi": 0,
+        "job_incomplete_skills_ml": 0,
+        "job_healthcare_advocate": 0,
+        "job_senior_accountant": 0,
+        "job_minimal_incomplete": 0
+      },
+      "expected_top1": "job_staff_platform_k8s"
+    }
+  ]
+}

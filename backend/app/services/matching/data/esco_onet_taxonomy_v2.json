@@ -1,0 +1,358 @@
+{
+  "version": "v2.2-esco-onet",
+  "created_at": "2026-12-16",
+  "sources": {
+    "esco": {
+      "name": "ESCO (European Skills, Competences, Qualifications and Occupations)",
+      "publisher": "European Commission / European Union",
+      "version": "v1.2.1",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_use_permitted": true,
+      "modification_notice": "Adapted curated subset of ESCO v1.2.1 ICT skills and occupations tailored for CareerLens AI."
+    },
+    "onet": {
+      "name": "O*NET(R) Database",
+      "publisher": "U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)",
+      "version": "29.0 / 30.0",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_use_permitted": true,
+      "trademark_notice": "O*NET(R) is a registered trademark of USDOL/ETA.",
+      "modification_notice": "Adapted SOC occupation codes and technology skill groupings for CareerLens AI; does not imply USDOL/ETA endorsement."
+    }
+  },
+  "skill_categories": [
+    "programming_language",
+    "framework_library",
+    "tool_technology",
+    "platform_database",
+    "occupational_competency"
+  ],
+  "non_equivalent_pairs": [
+    ["Java", "JavaScript"],
+    ["React", "React Native"],
+    ["C", "C++"],
+    ["C", "C#"],
+    ["C++", "C#"],
+    ["SQL", "PostgreSQL"],
+    ["SQL", "MySQL"],
+    ["SQL", "SQL Server"],
+    ["SQL", "NoSQL"],
+    ["AWS", "GCP"],
+    ["AWS", "Azure"],
+    ["GCP", "Azure"],
+    ["JavaScript", "TypeScript"],
+    ["Docker", "Kubernetes"],
+    ["Git", "GitHub"],
+    ["Python", "R"]
+  ],
+  "related_skills": {
+    "PostgreSQL": ["MySQL", "SQL Server", "Oracle Database"],
+    "MySQL": ["PostgreSQL", "SQL Server", "SQLite"],
+    "FastAPI": ["Django", "Flask"],
+    "Django": ["FastAPI", "Flask"],
+    "Flask": ["FastAPI", "Django"],
+    "React": ["Next.js", "Vue.js", "Angular"],
+    "Next.js": ["React", "TypeScript"],
+    "Angular": ["React", "Vue.js"],
+    "Vue.js": ["React", "Angular"],
+    "PyTorch": ["TensorFlow", "Scikit-learn"],
+    "TensorFlow": ["PyTorch", "Scikit-learn"],
+    "Tableau": ["Power BI", "Looker"],
+    "Power BI": ["Tableau", "Looker"],
+    "Looker": ["Tableau", "Power BI"],
+    "Snowflake": ["BigQuery", "Redshift", "Databricks"],
+    "BigQuery": ["Snowflake", "Redshift"],
+    "Redshift": ["Snowflake", "BigQuery"],
+    "AWS": ["Azure", "GCP"],
+    "Azure": ["AWS", "GCP"],
+    "GCP": ["AWS", "Azure"],
+    "GitHub Actions": ["GitLab", "Jenkins", "ArgoCD"],
+    "GitLab": ["GitHub Actions", "Jenkins"],
+    "Jenkins": ["GitHub Actions", "GitLab"],
+    "Kafka": ["RabbitMQ"],
+    "RabbitMQ": ["Kafka"]
+  },
+  "skills": [
+    {"canonical_name": "Python", "category": "programming_language", "aliases": ["python", "python3", "python 3"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"},
+    {"canonical_name": "JavaScript", "category": "programming_language", "aliases": ["javascript", "js", "ecmascript", "es6"], "prose_safe": true, "prose_excluded_aliases": ["js"], "esco_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"},
+    {"canonical_name": "TypeScript", "category": "programming_language", "aliases": ["typescript", "ts"], "prose_safe": true, "prose_excluded_aliases": ["ts"], "esco_uri": "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68"},
+    {"canonical_name": "Java", "category": "programming_language", "aliases": ["java"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"},
+    {"canonical_name": "C", "category": "programming_language", "aliases": ["c"], "prose_safe": false, "esco_uri": null},
+    {"canonical_name": "C++", "category": "programming_language", "aliases": ["c++", "cpp"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"},
+    {"canonical_name": "C#", "category": "programming_language", "aliases": ["c#", "csharp", "c sharp"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"},
+    {"canonical_name": "Go", "category": "programming_language", "aliases": ["go", "golang"], "prose_safe": true, "prose_excluded_aliases": ["go"], "esco_uri": null},
+    {"canonical_name": "Rust", "category": "programming_language", "aliases": ["rust"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Ruby", "category": "programming_language", "aliases": ["ruby"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/0ccdfe98-f845-4598-84a1-3dca66e9d9a3"},
+    {"canonical_name": "PHP", "category": "programming_language", "aliases": ["php"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/4350c38d-0fe9-4ca7-bab9-40ed7f72b04f"},
+    {"canonical_name": "Swift", "category": "programming_language", "aliases": ["swift"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/be80acfc-b6f2-4411-9b8d-b19d9cd2556a"},
+    {"canonical_name": "Kotlin", "category": "programming_language", "aliases": ["kotlin"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Scala", "category": "programming_language", "aliases": ["scala"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/ffddfc7c-a9dd-449f-9e96-882dc447c8b6"},
+    {"canonical_name": "R", "category": "programming_language", "aliases": ["r"], "prose_safe": false, "esco_uri": "http://data.europa.eu/esco/skill/51586df8-1c46-4b47-8583-773cb63bf00b"},
+    {"canonical_name": "Bash", "category": "programming_language", "aliases": ["bash", "shell scripting"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "PowerShell", "category": "programming_language", "aliases": ["powershell"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "HTML", "category": "programming_language", "aliases": ["html", "html5"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"},
+    {"canonical_name": "CSS", "category": "programming_language", "aliases": ["css", "css3"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"},
+    {"canonical_name": "SQL", "category": "programming_language", "aliases": ["sql"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"},
+    {"canonical_name": "Apex", "category": "programming_language", "aliases": ["apex"], "prose_safe": false, "esco_uri": null},
+
+    {"canonical_name": "FastAPI", "category": "framework_library", "aliases": ["fastapi", "fast api"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Django", "category": "framework_library", "aliases": ["django"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Flask", "category": "framework_library", "aliases": ["flask"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Spring Boot", "category": "framework_library", "aliases": ["spring boot", "springboot"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Node.js", "category": "framework_library", "aliases": ["node.js", "nodejs", "node js"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Express", "category": "framework_library", "aliases": ["express.js", "expressjs", "express"], "prose_safe": true, "prose_excluded_aliases": ["express"], "esco_uri": null},
+    {"canonical_name": ".NET", "category": "framework_library", "aliases": [".net", "asp.net", "dotnet", ".net core"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Ruby on Rails", "category": "framework_library", "aliases": ["ruby on rails", "rails"], "prose_safe": true, "prose_excluded_aliases": ["rails"], "esco_uri": null},
+    {"canonical_name": "React", "category": "framework_library", "aliases": ["react", "reactjs", "react.js"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "React Native", "category": "framework_library", "aliases": ["react native"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Next.js", "category": "framework_library", "aliases": ["next.js", "nextjs", "next js"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Vue.js", "category": "framework_library", "aliases": ["vue.js", "vuejs", "vue"], "prose_safe": true, "prose_excluded_aliases": ["vue"], "esco_uri": null},
+    {"canonical_name": "Angular", "category": "framework_library", "aliases": ["angular"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146"},
+    {"canonical_name": "Tailwind CSS", "category": "framework_library", "aliases": ["tailwind css", "tailwindcss", "tailwind"], "prose_safe": true, "prose_excluded_aliases": ["tailwind"], "esco_uri": null},
+    {"canonical_name": "Flutter", "category": "framework_library", "aliases": ["flutter"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "LWC", "category": "framework_library", "aliases": ["lwc", "lightning web components"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Drupal", "category": "framework_library", "aliases": ["drupal"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/1de3942b-99d8-41e8-9ef0-fbc9e9f6307b"},
+    {"canonical_name": "SQLAlchemy", "category": "framework_library", "aliases": ["sqlalchemy"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Alembic", "category": "framework_library", "aliases": ["alembic"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Pydantic", "category": "framework_library", "aliases": ["pydantic"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "PyTorch", "category": "framework_library", "aliases": ["pytorch", "torch"], "prose_safe": true, "prose_excluded_aliases": ["torch"], "esco_uri": null},
+    {"canonical_name": "TensorFlow", "category": "framework_library", "aliases": ["tensorflow", "tf"], "prose_safe": true, "prose_excluded_aliases": ["tf"], "esco_uri": null},
+    {"canonical_name": "Scikit-learn", "category": "framework_library", "aliases": ["scikit-learn", "scikitlearn", "sklearn"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Pandas", "category": "framework_library", "aliases": ["pandas"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "NumPy", "category": "framework_library", "aliases": ["numpy"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "SciPy", "category": "framework_library", "aliases": ["scipy"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "spaCy", "category": "framework_library", "aliases": ["spacy"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Sentence Transformers", "category": "framework_library", "aliases": ["sentence transformers", "sentence-transformers"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Hugging Face", "category": "framework_library", "aliases": ["hugging face", "huggingface"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "LangChain", "category": "framework_library", "aliases": ["langchain"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "PyMuPDF", "category": "framework_library", "aliases": ["pymupdf"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Apache Spark", "category": "framework_library", "aliases": ["apache spark", "pyspark", "spark"], "prose_safe": true, "prose_excluded_aliases": ["spark"], "esco_uri": null},
+    {"canonical_name": "Hadoop", "category": "framework_library", "aliases": ["hadoop"], "prose_safe": true, "esco_uri": null},
+
+    {"canonical_name": "PostgreSQL", "category": "platform_database", "aliases": ["postgresql", "postgres", "psql"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"},
+    {"canonical_name": "MySQL", "category": "platform_database", "aliases": ["mysql"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f"},
+    {"canonical_name": "SQL Server", "category": "platform_database", "aliases": ["sql server", "mssql", "microsoft sql server", "t-sql"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/c062bab3-3ea0-4291-9220-a2d8fef4bead"},
+    {"canonical_name": "Oracle Database", "category": "platform_database", "aliases": ["oracle database", "oracle db", "pl/sql"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "SQLite", "category": "platform_database", "aliases": ["sqlite"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "MongoDB", "category": "platform_database", "aliases": ["mongodb", "mongo"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Redis", "category": "platform_database", "aliases": ["redis"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Elasticsearch", "category": "platform_database", "aliases": ["elasticsearch"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "NoSQL", "category": "platform_database", "aliases": ["nosql"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/76ef6ed3-1658-4a1a-9593-204d799c6d0c"},
+    {"canonical_name": "Snowflake", "category": "platform_database", "aliases": ["snowflake"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "BigQuery", "category": "platform_database", "aliases": ["bigquery", "google bigquery"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Redshift", "category": "platform_database", "aliases": ["redshift", "amazon redshift"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Databricks", "category": "platform_database", "aliases": ["databricks"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "DynamoDB", "category": "platform_database", "aliases": ["dynamodb"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "AWS", "category": "platform_database", "aliases": ["aws", "amazon web services"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "GCP", "category": "platform_database", "aliases": ["gcp", "google cloud", "google cloud platform"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Azure", "category": "platform_database", "aliases": ["azure", "microsoft azure"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Linux", "category": "platform_database", "aliases": ["linux", "ubuntu"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Salesforce", "category": "platform_database", "aliases": ["salesforce", "sfdc"], "prose_safe": true, "esco_uri": null},
+
+    {"canonical_name": "Docker", "category": "tool_technology", "aliases": ["docker"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Kubernetes", "category": "tool_technology", "aliases": ["kubernetes", "k8s"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Terraform", "category": "tool_technology", "aliases": ["terraform"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Ansible", "category": "tool_technology", "aliases": ["ansible"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Helm", "category": "tool_technology", "aliases": ["helm"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "ArgoCD", "category": "tool_technology", "aliases": ["argocd", "argo cd"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Git", "category": "tool_technology", "aliases": ["git"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "GitHub", "category": "tool_technology", "aliases": ["github"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "GitLab", "category": "tool_technology", "aliases": ["gitlab"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "GitHub Actions", "category": "tool_technology", "aliases": ["github actions"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Jenkins", "category": "tool_technology", "aliases": ["jenkins"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da"},
+    {"canonical_name": "Prometheus", "category": "tool_technology", "aliases": ["prometheus"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Grafana", "category": "tool_technology", "aliases": ["grafana"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Datadog", "category": "tool_technology", "aliases": ["datadog"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Kafka", "category": "tool_technology", "aliases": ["kafka", "apache kafka"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "RabbitMQ", "category": "tool_technology", "aliases": ["rabbitmq"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Apache Airflow", "category": "tool_technology", "aliases": ["apache airflow", "airflow"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "dbt", "category": "tool_technology", "aliases": ["dbt"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Power BI", "category": "tool_technology", "aliases": ["power bi", "powerbi"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Tableau", "category": "tool_technology", "aliases": ["tableau"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Looker", "category": "tool_technology", "aliases": ["looker"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Excel", "category": "tool_technology", "aliases": ["microsoft excel", "excel"], "prose_safe": true, "prose_excluded_aliases": ["excel"], "esco_uri": null},
+    {"canonical_name": "MLflow", "category": "tool_technology", "aliases": ["mlflow"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "GraphQL", "category": "tool_technology", "aliases": ["graphql"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "gRPC", "category": "tool_technology", "aliases": ["grpc"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "REST API", "category": "tool_technology", "aliases": ["rest api", "rest apis", "restful api", "restful apis", "restful", "rest"], "prose_safe": true, "prose_excluded_aliases": ["rest"], "esco_uri": null},
+    {"canonical_name": "OAuth", "category": "tool_technology", "aliases": ["oauth2", "oauth"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "JWT", "category": "tool_technology", "aliases": ["jwt", "json web token"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Pytest", "category": "tool_technology", "aliases": ["pytest"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Jest", "category": "tool_technology", "aliases": ["jest"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Playwright", "category": "tool_technology", "aliases": ["playwright"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Selenium", "category": "tool_technology", "aliases": ["selenium"], "prose_safe": true, "esco_uri": null},
+
+    {"canonical_name": "Machine Learning", "category": "occupational_competency", "aliases": ["machine learning", "ml"], "prose_safe": true, "prose_excluded_aliases": ["ml"], "esco_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"},
+    {"canonical_name": "Deep Learning", "category": "occupational_competency", "aliases": ["deep learning", "dl"], "prose_safe": true, "prose_excluded_aliases": ["dl"], "esco_uri": "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080"},
+    {"canonical_name": "Natural Language Processing", "category": "occupational_competency", "aliases": ["natural language processing", "nlp"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a"},
+    {"canonical_name": "Computer Vision", "category": "occupational_competency", "aliases": ["computer vision"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/7b0d5000-00da-4864-b776-6de49a87a669"},
+    {"canonical_name": "Large Language Models", "category": "occupational_competency", "aliases": ["large language models", "large language model", "llms", "llm"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Retrieval-Augmented Generation", "category": "occupational_competency", "aliases": ["retrieval-augmented generation", "retrieval augmented generation", "rag"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Generative AI", "category": "occupational_competency", "aliases": ["generative ai", "genai"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "MLOps", "category": "occupational_competency", "aliases": ["mlops"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Data Analysis", "category": "occupational_competency", "aliases": ["data analysis", "data analytics"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/c95c29fe-3971-46b7-80e9-1f7e75ba99b3"},
+    {"canonical_name": "Business Intelligence", "category": "occupational_competency", "aliases": ["business intelligence", "bi"], "prose_safe": true, "prose_excluded_aliases": ["bi"], "esco_uri": "http://data.europa.eu/esco/skill/143769cb-b61e-47d8-a61e-eedfbec1016c"},
+    {"canonical_name": "Data Modeling", "category": "occupational_competency", "aliases": ["data modeling", "data modelling"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "ETL", "category": "occupational_competency", "aliases": ["etl", "elt", "data pipelines"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Feature Engineering", "category": "occupational_competency", "aliases": ["feature engineering"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Statistical Modeling", "category": "occupational_competency", "aliases": ["statistical modeling", "statistical analysis", "statistics"], "prose_safe": true, "prose_excluded_aliases": ["statistics"], "esco_uri": null},
+    {"canonical_name": "A/B Testing", "category": "occupational_competency", "aliases": ["a/b testing", "experimentation"], "prose_safe": true, "prose_excluded_aliases": ["experimentation"], "esco_uri": null},
+    {"canonical_name": "CI/CD", "category": "occupational_competency", "aliases": ["ci/cd", "cicd", "ci cd", "continuous integration"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "DevOps", "category": "occupational_competency", "aliases": ["devops"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4"},
+    {"canonical_name": "Microservices", "category": "occupational_competency", "aliases": ["microservices", "microservice architecture"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "System Design", "category": "occupational_competency", "aliases": ["system design", "distributed systems"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "API Design", "category": "occupational_competency", "aliases": ["api design", "backend apis"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Serverless", "category": "occupational_competency", "aliases": ["serverless", "serverless architecture"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "QA Testing", "category": "occupational_competency", "aliases": ["qa testing", "automated testing", "unit testing", "test automation", "software testing"], "prose_safe": true, "esco_uri": "http://data.europa.eu/esco/skill/78a74fd1-efc6-49dc-adb1-1b0fbe35c22c"},
+    {"canonical_name": "Cybersecurity", "category": "occupational_competency", "aliases": ["cybersecurity", "application security", "infosec"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Agile", "category": "occupational_competency", "aliases": ["agile", "scrum"], "prose_safe": true, "esco_uri": null},
+    {"canonical_name": "Accounting", "category": "occupational_competency", "aliases": ["accounting"], "prose_safe": false, "esco_uri": null},
+    {"canonical_name": "Bookkeeping", "category": "occupational_competency", "aliases": ["bookkeeping"], "prose_safe": false, "esco_uri": null},
+    {"canonical_name": "Customer Support", "category": "occupational_competency", "aliases": ["customer support", "customer service"], "prose_safe": false, "esco_uri": null}
+  ],
+  "occupations": {
+    "Software Engineering": {
+      "esco_occupations": [
+        {"title": "software developer", "code": "2512.4", "uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"},
+        {"title": "web developer", "code": "2513.5", "uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d"},
+        {"title": "software tester", "code": "2519.6", "uri": "http://data.europa.eu/esco/occupation/106f79e4-6264-45f1-9e7a-297435cd684b"}
+      ],
+      "onet_soc_codes": [
+        {"code": "15-1252.00", "title": "Software Developers"},
+        {"code": "15-1254.00", "title": "Web Developers"},
+        {"code": "15-1253.00", "title": "Software Quality Assurance Analysts and Testers"}
+      ],
+      "core_skills": [
+        "Python", "JavaScript", "TypeScript", "Java", "Go", "C#", "C++", "FastAPI",
+        "Django", "Spring Boot", "Node.js", "React", "Next.js", "Angular", "Vue.js",
+        ".NET", "PostgreSQL", "MySQL", "REST API", "GraphQL", "Microservices", "System Design",
+        "Salesforce"
+      ],
+      "adjacent_weights": {
+        "Software Engineering": 1.0,
+        "Cloud Computing": 0.45,
+        "AI & Machine Learning": 0.45,
+        "DevOps": 0.40,
+        "Data Analytics": 0.35,
+        "Data Science": 0.35
+      }
+    },
+    "Data Science": {
+      "esco_occupations": [
+        {"title": "data scientist", "code": "2511.3", "uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30"},
+        {"title": "data engineer", "code": "2511.20", "uri": "http://data.europa.eu/esco/occupation/2079755f-d809-49e6-8037-4de6180e54c0"}
+      ],
+      "onet_soc_codes": [
+        {"code": "15-2051.00", "title": "Data Scientists"}
+      ],
+      "core_skills": [
+        "Python", "R", "SQL", "Pandas", "NumPy", "SciPy", "Scikit-learn",
+        "Apache Spark", "Databricks", "Snowflake", "BigQuery", "ETL",
+        "Statistical Modeling", "Feature Engineering", "A/B Testing", "Machine Learning"
+      ],
+      "adjacent_weights": {
+        "Data Science": 1.0,
+        "AI & Machine Learning": 0.70,
+        "Data Analytics": 0.70,
+        "Software Engineering": 0.35,
+        "Cloud Computing": 0.25,
+        "DevOps": 0.20
+      }
+    },
+    "AI & Machine Learning": {
+      "esco_occupations": [
+        {"title": "ICT intelligent systems designer", "code": "2511.10", "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8"},
+        {"title": "knowledge engineer", "code": "2529.8", "uri": "http://data.europa.eu/esco/occupation/812c217d-32b7-4f6a-9faf-993d3577ac7f"}
+      ],
+      "onet_soc_codes": [
+        {"code": "15-2051.00", "title": "Data Scientists"},
+        {"code": "15-1221.00", "title": "Computer and Information Research Scientists"}
+      ],
+      "core_skills": [
+        "Python", "PyTorch", "TensorFlow", "Scikit-learn", "Hugging Face",
+        "Sentence Transformers", "LangChain", "Machine Learning", "Deep Learning",
+        "Natural Language Processing", "Computer Vision", "Large Language Models",
+        "Retrieval-Augmented Generation", "Generative AI", "MLOps", "MLflow"
+      ],
+      "adjacent_weights": {
+        "AI & Machine Learning": 1.0,
+        "Data Science": 0.70,
+        "Software Engineering": 0.45,
+        "Data Analytics": 0.40,
+        "Cloud Computing": 0.30,
+        "DevOps": 0.25
+      }
+    },
+    "Data Analytics": {
+      "esco_occupations": [
+        {"title": "data analyst", "code": "2511.2", "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2"},
+        {"title": "business intelligence manager", "code": "2421.3", "uri": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f"},
+        {"title": "data warehouse designer", "code": "2521.5", "uri": "http://data.europa.eu/esco/occupation/1562c7a3-c7d9-419d-b9b6-db26610bcf84"}
+      ],
+      "onet_soc_codes": [
+        {"code": "15-2051.01", "title": "Business Intelligence Analysts"},
+        {"code": "15-1243.00", "title": "Database Architects"}
+      ],
+      "core_skills": [
+        "SQL", "Python", "R", "Power BI", "Tableau", "Looker", "Excel",
+        "Snowflake", "BigQuery", "Redshift", "dbt", "Data Analysis",
+        "Business Intelligence", "Data Modeling", "ETL", "A/B Testing"
+      ],
+      "adjacent_weights": {
+        "Data Analytics": 1.0,
+        "Data Science": 0.70,
+        "AI & Machine Learning": 0.40,
+        "Software Engineering": 0.35,
+        "Cloud Computing": 0.25,
+        "DevOps": 0.20
+      }
+    },
+    "Cloud Computing": {
+      "esco_occupations": [
+        {"title": "cloud engineer", "code": "2512.1", "uri": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e"},
+        {"title": "cloud architect", "code": "2512.6", "uri": "http://data.europa.eu/esco/occupation/2fb96c6c-8d0b-4ef0-b1ee-3e493305e4eb"}
+      ],
+      "onet_soc_codes": [
+        {"code": "15-1299.08", "title": "Computer Systems Engineers/Architects"},
+        {"code": "15-1241.00", "title": "Computer Network Architects"}
+      ],
+      "core_skills": [
+        "AWS", "Azure", "GCP", "Terraform", "Docker", "Kubernetes",
+        "Serverless", "Linux", "Python", "Go", "Cybersecurity", "System Design"
+      ],
+      "adjacent_weights": {
+        "Cloud Computing": 1.0,
+        "DevOps": 0.75,
+        "Software Engineering": 0.45,
+        "AI & Machine Learning": 0.30,
+        "Data Science": 0.25,
+        "Data Analytics": 0.25
+      }
+    },
+    "DevOps": {
+      "esco_occupations": [
+        {"title": "cloud DevOps engineer", "code": "2512.7", "uri": "http://data.europa.eu/esco/occupation/cc867bee-ab5c-427f-9244-f7a204d9574b"},
+        {"title": "ICT system administrator", "code": "2522.1", "uri": "http://data.europa.eu/esco/occupation/9e2e6e1e-363b-4e1b-a673-7bc0f7343300"}
+      ],
+      "onet_soc_codes": [
+        {"code": "15-1244.00", "title": "Network and Computer Systems Administrators"},
+        {"code": "15-1252.00", "title": "Software Developers"}
+      ],
+      "core_skills": [
+        "Docker", "Kubernetes", "Terraform", "Ansible", "Helm", "ArgoCD",
+        "CI/CD", "GitHub Actions", "Jenkins", "GitLab", "Linux", "Bash",
+        "Prometheus", "Grafana", "Datadog", "AWS", "Azure", "GCP", "DevOps"
+      ],
+      "adjacent_weights": {
+        "DevOps": 1.0,
+        "Cloud Computing": 0.75,
+        "Software Engineering": 0.40,
+        "AI & Machine Learning": 0.25,
+        "Data Science": 0.20,
+        "Data Analytics": 0.20
+      }
+    }
+  }
+}

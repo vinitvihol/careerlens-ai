@@ -1,6 +1,9 @@
 import pymupdf
 
 
+DEFAULT_MAX_PDF_PAGES = 30
+
+
 class InvalidPDFError(Exception):
     """Raised when uploaded bytes are not a valid, readable, non-empty PDF."""
 
@@ -17,7 +20,11 @@ def validate_pdf_bytes(content: bytes) -> None:
         raise InvalidPDFError("Uploaded file is not a valid PDF document.")
 
 
-def extract_text_from_pdf(content: bytes) -> tuple[str, int]:
+def extract_text_from_pdf(
+    content: bytes,
+    *,
+    max_pages: int = DEFAULT_MAX_PDF_PAGES,
+) -> tuple[str, int]:
     """
     Extract text across all pages of a PDF using PyMuPDF.
 
@@ -37,6 +44,10 @@ def extract_text_from_pdf(content: bytes) -> tuple[str, int]:
         page_count = doc.page_count
         if page_count <= 0:
             raise InvalidPDFError("PDF document contains no pages.")
+        if page_count > max_pages:
+            raise InvalidPDFError(
+                f"PDF exceeds maximum allowed page count of {max_pages} pages."
+            )
 
         page_texts: list[str] = []
         has_images = False

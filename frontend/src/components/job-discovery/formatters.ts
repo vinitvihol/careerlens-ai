@@ -295,3 +295,125 @@ export function isSafeHttpUrl(url: string | null): url is string {
   const trimmed = url.trim();
   return trimmed.startsWith("https://") || trimmed.startsWith("http://");
 }
+
+const DEFAULT_SOURCE_ATTRIBUTION: Record<string, string> = {
+  himalayas: "Job listing sourced via Himalayas (https://himalayas.app)",
+  jobicy: "Job listing sourced via Jobicy (https://jobicy.com)",
+  remotive: "Job listing sourced via Remotive (https://remotive.com)",
+};
+
+/**
+ * Returns provider attribution text from persisted provenance metadata or canonical source policy.
+ */
+export function getSourceAttributionText(
+  sourceName: string | null | undefined,
+  jobMetadata?: Record<string, unknown> | null
+): string | null {
+  const provenance = jobMetadata?.provenance;
+  if (
+    provenance &&
+    typeof provenance === "object" &&
+    !Array.isArray(provenance)
+  ) {
+    const rawAttr = (provenance as Record<string, unknown>).attribution_text;
+    if (typeof rawAttr === "string" && rawAttr.trim().length > 0) {
+      return rawAttr.trim();
+    }
+  }
+
+  if (!sourceName || !sourceName.trim()) return null;
+  const normalized = sourceName.trim().toLowerCase();
+  return (
+    DEFAULT_SOURCE_ATTRIBUTION[normalized] ??
+    `Job listing sourced via ${formatEnumLabel(normalized) ?? sourceName.trim()}`
+  );
+}
+
+const HIDDEN_METADATA_KEYS = new Set([
+  "provenance",
+  "location_restrictions",
+  "raw_level",
+  "parent_categories",
+]);
+
+/**
+ * Formats heterogeneous JSONB job_metadata entries into human-readable signal pairs,
+ * preventing nested objects such as provenance or salary structs from rendering "[object Object]".
+ */
+export function formatMetadataSignal(
+  key: string,
+  value: unknown
+): { label: string; value: string } | null {
+  if (value === null || value === undefined || HIDDEN_METADATA_KEYS.has(key)) {
+    return null;
+  }
+
+  if (key === "salary") {
+    if (typeof value === "string") {
+      const trimmed = value.trim();
+      return trimmed ? { label: "Salary", value: trimmed } : null;
+    }
+    if (typeof value === "object" && !Array.isArray(value)) {
+      const s = value as Record<string, unknown>;
+      const min = typeof s.min === "number" ? s.min.toLocaleString("en-US") : null;
+      const max = typeof s.max === "number" ? s.max.toLocaleString("en-US") : null;
+      const currency =
+        typeof s.currency === "string" && s.currency.trim()
+          ? s.currency.trim().toUpperCase()
+          : "";
+      const period =
+        typeof s.period === "string" && s.period.trim()
+          ? ` / ${s.period.trim().toLowerCase()}`
+          : "";
+
+      const range =
+        min && max
+          ? min === max
+            ? min
+            : `${min} – ${max}`
+          : (min ?? max);
+      if (!range) return null;
+      const formatted = `${currency ? `${currency} ` : ""}${range}${period}`.trim();
+      return { label: "Salary", value: formatted };
+    }
+    return null;
+  }
+
+  if (key === "expiry_date" && typeof value === "string") {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const parsed = new Date(trimmed);
+    const formatted = Number.isNaN(parsed.getTime())
+      ? trimmed
+      : parsed.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        });
+    return { label: "Expires", value: formatted };
+  }
+
+  if (Array.isArray(value)) {
+    const items = value
+      .filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)
+      .map((entry) => formatEnumLabel(entry) ?? entry.trim());
+    if (items.length === 0) return null;
+    const preview = items.slice(0, 4).join(", ");
+    const suffix = items.length > 4 ? `, +${items.length - 4} more` : "";
+    return {
+      label: formatEnumLabel(key) ?? key,
+      value: `${preview}${suffix}`,
+    };
+  }
+
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return trimmed ? { label: formatEnumLabel(key) ?? key, value: trimmed } : null;
+  }
+
+  if (typeof value === "number" || typeof value === "boolean") {
+    return { label: formatEnumLabel(key) ?? key, value: String(value) };
+  }
+
+  return null;
+}

@@ -55,11 +55,24 @@ def _resolve_safe_storage_path(upload_root: Path, relative_path: str) -> Path:
     return candidate
 
 
-def _delete_file_quietly(path: Path | None) -> None:
+def _delete_file_quietly(
+    path: Path | None,
+    upload_root: Path | None = None,
+) -> None:
     if path is None:
         return
     try:
         path.unlink(missing_ok=True)
+        if (
+            upload_root is not None
+            and path.parent != upload_root
+            and path.parent.is_relative_to(upload_root)
+        ):
+            try:
+                path.parent.rmdir()
+            except OSError:
+                # Non-empty or already removed directory is safe to leave intact.
+                pass
     except OSError as exc:
         logger.warning("Failed to remove resume file: %s", type(exc).__name__)
 
@@ -119,7 +132,10 @@ async def upload_and_analyze_resume(
     error_message: str | None = None
 
     try:
-        extracted_text, page_count = extract_text_from_pdf(content)
+        extracted_text, page_count = extract_text_from_pdf(
+            content,
+            max_pages=settings.MAX_RESUME_PDF_PAGES,
+        )
         analysis = analyze_resume_text(extracted_text)
         structured_analysis = analysis.model_dump()
         processing_status = "completed"
@@ -161,7 +177,7 @@ async def upload_and_analyze_resume(
         db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
-        _delete_file_quietly(storage_path)
+        _delete_file_quietly(storage_path, upload_root)
         logger.warning("Database error while saving resume %s: %s", resume_id, type(exc).__name__)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -261,7 +277,7 @@ def delete_resume(
             detail="Unable to delete resume.",
         ) from exc
 
-    _delete_file_quietly(storage_path)
+    _delete_file_quietly(storage_path, upload_root)
 
 
 def _to_detail_response(resume: Resume) -> ResumeDetailResponse:

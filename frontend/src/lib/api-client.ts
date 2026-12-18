@@ -12,6 +12,13 @@ import type {
   JobQueryParams,
 } from "@/types/jobs";
 import type {
+  MatchDetailResponse,
+  MatchingEngineVersion,
+  MatchingHealthResponse,
+  MatchListResponse,
+  MatchQueryParams,
+} from "@/types/matching";
+import type {
   ResumeAnalysisResponse,
   ResumeDetailResponse,
   ResumeListResponse,
@@ -444,4 +451,110 @@ export async function deleteResumeById(
     token,
     timeoutMs: 10000,
   });
+}
+
+/**
+ * Fetches matching engine readiness telemetry from GET /api/matching/health.
+ */
+export async function fetchMatchingHealth(options?: {
+  engineVersion?: MatchingEngineVersion;
+  signal?: AbortSignal;
+}): Promise<MatchingHealthResponse> {
+  const path = options?.engineVersion
+    ? `/api/matching/health?engine_version=${encodeURIComponent(options.engineVersion)}`
+    : "/api/matching/health";
+  return apiRequest<MatchingHealthResponse>(path, {
+    signal: options?.signal,
+    timeoutMs: 8000,
+  });
+}
+
+/**
+ * Builds a URL query string for GET /api/matches.
+ */
+export function buildMatchesQueryString(params: MatchQueryParams): string {
+  const search = new URLSearchParams();
+  search.set("resume_id", params.resume_id);
+
+  const stringFields: Array<[keyof MatchQueryParams, string | undefined]> = [
+    ["q", params.q],
+    ["location", params.location],
+    ["employment_type", params.employment_type],
+    ["experience_level", params.experience_level],
+  ];
+
+  for (const [key, rawValue] of stringFields) {
+    const trimmed = rawValue?.trim();
+    if (trimmed) {
+      search.set(key, trimmed);
+    }
+  }
+
+  if (typeof params.min_score === "number" && Number.isFinite(params.min_score)) {
+    search.set("min_score", String(params.min_score));
+  }
+  if (typeof params.limit === "number" && Number.isFinite(params.limit)) {
+    search.set("limit", String(params.limit));
+  }
+  if (typeof params.offset === "number" && Number.isFinite(params.offset)) {
+    search.set("offset", String(params.offset));
+  }
+  if (typeof params.include_semantic === "boolean") {
+    search.set("include_semantic", String(params.include_semantic));
+  }
+  if (params.engine_version === "jm1" || params.engine_version === "jm3") {
+    search.set("engine_version", params.engine_version);
+  }
+
+  return search.toString();
+}
+
+/**
+ * Fetches ranked hybrid job matches for an owned resume via GET /api/matches.
+ * Uses a 120s timeout so initial CPU JM-3 catalog + MiniLM lazy loading
+ * completes reliably without false client timeouts.
+ */
+export async function fetchMatches(
+  params: MatchQueryParams,
+  token: string,
+  options?: { signal?: AbortSignal }
+): Promise<MatchListResponse> {
+  const qs = buildMatchesQueryString(params);
+  return apiRequest<MatchListResponse>(`/api/matches?${qs}`, {
+    token,
+    signal: options?.signal,
+    timeoutMs: 120000,
+  });
+}
+
+/**
+ * Fetches detailed hybrid match breakdown for one job and one owned resume
+ * via GET /api/matches/{job_id}.
+ */
+export async function fetchMatchDetail(
+  jobId: string,
+  resumeId: string,
+  token: string,
+  options?: {
+    includeSemantic?: boolean;
+    engineVersion?: MatchingEngineVersion;
+    signal?: AbortSignal;
+  }
+): Promise<MatchDetailResponse> {
+  const search = new URLSearchParams();
+  search.set("resume_id", resumeId);
+  if (typeof options?.includeSemantic === "boolean") {
+    search.set("include_semantic", String(options.includeSemantic));
+  }
+  if (options?.engineVersion === "jm1" || options?.engineVersion === "jm3") {
+    search.set("engine_version", options.engineVersion);
+  }
+  return apiRequest<MatchDetailResponse>(
+    `/api/matches/${encodeURIComponent(jobId)}?${search.toString()}`,
+    {
+      token,
+      signal: options?.signal,
+      timeoutMs: 90000,
+    }
+  );
 }

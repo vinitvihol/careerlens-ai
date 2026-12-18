@@ -1,17 +1,13 @@
-import { ModuleFoundationView } from "@/components/dashboard/module-foundation-view";
+import type { Metadata } from "next";
+
+import { JobMatchingWorkspace } from "@/components/job-matching/job-matching-workspace";
+
+export const metadata: Metadata = {
+  title: "Job Matching — CareerLens AI",
+  description:
+    "Rank indexed job opportunities against your analyzed PDF resume using local hybrid JM-1 (default) or JM-3 Stage 3 matching (ESCO/O*NET skills, MiniLM semantic similarity, BM25, occupation, and seniority alignment).",
+};
 
 export default function JobMatchingPage() {
-  return (
-    <ModuleFoundationView
-      title="Job Matching"
-      description="Compute semantic resume-to-job similarity and transparent multi-factor compatibility scores."
-      plannedMilestone="Upcoming ML Matching Milestone"
-      capabilities={[
-        "TF-IDF and Sentence Transformer similarity scoring between resumes and job specs",
-        "Weighted compatibility breakdown across skills, domain, and seniority",
-        "Side-by-side comparison of matched qualifications and missing requirements",
-      ]}
-      previewNotice="Matching algorithms using Scikit-learn and Sentence Transformers are reserved for the ML matching milestone. Sample match scores are shown only on the Overview preview."
-    />
-  );
+  return <JobMatchingWorkspace />;
 }

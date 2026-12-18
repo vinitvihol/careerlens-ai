@@ -56,8 +56,8 @@ const NAV_ITEMS: DashboardNavItem[] = [
     href: "/dashboard/job-matching",
     label: "Job Matching",
     icon: GitCompareArrows,
-    badge: "Planned",
-    group: "upcoming",
+    badge: "Live",
+    group: "core",
   },
   {
     href: "/dashboard/skill-gap-analysis",
@@ -104,6 +104,12 @@ function getRouteStatusMeta(pathname: string): {
   ) {
     return {
       label: "Live PostgreSQL API",
+      className: "border-primary/35 bg-primary/10 text-primary",
+    };
+  }
+  if (pathname === "/dashboard/job-matching") {
+    return {
+      label: "Live Hybrid Engine",
       className: "border-primary/35 bg-primary/10 text-primary",
     };
   }

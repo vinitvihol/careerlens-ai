@@ -25,7 +25,9 @@ import { cn } from "cn";
 import type { JobPublicResponse } from "@/types/jobs";
 import {
   formatEnumLabel,
+  formatMetadataSignal,
   formatPostedDate,
+  getSourceAttributionText,
   isSafeHttpUrl,
   normalizeSkills,
   parseDescriptionBlocks,
@@ -178,12 +180,14 @@ function JobDetailBody({
   const activeSkillsSet = new Set(activeSkills.map((s) => s.toLowerCase()));
   const initials = getCompanyInitials(job.company);
 
-  const metadataEntries = Object.entries(job.job_metadata ?? {}).filter(
-    ([, value]) =>
-      value !== null &&
-      value !== undefined &&
-      String(value).trim().length > 0
-  );
+  const metadataEntries = Object.entries(job.job_metadata ?? {})
+    .map(([key, value]) => {
+      const formatted = formatMetadataSignal(key, value);
+      return formatted ? { key, ...formatted } : null;
+    })
+    .filter((entry): entry is { key: string; label: string; value: string } => entry !== null);
+
+  const attributionText = getSourceAttributionText(job.source_name, job.job_metadata);
 
   const hasMetadata =
     Boolean(job.location) ||
@@ -240,20 +244,29 @@ function JobDetailBody({
           </Button>
         </div>
 
-        {isSafeHttpUrl(job.source_url) && (
-          <div>
-            <a
-              href={job.source_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: "default", size: "default" }),
-                "h-9 w-full gap-2 font-medium sm:w-auto sm:px-4"
-              )}
-            >
-              View Original Posting
-              <ExternalLink className="size-3.5" />
-            </a>
+        {(isSafeHttpUrl(job.source_url) || attributionText) && (
+          <div className="space-y-2">
+            {isSafeHttpUrl(job.source_url) && (
+              <div>
+                <a
+                  href={job.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    buttonVariants({ variant: "default", size: "default" }),
+                    "h-9 w-full gap-2 font-medium sm:w-auto sm:px-4"
+                  )}
+                >
+                  View Original Posting
+                  <ExternalLink className="size-3.5" />
+                </a>
+              </div>
+            )}
+            {attributionText && (
+              <p className="text-[11px] leading-relaxed text-muted-foreground">
+                {attributionText}
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -293,13 +306,13 @@ function JobDetailBody({
               value={postedLabel}
             />
           )}
-          {metadataEntries.map(([key, value]) => (
+          {metadataEntries.map((entry) => (
             <SignalCell
-              key={key}
+              key={entry.key}
               icon={Layers}
               iconClassName="text-muted-foreground"
-              label={formatEnumLabel(key) ?? key}
-              value={String(value)}
+              label={entry.label}
+              value={entry.value}
             />
           ))}
         </div>

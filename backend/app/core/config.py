@@ -26,6 +26,19 @@ class Settings(BaseSettings):
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     RESUME_UPLOAD_DIR: str = str(ROOT_DIR / "data" / "uploads")
     MAX_RESUME_FILE_SIZE_BYTES: int = 5 * 1024 * 1024
+    MAX_RESUME_PDF_PAGES: int = 30
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_WINDOW_SECONDS: int = 60
+    RATE_LIMIT_LOGIN_PER_MINUTE: int = 15
+    RATE_LIMIT_REGISTER_PER_MINUTE: int = 30
+    RATE_LIMIT_UPLOAD_PER_MINUTE: int = 20
+    RATE_LIMIT_MATCHING_PER_MINUTE: int = 60
+    MATCHING_SEMANTIC_ENABLED: bool = True
+    MATCHING_EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
+    MATCHING_LOCAL_FILES_ONLY: bool = False
+    MATCHING_JOB_CACHE_MAX_SIZE: int = 2000
+    MATCHING_SEMANTIC_RETRY_COOLDOWN_SECONDS: int = 300
+    MATCHING_ENGINE_VERSION: str = "jm1"
 
     model_config = SettingsConfigDict(
         env_file=str(ROOT_DIR / ".env"),
@@ -66,6 +79,46 @@ class Settings(BaseSettings):
         if value <= 0:
             raise ValueError("MAX_RESUME_FILE_SIZE_BYTES must be positive.")
         return value
+
+    @field_validator(
+        "MAX_RESUME_PDF_PAGES",
+        "RATE_LIMIT_WINDOW_SECONDS",
+        "RATE_LIMIT_LOGIN_PER_MINUTE",
+        "RATE_LIMIT_REGISTER_PER_MINUTE",
+        "RATE_LIMIT_UPLOAD_PER_MINUTE",
+        "RATE_LIMIT_MATCHING_PER_MINUTE",
+    )
+    @classmethod
+    def validate_positive_security_limits(cls, value: int) -> int:
+        """Ensure PDF page caps and rate-limit quotas are strictly positive."""
+        if value <= 0:
+            raise ValueError("Security quota and page limit settings must be positive.")
+        return value
+
+    @field_validator("MATCHING_JOB_CACHE_MAX_SIZE")
+    @classmethod
+    def validate_matching_cache_size(cls, value: int) -> int:
+        """Ensure cached job embedding capacity is positive."""
+        if value <= 0:
+            raise ValueError("MATCHING_JOB_CACHE_MAX_SIZE must be positive.")
+        return value
+
+    @field_validator("MATCHING_SEMANTIC_RETRY_COOLDOWN_SECONDS")
+    @classmethod
+    def validate_semantic_retry_cooldown(cls, value: int) -> int:
+        """Ensure semantic retry cooldown is non-negative."""
+        if value < 0:
+            raise ValueError("MATCHING_SEMANTIC_RETRY_COOLDOWN_SECONDS must be non-negative.")
+        return value
+
+    @field_validator("MATCHING_ENGINE_VERSION")
+    @classmethod
+    def validate_matching_engine_version(cls, value: str) -> str:
+        """Restrict matching engine version to supported jm1 or jm3 identifiers."""
+        normalized = (value or "").strip().lower()
+        if normalized not in {"jm1", "jm3"}:
+            raise ValueError("MATCHING_ENGINE_VERSION must be 'jm1' or 'jm3'.")
+        return normalized
 
 
 @lru_cache

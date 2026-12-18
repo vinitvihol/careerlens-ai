@@ -13,6 +13,10 @@ interface AuthGateCardProps {
   sessionMessage: string | null;
   onLogin: (payload: LoginPayload) => Promise<UserPublic>;
   onRegister: (payload: RegisterPayload) => Promise<UserPublic>;
+  badgeLabel?: string;
+  loginHeading?: string;
+  registerHeading?: string;
+  description?: string;
 }
 
 const INPUT_CLASS =
@@ -22,6 +26,10 @@ export function AuthGateCard({
   sessionMessage,
   onLogin,
   onRegister,
+  badgeLabel = "Protected Resume Workspace",
+  loginHeading = "Sign in to analyze resumes",
+  registerHeading = "Create your CareerLens AI account",
+  description = "Uploaded PDF resumes and structured extractions are persisted privately per user account in PostgreSQL via FastAPI JWT authentication.",
 }: AuthGateCardProps) {
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
@@ -88,15 +96,13 @@ export function AuthGateCard({
         <div className="space-y-2.5">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-primary">
             <Lock className="size-3" />
-            Protected Resume Workspace
+            {badgeLabel}
           </div>
           <h2 className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-            {mode === "login"
-              ? "Sign in to analyze resumes"
-              : "Create your CareerLens AI account"}
+            {mode === "login" ? loginHeading : registerHeading}
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Uploaded PDF resumes and structured extractions are persisted privately per user account in PostgreSQL via FastAPI JWT authentication.
+            {description}
           </p>
         </div>
 
@@ -122,7 +128,14 @@ export function AuthGateCard({
           type="button"
           role="tab"
           aria-selected={mode === "login"}
+          tabIndex={mode === "login" ? 0 : -1}
           onClick={() => switchMode("login")}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              switchMode("register");
+            }
+          }}
           className={cn(
             "relative z-10 rounded-lg py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
             mode === "login"
@@ -136,7 +149,14 @@ export function AuthGateCard({
           type="button"
           role="tab"
           aria-selected={mode === "register"}
+          tabIndex={mode === "register" ? 0 : -1}
           onClick={() => switchMode("register")}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              switchMode("login");
+            }
+          }}
           className={cn(
             "relative z-10 rounded-lg py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
             mode === "register"
@@ -200,6 +220,7 @@ export function AuthGateCard({
             id="auth-email"
             type="email"
             required
+            aria-invalid={Boolean(error)}
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -219,6 +240,7 @@ export function AuthGateCard({
             id="auth-password"
             type="password"
             required
+            aria-invalid={Boolean(error)}
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}

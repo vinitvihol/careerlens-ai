@@ -96,3 +96,21 @@ class JobIngestResult(BaseModel):
     inserted: int
     skipped_duplicates: int
     failed: int
+
+
+class JobProvenance(BaseModel):
+    """Verified provenance and licensing metadata retained per ingested job."""
+
+    source: str = Field(min_length=1, max_length=120)
+    external_id: str | None = Field(default=None, max_length=255)
+    source_url: str | None = Field(default=None, max_length=1024)
+    collected_at: str = Field(min_length=1, max_length=64)
+    license: str = Field(min_length=1, max_length=255)
+    commercial_use_permitted: bool
+    attribution_required: bool
+    attribution_text: str = Field(min_length=1, max_length=255)
+    redistribution_notes: str = Field(min_length=1, max_length=512)
+    country: str = Field(min_length=1, max_length=120)
+    job_category: str = Field(min_length=1, max_length=120)
+    data_origin: Literal["real", "synthetic", "augmented"] = "real"
+    processing_version: str = "jm3-stage1-v1"

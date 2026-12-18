@@ -1,0 +1,547 @@
+{
+  "metadata": {
+    "dataset_id": "jm4_phase4c_synthetic_dev_val_v1",
+    "synthetic": true,
+    "purpose": "Independent development/validation benchmark for JM-4 Phase 4C matching quality refinement. Contains zero jobs or profiles from consumed_test_v1, Stage 2 holdout, or Stage 3 benchmark.",
+    "created_for": "JM-4 Phase 4C"
+  },
+  "jobs": [
+    {
+      "id": "p4c_job_01",
+      "title": "Full - Stack Software Engineer",
+      "company": "Northbeam Digital (Synthetic)",
+      "location": "Remote",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Build web applications and backend microservices with 2 - 3 years of experience.\n\nRequirements:\n- Strong Python and C ++ systems integration experience\n- Frontend delivery with React and TypeScript\n- Relational data modeling in PostgreSQL\n- Automated testing and CI / CD pipelines",
+      "expected_required_skills": ["Python", "C++", "React", "TypeScript", "PostgreSQL", "CI/CD"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Software Engineering",
+      "expected_seniority": "mid",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_02",
+      "title": "Solutions Architect",
+      "company": "CinderGrid Systems (Synthetic)",
+      "location": "New York, NY",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Lead technical architecture and enterprise customer deployments.\n\nRequired Qualifications:\n- 4 + years of experience designing distributed backend platforms\n- Production Python, AWS, Kubernetes, and PostgreSQL\n- Strong API design and security fundamentals\n\nNice to have:\n- Terraform infrastructure automation",
+      "expected_required_skills": ["Python", "AWS", "Kubernetes", "PostgreSQL"],
+      "expected_preferred_skills": ["Terraform"],
+      "expected_role_family": "Cloud Computing",
+      "expected_seniority": "senior",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_03",
+      "title": "Principal Cloud Architect",
+      "company": "StrataForge Cloud (Synthetic)",
+      "location": "Remote",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Set multi-region cloud infrastructure strategy across product teams.\n\nRequirements:\n- 8 + years of experience leading cloud architecture and reliability\n- Deep AWS, Terraform, Kubernetes, and Golang expertise\n- Linux networking and security governance",
+      "expected_required_skills": ["AWS", "Terraform", "Kubernetes", "Go", "Linux"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Cloud Computing",
+      "expected_seniority": "lead_staff",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_04",
+      "title": "AI Applied Engineer Intern",
+      "company": "Helios Labs (Synthetic)",
+      "location": "Boston, MA",
+      "employment_type": "internship",
+      "experience_level": null,
+      "description": "Summer internship supporting applied LLM and retrieval prototypes.\n\nRequirements:\n- Coursework or projects in Python and PyTorch\n- Familiarity with Docker and Git\n\nPreferred:\n- FastAPI service prototyping",
+      "expected_required_skills": ["Python", "PyTorch", "Docker", "Git"],
+      "expected_preferred_skills": ["FastAPI"],
+      "expected_role_family": "AI & Machine Learning",
+      "expected_seniority": "intern",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_05",
+      "title": "Senior Applied ML Engineer",
+      "company": "VectorPeak AI (Synthetic)",
+      "location": "San Francisco, CA",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Train and serve retrieval and ranking models in production.\n\nRequirements:\n- 5 + years of experience in machine learning engineering\n- Python, PyTorch, Hugging Face, and FastAPI\n- Containerized model serving with Docker and PostgreSQL",
+      "expected_required_skills": ["Python", "PyTorch", "Hugging Face", "FastAPI", "Docker", "PostgreSQL"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "AI & Machine Learning",
+      "expected_seniority": "senior",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_06",
+      "title": "Data Scientist",
+      "company": "Kestrel Insights (Synthetic)",
+      "location": "Remote",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Develop forecasting and experimentation models for marketplace pricing.\n\nRequirements:\n- 3 + years of experience in statistical modeling\n- Python, Scikit-learn, Pandas, NumPy, and SQL",
+      "expected_required_skills": ["Python", "Scikit-learn", "Pandas", "NumPy", "SQL"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Data Science",
+      "expected_seniority": "mid",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_07",
+      "title": "Junior Analytics Engineer",
+      "company": "HarborMetric (Synthetic)",
+      "location": "Chicago, IL",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Model clean reporting tables and BI dashboards for finance and growth.\n\nRequirements:\n- 1 - 2 years of experience with analytics datasets\n- SQL, dbt, Tableau, and Python",
+      "expected_required_skills": ["SQL", "dbt", "Tableau", "Python"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Data Analytics",
+      "expected_seniority": "entry",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_08",
+      "title": "Cloud Platform Engineer",
+      "company": "BlueMesa Ops (Synthetic)",
+      "location": "Austin, TX",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Automate cloud accounts, IAM guardrails, and container clusters.\n\nRequirements:\n- 3 + years of experience operating cloud infrastructure\n- AWS, Terraform, Docker, and Linux",
+      "expected_required_skills": ["AWS", "Terraform", "Docker", "Linux"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Cloud Computing",
+      "expected_seniority": "mid",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_09",
+      "title": "Senior Site Reliability Engineer",
+      "company": "PulseMesh Reliability (Synthetic)",
+      "location": "Remote",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Own incident response, observability, and deployment automation.\n\nRequirements:\n- 5 + years of experience in SRE or DevOps\n- Kubernetes, Terraform, Prometheus, CI / CD, and Linux",
+      "expected_required_skills": ["Kubernetes", "Terraform", "Prometheus", "CI/CD", "Linux"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "DevOps",
+      "expected_seniority": "senior",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_10",
+      "title": "Salesforce Developer",
+      "company": "BeaconCRM Group (Synthetic)",
+      "location": "Remote",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Build custom CRM workflows, triggers, and Lightning components.\n\nRequirements:\n- 2 + years of Salesforce platform development\n- Apex, Lightning Web Components, JavaScript, and SQL",
+      "expected_required_skills": ["Salesforce", "Apex", "LWC", "JavaScript", "SQL"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Software Engineering",
+      "expected_seniority": "mid",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_11",
+      "title": "Software Engineer (Generalist)",
+      "company": "SparseTech Corp (Synthetic)",
+      "location": "Remote",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Support internal scripts and lightweight automation tools.\n\nRequirements:\n- Working knowledge of Python",
+      "expected_required_skills": ["Python"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Software Engineering",
+      "expected_seniority": "unknown",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_12",
+      "title": "Operations Reporting Specialist",
+      "company": "SparseOps LLC (Synthetic)",
+      "location": "Dallas, TX",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Prepare weekly KPI workbooks and reconcile operational metrics.\n\nRequirements:\n- Proficiency in SQL and Microsoft Excel",
+      "expected_required_skills": ["SQL", "Excel"],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Data Analytics",
+      "expected_seniority": "unknown",
+      "is_oos": false
+    },
+    {
+      "id": "p4c_job_13",
+      "title": "Optical Systems Engineer",
+      "company": "PhotonPrecision Inc (Synthetic)",
+      "location": "Tucson, AZ",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Design optical lens assemblies, interferometry test benches, laser alignment fixtures, and Zemax tolerance budgets for precision imaging hardware.",
+      "expected_required_skills": [],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Unknown / Uncertain",
+      "expected_seniority": "unknown",
+      "is_oos": true
+    },
+    {
+      "id": "p4c_job_14",
+      "title": "Manufacturing Test Engineer",
+      "company": "ElectroLine Assembly (Synthetic)",
+      "location": "Phoenix, AZ",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Develop mechanical test fixtures, in-circuit bed-of-nails calibration routines, SPC yield charts, and PCB assembly line troubleshooting.",
+      "expected_required_skills": [],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Unknown / Uncertain",
+      "expected_seniority": "unknown",
+      "is_oos": true
+    },
+    {
+      "id": "p4c_job_15",
+      "title": "Mechanical Design Engineer",
+      "company": "AeroFrame Dynamics (Synthetic)",
+      "location": "Seattle, WA",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Produce 3D CAD solid assemblies, GD&T engineering drawings, sheet-metal tolerances, and thermal enclosure prototypes.",
+      "expected_required_skills": [],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Unknown / Uncertain",
+      "expected_seniority": "unknown",
+      "is_oos": true
+    },
+    {
+      "id": "p4c_job_16",
+      "title": "Inside Sales Account Executive",
+      "company": "QuotaBridge Partners (Synthetic)",
+      "location": "Atlanta, GA",
+      "employment_type": "full-time",
+      "experience_level": null,
+      "description": "Drive outbound enterprise prospecting, quarterly quota attainment, pipeline forecasting, territory expansion, and commercial contract closing.",
+      "expected_required_skills": [],
+      "expected_preferred_skills": [],
+      "expected_role_family": "Unknown / Uncertain",
+      "expected_seniority": "unknown",
+      "is_oos": true
+    }
+  ],
+  "candidates": [
+    {
+      "id": "p4c_cand_01",
+      "name": "Student Assistant — AI/ML",
+      "expected_role_family": "AI & Machine Learning",
+      "expected_seniority": "intern",
+      "structured_analysis": {
+        "professional_summary": "Graduate student assistant working on PyTorch neural retrieval models and Python prototypes.",
+        "technical_skills": ["Python", "PyTorch", "Docker", "Git", "FastAPI"],
+        "work_experience": [
+          {"role": "Student Assistant", "company": "University Vision Lab", "duration": "2025 - Present"}
+        ]
+      },
+      "extracted_text": "Student Assistant at University Vision Lab (2025 - Present). Built PyTorch neural retrieval models, Python benchmarks, Docker containers, and FastAPI demo endpoints.",
+      "relevance_grades": {
+        "p4c_job_04": 3,
+        "p4c_job_05": 1,
+        "p4c_job_06": 1,
+        "p4c_job_11": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": []
+    },
+    {
+      "id": "p4c_cand_02",
+      "name": "Senior Applied ML Engineer",
+      "expected_role_family": "AI & Machine Learning",
+      "expected_seniority": "senior",
+      "structured_analysis": {
+        "professional_summary": "Senior machine learning engineer with 6 + years building PyTorch, Hugging Face, and FastAPI inference systems.",
+        "technical_skills": ["Python", "PyTorch", "Hugging Face", "FastAPI", "Docker", "PostgreSQL"],
+        "work_experience": [
+          {"role": "Senior Machine Learning Engineer", "company": "Synthetic ML Co", "duration": "2020 - Present"}
+        ]
+      },
+      "extracted_text": "Senior Machine Learning Engineer (6 + years experience, 2020 - Present). Productionized PyTorch and Hugging Face transformers behind FastAPI services in Docker with PostgreSQL.",
+      "relevance_grades": {
+        "p4c_job_05": 3,
+        "p4c_job_06": 2,
+        "p4c_job_04": 0,
+        "p4c_job_11": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": ["p4c_job_04"]
+    },
+    {
+      "id": "p4c_cand_03",
+      "name": "Mid Full-Stack C++ & Python Engineer",
+      "expected_role_family": "Software Engineering",
+      "expected_seniority": "mid",
+      "structured_analysis": {
+        "professional_summary": "Full - stack engineer with 3 years experience in Python, C ++, React, TypeScript, and PostgreSQL.",
+        "technical_skills": ["Python", "C ++", "React", "TypeScript", "PostgreSQL", "CI / CD"],
+        "work_experience": [
+          {"role": "Full - Stack Developer", "company": "Synthetic Web Co", "duration": "2023 - Present"}
+        ]
+      },
+      "extracted_text": "Full - Stack Developer (3 years experience, 2023 - Present). Delivered React, TypeScript, Python, C ++ modules, PostgreSQL schemas, and CI / CD workflows.",
+      "relevance_grades": {
+        "p4c_job_01": 3,
+        "p4c_job_02": 1,
+        "p4c_job_11": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": []
+    },
+    {
+      "id": "p4c_cand_04",
+      "name": "Senior Solutions Architect",
+      "expected_role_family": "Cloud Computing",
+      "expected_seniority": "senior",
+      "structured_analysis": {
+        "professional_summary": "Solutions Architect with 6 years experience designing Python, AWS, Kubernetes, and PostgreSQL systems.",
+        "technical_skills": ["Python", "AWS", "Kubernetes", "PostgreSQL", "Terraform"],
+        "work_experience": [
+          {"role": "Solutions Architect", "company": "Synthetic Arch Co", "duration": "2020 - Present"}
+        ]
+      },
+      "extracted_text": "Solutions Architect (6 years experience, 2020 - Present). Designed resilient APIs, AWS cloud workloads, Kubernetes clusters, PostgreSQL storage, and Terraform modules.",
+      "relevance_grades": {
+        "p4c_job_02": 3,
+        "p4c_job_08": 2,
+        "p4c_job_03": 2,
+        "p4c_job_11": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": []
+    },
+    {
+      "id": "p4c_cand_05",
+      "name": "Unknown Seniority Engineer (Architecture Prose)",
+      "expected_role_family": "Software Engineering",
+      "expected_seniority": "unknown",
+      "structured_analysis": {
+        "professional_summary": "Software developer focused on clean backend architecture, REST APIs, Python, FastAPI, and PostgreSQL.",
+        "technical_skills": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+        "work_experience": [
+          {"role": "Software Developer", "company": "Synthetic Studio"}
+        ]
+      },
+      "extracted_text": "Software Developer. Focused on clean backend architecture, Python services, FastAPI endpoints, PostgreSQL databases, and Docker deployments.",
+      "relevance_grades": {
+        "p4c_job_01": 2,
+        "p4c_job_02": 1,
+        "p4c_job_11": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": []
+    },
+    {
+      "id": "p4c_cand_06",
+      "name": "Mid Data Scientist",
+      "expected_role_family": "Data Science",
+      "expected_seniority": "mid",
+      "structured_analysis": {
+        "professional_summary": "Data scientist with 3 + years experience building predictive models with Scikit-learn, Pandas, NumPy, Python, and SQL.",
+        "technical_skills": ["Python", "Scikit-learn", "Pandas", "NumPy", "SQL"],
+        "work_experience": [
+          {"role": "Data Scientist", "company": "Synthetic Analytics", "duration": "2023 - Present"}
+        ]
+      },
+      "extracted_text": "Data Scientist (3 + years experience, 2023 - Present). Built demand forecasting and pricing experiments using Python, Scikit-learn, Pandas, NumPy, and SQL.",
+      "relevance_grades": {
+        "p4c_job_06": 3,
+        "p4c_job_07": 2,
+        "p4c_job_12": 1,
+        "p4c_job_11": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": []
+    },
+    {
+      "id": "p4c_cand_07",
+      "name": "Entry Junior Analytics Engineer",
+      "expected_role_family": "Data Analytics",
+      "expected_seniority": "entry",
+      "structured_analysis": {
+        "professional_summary": "Junior analytics engineer with 1 - 2 years experience in SQL, dbt, Tableau, and Python.",
+        "technical_skills": ["SQL", "dbt", "Tableau", "Python"],
+        "work_experience": [
+          {"role": "Junior Analytics Engineer", "company": "Synthetic BI", "duration": "2025 - Present"}
+        ]
+      },
+      "extracted_text": "Junior Analytics Engineer (1 - 2 years experience, 2025 - Present). Built dbt warehouse transformations, SQL models, Tableau executive dashboards, and Python scripts.",
+      "relevance_grades": {
+        "p4c_job_07": 3,
+        "p4c_job_12": 2,
+        "p4c_job_06": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": []
+    },
+    {
+      "id": "p4c_cand_08",
+      "name": "Mid Cloud Platform Engineer",
+      "expected_role_family": "Cloud Computing",
+      "expected_seniority": "mid",
+      "structured_analysis": {
+        "professional_summary": "Cloud engineer with 3 years experience in AWS, Terraform, Docker, and Linux.",
+        "technical_skills": ["AWS", "Terraform", "Docker", "Linux"],
+        "work_experience": [
+          {"role": "Cloud Platform Engineer", "company": "Synthetic Cloud", "duration": "2023 - Present"}
+        ]
+      },
+      "extracted_text": "Cloud Platform Engineer (3 years experience, 2023 - Present). Provisioned multi-account AWS infrastructure with Terraform, Docker containers, and Linux hardening.",
+      "relevance_grades": {
+        "p4c_job_08": 3,
+        "p4c_job_03": 2,
+        "p4c_job_09": 2,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": []
+    },
+    {
+      "id": "p4c_cand_09",
+      "name": "Principal Cloud Architect",
+      "expected_role_family": "Cloud Computing",
+      "expected_seniority": "lead_staff",
+      "structured_analysis": {
+        "professional_summary": "Principal Cloud Architect with 9 years experience leading AWS, Terraform, Kubernetes, Go, and Linux platform architecture.",
+        "technical_skills": ["AWS", "Terraform", "Kubernetes", "Go", "Linux"],
+        "work_experience": [
+          {"role": "Principal Cloud Architect", "company": "Synthetic Scale", "duration": "2017 - Present"}
+        ]
+      },
+      "extracted_text": "Principal Cloud Architect (9 years experience, 2017 - Present). Architected multi-region AWS, Terraform, Kubernetes, Go control planes, and Linux fleets.",
+      "relevance_grades": {
+        "p4c_job_03": 3,
+        "p4c_job_08": 2,
+        "p4c_job_09": 2,
+        "p4c_job_02": 2,
+        "p4c_job_04": 0,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": ["p4c_job_04"]
+    },
+    {
+      "id": "p4c_cand_10",
+      "name": "Senior Site Reliability Engineer",
+      "expected_role_family": "DevOps",
+      "expected_seniority": "senior",
+      "structured_analysis": {
+        "professional_summary": "Senior SRE with 6 years experience operating Kubernetes, Terraform, Prometheus, CI / CD, and Linux.",
+        "technical_skills": ["Kubernetes", "Terraform", "Prometheus", "CI / CD", "Linux"],
+        "work_experience": [
+          {"role": "Senior Site Reliability Engineer", "company": "Synthetic Infra", "duration": "2020 - Present"}
+        ]
+      },
+      "extracted_text": "Senior Site Reliability Engineer (6 years experience, 2020 - Present). Managed Kubernetes clusters, Terraform IaC, Prometheus alerting, CI / CD automation, and Linux nodes.",
+      "relevance_grades": {
+        "p4c_job_09": 3,
+        "p4c_job_08": 2,
+        "p4c_job_03": 2,
+        "p4c_job_04": 0,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": ["p4c_job_04"]
+    },
+    {
+      "id": "p4c_cand_11",
+      "name": "Mid Salesforce Developer",
+      "expected_role_family": "Software Engineering",
+      "expected_seniority": "mid",
+      "structured_analysis": {
+        "professional_summary": "Salesforce Developer with 3 years experience in Apex, Lightning Web Components, JavaScript, and SQL.",
+        "technical_skills": ["Salesforce", "Apex", "Lightning Web Components", "JavaScript", "SQL"],
+        "work_experience": [
+          {"role": "Salesforce Developer", "company": "Synthetic CRM", "duration": "2023 - Present"}
+        ]
+      },
+      "extracted_text": "Salesforce Developer (3 years experience, 2023 - Present). Built Apex triggers, Lightning Web Components (LWC), JavaScript UI modules, and SOQL/SQL integrations.",
+      "relevance_grades": {
+        "p4c_job_10": 3,
+        "p4c_job_12": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": []
+    },
+    {
+      "id": "p4c_cand_12",
+      "name": "Senior DevOps Platform Lead (Sparse Trap Test)",
+      "expected_role_family": "DevOps",
+      "expected_seniority": "senior",
+      "structured_analysis": {
+        "professional_summary": "Senior DevOps engineer with 6 years experience in Kubernetes, Terraform, Python, SQL, and Linux.",
+        "technical_skills": ["Kubernetes", "Terraform", "Python", "SQL", "Linux"],
+        "work_experience": [
+          {"role": "Senior DevOps Engineer", "company": "Synthetic Platform", "duration": "2020 - Present"}
+        ]
+      },
+      "extracted_text": "Senior DevOps Engineer (6 years experience, 2020 - Present). Automated Kubernetes deployments, Terraform stacks, Python tooling, SQL audits, and Linux servers.",
+      "relevance_grades": {
+        "p4c_job_09": 3,
+        "p4c_job_08": 3,
+        "p4c_job_11": 1,
+        "p4c_job_12": 1,
+        "p4c_job_13": 0,
+        "p4c_job_14": 0,
+        "p4c_job_15": 0,
+        "p4c_job_16": 0
+      },
+      "overqualified_job_ids": ["p4c_job_04"]
+    }
+  ],
+  "non_equivalence_traps": [
+    {"a": "Java", "b": "JavaScript"},
+    {"a": "React", "b": "React Native"},
+    {"a": "C", "b": "C++"},
+    {"a": "C#", "b": "C++"},
+    {"a": "Go", "b": "Google Cloud"},
+    {"a": "SQL", "b": "NoSQL"},
+    {"a": "Docker", "b": "Kubernetes"},
+    {"a": "TypeScript", "b": "JavaScript"},
+    {"a": "Python", "b": "R"},
+    {"a": "AWS", "b": "Azure"},
+    {"a": "PostgreSQL", "b": "MongoDB"},
+    {"a": "TensorFlow", "b": "PyTorch"},
+    {"a": "Airflow", "b": "Kafka"},
+    {"a": "FastAPI", "b": "Flask"}
+  ]
+}

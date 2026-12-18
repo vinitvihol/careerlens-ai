@@ -14,12 +14,12 @@ import {
   Compass,
   Database,
   FileText,
+  GitCompareArrows,
   Layers,
   Lock,
   MapPin,
   RefreshCw,
   Server,
-  Sparkles,
   Upload,
 } from "lucide-react";
 
@@ -62,13 +62,6 @@ interface ResumesSnapshotState {
 }
 
 const ROADMAP_MODULES = [
-  {
-    title: "Job Matching",
-    href: "/dashboard/job-matching",
-    icon: Sparkles,
-    summary:
-      "Compatibility scoring combining extracted resume skills with structured job requirements.",
-  },
   {
     title: "Skill Gap Analysis",
     href: "/dashboard/skill-gap-analysis",
@@ -283,6 +276,16 @@ export function OverviewWorkspace() {
           >
             <Briefcase className="size-3.5" />
             Explore Jobs
+          </Link>
+          <Link
+            href="/dashboard/job-matching"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "optical-interactive gap-1.5 border-primary/35 bg-primary/10 px-3.5 text-primary hover:bg-primary/15"
+            )}
+          >
+            <GitCompareArrows className="size-3.5" />
+            Match Resume
           </Link>
           <Button
             type="button"
@@ -594,6 +597,14 @@ export function OverviewWorkspace() {
                             <span className="font-medium text-foreground/85">
                               {job.company}
                             </span>
+                            {job.source_name && (
+                              <Badge
+                                variant="outline"
+                                className="border-border-strong/75 bg-card px-1.5 py-0 font-mono text-[10px] font-normal uppercase tracking-wider text-muted-foreground"
+                              >
+                                {job.source_name}
+                              </Badge>
+                            )}
                             {job.location && (
                               <span className="inline-flex items-center gap-1">
                                 <MapPin className="size-3 text-[var(--brand-cyan)]" />
@@ -828,7 +839,7 @@ export function OverviewWorkspace() {
           </span>
         </div>
 
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
           {ROADMAP_MODULES.map((mod) => {
             const Icon = mod.icon;
             return (
