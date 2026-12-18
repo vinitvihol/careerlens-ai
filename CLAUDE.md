@@ -3,7 +3,7 @@
 This repository contains **CareerLens AI** (Next.js 16 + FastAPI + PostgreSQL 18 + CPU-only local hybrid matching).
 
 ## Non-Negotiable Guardrails
-- **Matching Engine Default:** Keep `MATCHING_ENGINE_VERSION = "jm1"` as the default in [config.py](file:///c:/Users/vinit/Downloads/careerlens-ai/backend/app/services/matching/config.py) and UI initial state (`jm3` remains selectable Beta). Never change the default without explicit approval.
+- **Matching Engine Default:** Keep `MATCHING_ENGINE_VERSION = "jm1"` as the default in [config.py](backend/app/services/matching/config.py) and UI initial state (`jm3` remains selectable Beta). Never change the default without explicit approval.
 - **Evaluation Integrity:** NEVER tune scoring weights, regexes, or taxonomy rules against the frozen evaluation datasets (`tests/backend/jm3_stage2_external_holdout.json`, `tests/backend/jm3_stage3_test_benchmark.json`, `tests/backend/jm3_stage2_splits.json` `test`). Any new calibration must use independent dev/val data (`tests/backend/jm4_phase4c_dev_val.json` or newer).
 - **Secrets & DB Safety:** Never read, print, or commit `.env` or `frontend/.env.local`. Never run destructive DB commands on PostgreSQL `careerlens_ai`.
 - **Resumes Isolation:** Always preserve user-scoped ownership (`404` on cross-user access), PDF magic-byte/page/size validation, and PII redaction in `text_preprocessing.py`.

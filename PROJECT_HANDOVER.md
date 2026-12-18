@@ -12,8 +12,8 @@
 
 ### Frontend (`frontend/`)
 - **Framework:** Next.js `16.4.6` (App Router, Turbopack), React `19.3.0`, TypeScript `^5`, Tailwind CSS `4.3.3`, shadcn/ui, Lucide React `^1.83.0`
-- **Design System:** **Optical Precision 2.0** (`Obsidian Precision` dark / `Editorial Ivory` light themes, `prefers-reduced-motion` compliant motion primitives in [globals.css](file:///c:/Users/vinit/Downloads/careerlens-ai/frontend/src/app/globals.css))
-- **Security Headers:** Configured in [next.config.ts](file:///c:/Users/vinit/Downloads/careerlens-ai/frontend/next.config.ts) (`Content-Security-Policy` without `'unsafe-eval'` in production `next start`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`)
+- **Design System:** **Optical Precision 2.0** (`Obsidian Precision` dark / `Editorial Ivory` light themes, `prefers-reduced-motion` compliant motion primitives in [globals.css](frontend/src/app/globals.css))
+- **Security Headers:** Configured in [next.config.ts](frontend/next.config.ts) (`Content-Security-Policy` without `'unsafe-eval'` in production `next start`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`)
 - **Session Transport:** JWT Bearer tokens in browser `sessionStorage` validated via `GET /api/auth/me` (HttpOnly cookie migration deferred to production hardening)
 
 ### Backend (`backend/`)
